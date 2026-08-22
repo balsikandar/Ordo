@@ -1,0 +1,180 @@
+[2026-08-22T12:42:44.308+05:30] manual
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=44  promptTokEst=11  outTokens=89
+  TTFT=75 ms  total=1211 ms
+  prefill≈146.7 tok/s  decode≈77.5 tok/s
+  RSS=729440KB  PSS=1115649KB  availRAM=1863MB  battery=79%
+  preview=4-bit quantization is a technique used in digital signal processing to convert a continuous signal into a discrete set of values, typically ranging from 0 to 255 or 0 to 1, to make
+
+[2026-08-22T12:42:58.056+05:30] sustained_1/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=72
+  TTFT=5501 ms  total=6773 ms
+  prefill≈327.6 tok/s  decode≈55.8 tok/s
+  RSS=770948KB  PSS=1115649KB  availRAM=1894MB  battery=80%
+  preview=Prefill ingests the whole prompt as a batched matrix multiply, which involves dividing the prompt into smaller, more manageable pieces. However, this process can lead to increased 
+
+[2026-08-22T12:43:08.757+05:30] sustained_2/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=85
+  TTFT=5368 ms  total=6935 ms
+  prefill≈335.7 tok/s  decode≈53.6 tok/s
+  RSS=784232KB  PSS=1115649KB  availRAM=1893MB  battery=80%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which requires processing the entire prompt at once.
+2. Decode emits one token at a time and reloads model weights
+
+[2026-08-22T12:43:58.861+05:30] sustained_3/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=1657
+  TTFT=6418 ms  total=45809 ms
+  prefill≈280.8 tok/s  decode≈42.0 tok/s
+  RSS=824592KB  PSS=1115649KB  availRAM=1797MB  battery=79%
+  preview=The primary reason decode tok/s is often lower than prefill tok/s on a phone is due to the following factors:
+
+1. **Quantization (Q4 vs Q8)**: This quantization technique reduces t
+
+[2026-08-22T12:44:20.531+05:30] sustained_4/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=486
+  TTFT=6353 ms  total=16682 ms
+  prefill≈283.6 tok/s  decode≈47.0 tok/s
+  RSS=813692KB  PSS=1115649KB  availRAM=1799MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which can lead to a larger file size and increased computational requirements.
+2. Decode emits one token at a time
+
+[2026-08-22T12:44:41.687+05:30] sustained_5/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=437
+  TTFT=6868 ms  total=16272 ms
+  prefill≈262.4 tok/s  decode≈46.4 tok/s
+  RSS=805000KB  PSS=1115649KB  availRAM=1811MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which increases the computational load significantly.
+2. Decode emits one token at a time and reloads model weight
+
+[2026-08-22T12:44:55.481+05:30] sustained_6/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=103
+  TTFT=6726 ms  total=8923 ms
+  prefill≈267.9 tok/s  decode≈46.4 tok/s
+  RSS=795204KB  PSS=1115649KB  availRAM=1800MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which can lead to a larger file size and increased computational requirements.
+2. Decode emits one token at a time
+
+[2026-08-22T12:45:17.739+05:30] sustained_7/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=507
+  TTFT=6359 ms  total=17707 ms
+  prefill≈283.4 tok/s  decode≈44.6 tok/s
+  RSS=807076KB  PSS=1115649KB  availRAM=1809MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which means it processes the entire prompt at once, leading to a larger file size.
+2. The quantization process, wh
+
+[2026-08-22T12:45:46.394+05:30] sustained_8/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=693
+  TTFT=7027 ms  total=23809 ms
+  prefill≈256.4 tok/s  decode≈41.2 tok/s
+  RSS=818756KB  PSS=1115649KB  availRAM=1817MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which significantly reduces the file size but does not automatically halve latency due to dequant work and cache e
+
+[2026-08-22T12:46:01.046+05:30] sustained_9/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=110
+  TTFT=7022 ms  total=9774 ms
+  prefill≈256.6 tok/s  decode≈39.6 tok/s
+  RSS=802768KB  PSS=1115649KB  availRAM=1888MB  battery=79%
+  preview=Decoding tokens from a large batch of data (prefill) consumes more memory and processing power compared to loading tokens directly into memory (prefill). This is because the model 
+
+[2026-08-22T12:46:29.144+05:30] sustained_10/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=618
+  TTFT=7097 ms  total=22853 ms
+  prefill≈253.9 tok/s  decode≈39.2 tok/s
+  RSS=814164KB  PSS=1115649KB  availRAM=1833MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which requires processing the entire prompt at once.
+2. Decode emits one token at a time and reloads model weights
+
+[2026-08-22T12:46:46.329+05:30] sustained_11/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=200
+  TTFT=7075 ms  total=12038 ms
+  prefill≈254.7 tok/s  decode≈40.1 tok/s
+  RSS=799728KB  PSS=1115649KB  availRAM=1896MB  battery=79%
+  preview=1. **Quantization (Q4 vs Q8)**: Quantization reduces the file size but does not automatically halve latency because dequant work and cache effects intervene. This means that even t
+
+[2026-08-22T12:47:12.767+05:30] sustained_12/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=546
+  TTFT=7107 ms  total=21036 ms
+  prefill≈253.6 tok/s  decode≈39.1 tok/s
+  RSS=808348KB  PSS=1115649KB  availRAM=1861MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which significantly reduces the file size and latency.
+2. Decode emits one token at a time and reloads model weigh
+
+[2026-08-22T12:47:29.927+05:30] sustained_13/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=189
+  TTFT=7039 ms  total=11766 ms
+  prefill≈256.0 tok/s  decode≈39.8 tok/s
+  RSS=796876KB  PSS=1115649KB  availRAM=1871MB  battery=79%
+  preview=1. **Quantization (Q4 vs Q8)**: The choice between Q4 and Q8 in quantization (Q) affects the file size and latency of the model. Q4 reduces the file size but increases the latency,
+
+[2026-08-22T12:47:46.477+05:30] sustained_14/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=163
+  TTFT=7030 ms  total=11198 ms
+  prefill≈256.3 tok/s  decode≈38.9 tok/s
+  RSS=793432KB  PSS=1173141KB  availRAM=1811MB  battery=79%
+  preview=Decoding tokens from a larger batch of data (prefill) often results in lower latency compared to prefilling a single token at a time (unprefill). This is because:
+
+1. **Batching**:
+
+[2026-08-22T12:48:03.216+05:30] sustained_15/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=191
+  TTFT=7062 ms  total=11588 ms
+  prefill≈255.2 tok/s  decode≈42.0 tok/s
+  RSS=793716KB  PSS=1173141KB  availRAM=1819MB  battery=79%
+  preview=1. **Quantization and Delay**: Prefill and Decode processes the entire prompt as a batched matrix multiply, which results in a larger file size. This leads to higher latency due to
+
+[2026-08-22T12:48:16.788+05:30] sustained_16/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=69
+  TTFT=7035 ms  total=8668 ms
+  prefill≈256.1 tok/s  decode≈41.6 tok/s
+  RSS=792384KB  PSS=1173141KB  availRAM=1813MB  battery=79%
+  preview=The primary reason decode tok/s is often lower than prefill tok/s on a phone is due to the quantization process, which shrinks the file but does not automatically halve latency bec
+
+[2026-08-22T12:48:31.008+05:30] sustained_17/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=125
+  TTFT=6362 ms  total=8957 ms
+  prefill≈283.2 tok/s  decode≈47.8 tok/s
+  RSS=792616KB  PSS=1173141KB  availRAM=1817MB  battery=79%
+  preview=Decoding tokens from a larger batch of data (prefill) consumes more memory and resources compared to loading tokens directly from DRAM (decode). This results in a higher latency fo
+
+[2026-08-22T12:48:54.754+05:30] sustained_18/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=472
+  TTFT=6977 ms  total=18326 ms
+  prefill≈258.3 tok/s  decode≈41.5 tok/s
+  RSS=803876KB  PSS=1173141KB  availRAM=1868MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, leading to a larger file size.
+2. Decode emits one token at a time, which triggers the model to reload weights fro
+
+[2026-08-22T12:49:08.146+05:30] sustained_19/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=66
+  TTFT=6970 ms  total=8498 ms
+  prefill≈258.5 tok/s  decode≈42.5 tok/s
+  RSS=804516KB  PSS=1173141KB  availRAM=1869MB  battery=79%
+  preview=The primary reason for the lower decode tok/s on a phone compared to prefill is the quantization process, which shrinks the file but does not automatically halve latency due to deq
+
+[2026-08-22T12:49:22.809+05:30] sustained_20/20
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2832
+  promptChars=7210  promptTokEst=1802  outTokens=117
+  TTFT=7038 ms  total=9757 ms
+  prefill≈256.0 tok/s  decode≈42.7 tok/s
+  RSS=795028KB  PSS=1173141KB  availRAM=1863MB  battery=79%
+  preview=Decoding a token from a pre-filled prompt results in a token being emitted one at a time, whereas decoding from a batched matrix multiply consumes tokens in batches. This batching 
+

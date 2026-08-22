@@ -1,0 +1,15 @@
+FrameLayout  click=false  -
+  ScrollView  click=false  com.android.settings:id/coordinator
+    TextView  click=false  Bluetooth | com.android.settings:id/collapsing_appbar_extended_title
+    ViewGroup  click=false  com.android.settings:id/action_bar
+      ImageButton  click=true  Navigate up
+      TextView  click=false  Bluetooth
+      Button  click=true  Stop
+      ImageView  click=true  More options
+    ScrollView  click=false  com.android.settings:id/bluetooth_settings_nested_scroll_view
+      LinearLayout  click=true  Bluetooth | com.android.settings:id/sesl_switchbar_container
+        ProgressBar  click=false  com.android.settings:id/sesl_switchbar_progress
+        Switch  click=false  On | com.android.settings:id/sesl_switchbar_switch
+      TextView  click=false  Make sure the device you want to connect to is in pairing mode. Your phone (‎arman's S24‎) is currently visible to nearby devices. | android:id/title
+      TextView  click=false  Available devices | com.android.settings:id/available_device_category
+      RecyclerView  click=false  com.android.settings:id/available_list

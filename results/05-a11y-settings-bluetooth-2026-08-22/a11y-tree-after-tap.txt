@@ -1,0 +1,4 @@
+FrameLayout  click=false  -
+  FrameLayout  click=false  -
+    TextView  click=false  Check Bluetooth tips. | android:id/sem_tip_popup_message
+    Button  click=true  View details | android:id/sem_tip_popup_action

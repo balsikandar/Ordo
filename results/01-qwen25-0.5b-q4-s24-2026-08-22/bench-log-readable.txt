@@ -1,0 +1,170 @@
+[2026-08-22T04:11:46.402+05:30] sustained_1/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=94
+  TTFT=12918 ms  total=14565 ms
+  prefill≈139.5 tok/s  decode≈56.5 tok/s
+  RSS=420448KB  PSS=738289KB  availRAM=2082MB  battery=79%
+  preview=The primary reason for the lower latency in decoding compared to prefilling is due to the use of quantization, which reduces the file size but does not automatically halve the late
+
+[2026-08-22T04:12:08.028+05:30] sustained_2/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=97
+  TTFT=17956 ms  total=20229 ms
+  prefill≈100.4 tok/s  decode≈42.2 tok/s
+  RSS=441452KB  PSS=738289KB  availRAM=2150MB  battery=78%
+  preview=Decoding the token at a time and reloading model weights from DRAM each step reduces the file size but does not automatically halve latency because dequant work and cache effects i
+
+[2026-08-22T04:12:29.868+05:30] sustained_3/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=75
+  TTFT=18392 ms  total=20159 ms
+  prefill≈98.0 tok/s  decode≈41.9 tok/s
+  RSS=432948KB  PSS=738289KB  availRAM=2137MB  battery=79%
+  preview=Decoding tokens consumes more memory and resources, leading to higher latency compared to prefilling the entire prompt. The decrease in latency is due to the dequantization process
+
+[2026-08-22T04:12:57.728+05:30] sustained_4/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=323
+  TTFT=18397 ms  total=26172 ms
+  prefill≈98.0 tok/s  decode≈41.4 tok/s
+  RSS=441000KB  PSS=738289KB  availRAM=2135MB  battery=79%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: This technique reduces the file size but does not autom
+
+[2026-08-22T04:13:21.650+05:30] sustained_5/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=57
+  TTFT=19640 ms  total=22150 ms
+  prefill≈91.8 tok/s  decode≈22.3 tok/s
+  RSS=432456KB  PSS=738289KB  availRAM=2028MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step reduces the file size but does not automatically halve the latency because dequant work and cache effects
+
+[2026-08-22T04:13:49.238+05:30] sustained_6/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=252
+  TTFT=19151 ms  total=25854 ms
+  prefill≈94.1 tok/s  decode≈37.4 tok/s
+  RSS=434912KB  PSS=738289KB  availRAM=2122MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the file size, thereby decreasing the latency. However, this approach does not auto
+
+[2026-08-22T04:14:14.014+05:30] sustained_7/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=111
+  TTFT=20177 ms  total=22775 ms
+  prefill≈89.3 tok/s  decode≈42.3 tok/s
+  RSS=433736KB  PSS=738289KB  availRAM=2145MB  battery=79%
+  preview=The primary reason for the lower latency in decode mode compared to prefill mode is the quantization process. During decode mode, the model reloads weights from DRAM each step, whi
+
+[2026-08-22T04:15:02.555+05:30] sustained_8/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=988
+  TTFT=19289 ms  total=46832 ms
+  prefill≈93.4 tok/s  decode≈35.8 tok/s
+  RSS=462292KB  PSS=738289KB  availRAM=2045MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. This allows for efficient processi
+
+[2026-08-22T04:16:16.051+05:30] sustained_9/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=1657
+  TTFT=21540 ms  total=71519 ms
+  prefill≈83.7 tok/s  decode≈33.1 tok/s
+  RSS=465472KB  PSS=738289KB  availRAM=2075MB  battery=79%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: These models are designed to handle large inputs effici
+
+[2026-08-22T04:16:43.609+05:30] sustained_10/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=147
+  TTFT=21515 ms  total=25572 ms
+  prefill≈83.8 tok/s  decode≈36.0 tok/s
+  RSS=445560KB  PSS=738289KB  availRAM=2121MB  battery=79%
+  preview=The primary reason for lower decode tok/s on a phone is the inherent limitations of the hardware and software components involved in decoding. The process of decoding involves mult
+
+[2026-08-22T04:17:12.145+05:30] sustained_11/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=119
+  TTFT=21498 ms  total=26573 ms
+  prefill≈83.8 tok/s  decode≈23.3 tok/s
+  RSS=439356KB  PSS=769251KB  availRAM=2057MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the latency of the model, as it allows the model to process each token sequentially
+
+[2026-08-22T04:17:33.757+05:30] sustained_12/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=74
+  TTFT=18267 ms  total=20300 ms
+  prefill≈98.6 tok/s  decode≈35.9 tok/s
+  RSS=450224KB  PSS=769251KB  availRAM=2048MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step reduces the latency because dequant work and cache effects intervene. This process helps in managing the 
+
+[2026-08-22T04:18:17.640+05:30] sustained_13/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=716
+  TTFT=21510 ms  total=41919 ms
+  prefill≈83.8 tok/s  decode≈35.0 tok/s
+  RSS=476924KB  PSS=769251KB  availRAM=2010MB  battery=79%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: These quantization methods (Q4 and Q8) shrink the file 
+
+[2026-08-22T04:18:41.750+05:30] sustained_14/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=23
+  TTFT=21534 ms  total=22170 ms
+  prefill≈83.7 tok/s  decode≈34.6 tok/s
+  RSS=455568KB  PSS=769251KB  availRAM=2008MB  battery=79%
+  preview=decode tok/s is often lower than prefill tok/s because it consumes less memory and is less computationally intensive.
+
+[2026-08-22T04:19:08.150+05:30] sustained_15/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=104
+  TTFT=21522 ms  total=24384 ms
+  prefill≈83.7 tok/s  decode≈36.0 tok/s
+  RSS=443704KB  PSS=769251KB  availRAM=1963MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step can significantly reduce the latency of a model, especially in scenarios where the model is running on a 
+
+[2026-08-22T04:19:35.330+05:30] sustained_16/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=133
+  TTFT=21528 ms  total=25169 ms
+  prefill≈83.7 tok/s  decode≈36.3 tok/s
+  RSS=440472KB  PSS=769251KB  availRAM=1976MB  battery=79%
+  preview=Decoding a prompt that is prefilled with the whole prompt as a batched matrix multiply does not necessarily result in a lower latency because the model weights are loaded from DRAM
+
+[2026-08-22T04:20:00.364+05:30] sustained_17/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=58
+  TTFT=21516 ms  total=23081 ms
+  prefill≈83.8 tok/s  decode≈36.4 tok/s
+  RSS=440016KB  PSS=769251KB  availRAM=1986MB  battery=79%
+  preview=Decoding a token at a time and reloading the model weights from DRAM each step significantly reduces the file size, but it does not automatically halve the latency because the dequ
+
+[2026-08-22T04:20:50.399+05:30] sustained_18/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=920
+  TTFT=21526 ms  total=48091 ms
+  prefill≈83.7 tok/s  decode≈34.6 tok/s
+  RSS=465452KB  PSS=769251KB  availRAM=1975MB  battery=79%
+  preview=The main reasons for the lower latency in decode compared to prefill are:
+
+1. **Quantization (Q4 vs Q8)**: This reduces the file size, but it does not automatically halve latency b
+
+[2026-08-22T04:21:57.228+05:30] sustained_19/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=1449
+  TTFT=21546 ms  total=64854 ms
+  prefill≈83.6 tok/s  decode≈33.4 tok/s
+  RSS=473000KB  PSS=769251KB  availRAM=1945MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks th
+
+[2026-08-22T04:22:45.787+05:30] sustained_20/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=857
+  TTFT=21615 ms  total=46497 ms
+  prefill≈83.4 tok/s  decode≈34.4 tok/s
+  RSS=459156KB  PSS=787377KB  availRAM=1928MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the latency of the model. This is because:
+
+1. **Quantization (Q4 vs Q8)**: The mod
+

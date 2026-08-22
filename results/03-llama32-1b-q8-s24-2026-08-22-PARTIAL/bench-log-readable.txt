@@ -1,0 +1,60 @@
+[2026-08-22T05:07:19.042+05:30] manual
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=7368
+  promptChars=44  promptTokEst=11  outTokens=103
+  TTFT=159 ms  total=2794 ms
+  prefill≈69.2 tok/s  decode≈38.7 tok/s
+  RSS=1546248KB  PSS=2553650KB  availRAM=1682MB  battery=79%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing binary data as a series of discrete values, where each value represen
+
+[2026-08-22T05:07:41.099+05:30] sustained_1/20
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=7368
+  promptChars=7210  promptTokEst=1802  outTokens=133
+  TTFT=7391 ms  total=11678 ms
+  prefill≈243.8 tok/s  decode≈30.8 tok/s
+  RSS=1628884KB  PSS=2553650KB  availRAM=1542MB  battery=79%
+  preview=Here are 3 short bullets explaining why 4-bit quantization is often lower than 8-bit quantization on a phone:
+
+* **Reduced latency**: 4-bit quantization can reduce latency because 
+
+[2026-08-22T05:07:58.961+05:30] sustained_2/20
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=7368
+  promptChars=7210  promptTokEst=1802  outTokens=135
+  TTFT=7270 ms  total=11646 ms
+  prefill≈247.9 tok/s  decode≈30.6 tok/s
+  RSS=1687908KB  PSS=2553650KB  availRAM=1720MB  battery=79%
+  preview=Here are 3 short bullets summarizing why decode tok/s is often lower than prefill tok/s on a phone:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which means it
+
+[2026-08-22T05:08:19.358+05:30] sustained_3/20
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=7368
+  promptChars=7210  promptTokEst=1802  outTokens=121
+  TTFT=8322 ms  total=12874 ms
+  prefill≈216.5 tok/s  decode≈26.4 tok/s
+  RSS=1716192KB  PSS=2553650KB  availRAM=1712MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which can lead 
+
+[2026-08-22T05:08:45.693+05:30] sustained_4/20
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=7368
+  promptChars=7210  promptTokEst=1802  outTokens=148
+  TTFT=10085 ms  total=16121 ms
+  prefill≈178.7 tok/s  decode≈24.4 tok/s
+  RSS=1707448KB  PSS=2553650KB  availRAM=1678MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode/tok/s is often lower than prefill/tok/s on a phone:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which can lead 
+
+[2026-08-22T05:09:11.959+05:30] sustained_5/20
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=7368
+  promptChars=7210  promptTokEst=1802  outTokens=132
+  TTFT=9632 ms  total=15013 ms
+  prefill≈187.1 tok/s  decode≈24.3 tok/s
+  RSS=1698364KB  PSS=2553650KB  availRAM=1723MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which means it 
+

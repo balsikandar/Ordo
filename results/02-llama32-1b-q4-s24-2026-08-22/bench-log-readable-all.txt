@@ -1,0 +1,388 @@
+[2026-08-22T04:11:46.402+05:30] sustained_1/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=94
+  TTFT=12918 ms  total=14565 ms
+  prefill≈139.5 tok/s  decode≈56.5 tok/s
+  RSS=420448KB  PSS=738289KB  availRAM=2082MB  battery=79%
+  preview=The primary reason for the lower latency in decoding compared to prefilling is due to the use of quantization, which reduces the file size but does not automatically halve the late
+
+[2026-08-22T04:12:08.028+05:30] sustained_2/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=97
+  TTFT=17956 ms  total=20229 ms
+  prefill≈100.4 tok/s  decode≈42.2 tok/s
+  RSS=441452KB  PSS=738289KB  availRAM=2150MB  battery=78%
+  preview=Decoding the token at a time and reloading model weights from DRAM each step reduces the file size but does not automatically halve latency because dequant work and cache effects i
+
+[2026-08-22T04:12:29.868+05:30] sustained_3/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=75
+  TTFT=18392 ms  total=20159 ms
+  prefill≈98.0 tok/s  decode≈41.9 tok/s
+  RSS=432948KB  PSS=738289KB  availRAM=2137MB  battery=79%
+  preview=Decoding tokens consumes more memory and resources, leading to higher latency compared to prefilling the entire prompt. The decrease in latency is due to the dequantization process
+
+[2026-08-22T04:12:57.728+05:30] sustained_4/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=323
+  TTFT=18397 ms  total=26172 ms
+  prefill≈98.0 tok/s  decode≈41.4 tok/s
+  RSS=441000KB  PSS=738289KB  availRAM=2135MB  battery=79%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: This technique reduces the file size but does not autom
+
+[2026-08-22T04:13:21.650+05:30] sustained_5/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=57
+  TTFT=19640 ms  total=22150 ms
+  prefill≈91.8 tok/s  decode≈22.3 tok/s
+  RSS=432456KB  PSS=738289KB  availRAM=2028MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step reduces the file size but does not automatically halve the latency because dequant work and cache effects
+
+[2026-08-22T04:13:49.238+05:30] sustained_6/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=252
+  TTFT=19151 ms  total=25854 ms
+  prefill≈94.1 tok/s  decode≈37.4 tok/s
+  RSS=434912KB  PSS=738289KB  availRAM=2122MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the file size, thereby decreasing the latency. However, this approach does not auto
+
+[2026-08-22T04:14:14.014+05:30] sustained_7/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=111
+  TTFT=20177 ms  total=22775 ms
+  prefill≈89.3 tok/s  decode≈42.3 tok/s
+  RSS=433736KB  PSS=738289KB  availRAM=2145MB  battery=79%
+  preview=The primary reason for the lower latency in decode mode compared to prefill mode is the quantization process. During decode mode, the model reloads weights from DRAM each step, whi
+
+[2026-08-22T04:15:02.555+05:30] sustained_8/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=988
+  TTFT=19289 ms  total=46832 ms
+  prefill≈93.4 tok/s  decode≈35.8 tok/s
+  RSS=462292KB  PSS=738289KB  availRAM=2045MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. This allows for efficient processi
+
+[2026-08-22T04:16:16.051+05:30] sustained_9/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=1657
+  TTFT=21540 ms  total=71519 ms
+  prefill≈83.7 tok/s  decode≈33.1 tok/s
+  RSS=465472KB  PSS=738289KB  availRAM=2075MB  battery=79%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: These models are designed to handle large inputs effici
+
+[2026-08-22T04:16:43.609+05:30] sustained_10/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=147
+  TTFT=21515 ms  total=25572 ms
+  prefill≈83.8 tok/s  decode≈36.0 tok/s
+  RSS=445560KB  PSS=738289KB  availRAM=2121MB  battery=79%
+  preview=The primary reason for lower decode tok/s on a phone is the inherent limitations of the hardware and software components involved in decoding. The process of decoding involves mult
+
+[2026-08-22T04:17:12.145+05:30] sustained_11/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=119
+  TTFT=21498 ms  total=26573 ms
+  prefill≈83.8 tok/s  decode≈23.3 tok/s
+  RSS=439356KB  PSS=769251KB  availRAM=2057MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the latency of the model, as it allows the model to process each token sequentially
+
+[2026-08-22T04:17:33.757+05:30] sustained_12/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=74
+  TTFT=18267 ms  total=20300 ms
+  prefill≈98.6 tok/s  decode≈35.9 tok/s
+  RSS=450224KB  PSS=769251KB  availRAM=2048MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step reduces the latency because dequant work and cache effects intervene. This process helps in managing the 
+
+[2026-08-22T04:18:17.640+05:30] sustained_13/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=716
+  TTFT=21510 ms  total=41919 ms
+  prefill≈83.8 tok/s  decode≈35.0 tok/s
+  RSS=476924KB  PSS=769251KB  availRAM=2010MB  battery=79%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: These quantization methods (Q4 and Q8) shrink the file 
+
+[2026-08-22T04:18:41.750+05:30] sustained_14/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=23
+  TTFT=21534 ms  total=22170 ms
+  prefill≈83.7 tok/s  decode≈34.6 tok/s
+  RSS=455568KB  PSS=769251KB  availRAM=2008MB  battery=79%
+  preview=decode tok/s is often lower than prefill tok/s because it consumes less memory and is less computationally intensive.
+
+[2026-08-22T04:19:08.150+05:30] sustained_15/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=104
+  TTFT=21522 ms  total=24384 ms
+  prefill≈83.7 tok/s  decode≈36.0 tok/s
+  RSS=443704KB  PSS=769251KB  availRAM=1963MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step can significantly reduce the latency of a model, especially in scenarios where the model is running on a 
+
+[2026-08-22T04:19:35.330+05:30] sustained_16/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=133
+  TTFT=21528 ms  total=25169 ms
+  prefill≈83.7 tok/s  decode≈36.3 tok/s
+  RSS=440472KB  PSS=769251KB  availRAM=1976MB  battery=79%
+  preview=Decoding a prompt that is prefilled with the whole prompt as a batched matrix multiply does not necessarily result in a lower latency because the model weights are loaded from DRAM
+
+[2026-08-22T04:20:00.364+05:30] sustained_17/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=58
+  TTFT=21516 ms  total=23081 ms
+  prefill≈83.8 tok/s  decode≈36.4 tok/s
+  RSS=440016KB  PSS=769251KB  availRAM=1986MB  battery=79%
+  preview=Decoding a token at a time and reloading the model weights from DRAM each step significantly reduces the file size, but it does not automatically halve the latency because the dequ
+
+[2026-08-22T04:20:50.399+05:30] sustained_18/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=920
+  TTFT=21526 ms  total=48091 ms
+  prefill≈83.7 tok/s  decode≈34.6 tok/s
+  RSS=465452KB  PSS=769251KB  availRAM=1975MB  battery=79%
+  preview=The main reasons for the lower latency in decode compared to prefill are:
+
+1. **Quantization (Q4 vs Q8)**: This reduces the file size, but it does not automatically halve latency b
+
+[2026-08-22T04:21:57.228+05:30] sustained_19/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=1449
+  TTFT=21546 ms  total=64854 ms
+  prefill≈83.6 tok/s  decode≈33.4 tok/s
+  RSS=473000KB  PSS=769251KB  availRAM=1945MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks th
+
+[2026-08-22T04:22:45.787+05:30] sustained_20/20
+  model=chat.gguf (cached)  loadMs=1099
+  promptChars=7210  promptTokEst=1802  outTokens=857
+  TTFT=21615 ms  total=46497 ms
+  prefill≈83.4 tok/s  decode≈34.4 tok/s
+  RSS=459156KB  PSS=787377KB  availRAM=1928MB  battery=79%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the latency of the model. This is because:
+
+1. **Quantization (Q4 vs Q8)**: The mod
+
+[2026-08-22T04:39:33.573+05:30] manual
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2773
+  promptChars=44  promptTokEst=11  outTokens=82
+  TTFT=347 ms  total=2273 ms
+  prefill≈31.7 tok/s  decode≈42.1 tok/s
+  RSS=422392KB  PSS=1207552KB  availRAM=2339MB  battery=80%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing a continuous signal as a discrete value, where each value is represen
+
+[2026-08-22T04:39:44.560+05:30] manual
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2773
+  promptChars=44  promptTokEst=11  outTokens=71
+  TTFT=265 ms  total=2135 ms
+  prefill≈41.5 tok/s  decode≈37.4 tok/s
+  RSS=423868KB  PSS=1207552KB  availRAM=2235MB  battery=79%
+  preview=4-bit quantization is a method of representing a continuous signal as a discrete value by dividing the range of possible values into 4 equal parts, with each part representing a po
+
+[2026-08-22T04:44:55.701+05:30] sustained_1/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=190
+  TTFT=18899 ms  total=25645 ms
+  prefill≈95.3 tok/s  decode≈28.0 tok/s
+  RSS=511760KB  PSS=1295152KB  availRAM=2079MB  battery=79%
+  preview=Here are three short bullets explaining why decode/tok/s is often lower than prefill/tok/s on a phone:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which reloa
+
+[2026-08-22T04:45:28.928+05:30] sustained_2/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=158
+  TTFT=26078 ms  total=32171 ms
+  prefill≈69.1 tok/s  decode≈25.8 tok/s
+  RSS=543440KB  PSS=1295152KB  availRAM=2035MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* **Reduced overhead**: Prefill ingests the whole prompt as a batched matrix mul
+
+[2026-08-22T04:46:01.636+05:30] sustained_3/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=140
+  TTFT=26245 ms  total=31645 ms
+  prefill≈68.7 tok/s  decode≈25.7 tok/s
+  RSS=536840KB  PSS=1295152KB  availRAM=2254MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+* **Reduced latency**: Decode Tok/S uses a batched matrix multiply approach, whi
+
+[2026-08-22T04:46:36.029+05:30] sustained_4/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=130
+  TTFT=27839 ms  total=33229 ms
+  prefill≈64.7 tok/s  decode≈23.9 tok/s
+  RSS=537096KB  PSS=1295152KB  availRAM=2317MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* **Batched matrix multiplication**: Decode tok/s uses batched matrix multiplica
+
+[2026-08-22T04:47:10.088+05:30] sustained_5/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=122
+  TTFT=27837 ms  total=32887 ms
+  prefill≈64.7 tok/s  decode≈24.0 tok/s
+  RSS=537036KB  PSS=1295152KB  availRAM=2269MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* **Decoding is batched**: Decode tok/s decodes the entire prompt as a batched m
+
+[2026-08-22T04:47:44.508+05:30] sustained_6/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=130
+  TTFT=27810 ms  total=33165 ms
+  prefill≈64.8 tok/s  decode≈24.1 tok/s
+  RSS=537548KB  PSS=1295152KB  availRAM=2283MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* Decode tok/s is lower because it uses batched matrix multiplication, which red
+
+[2026-08-22T04:48:18.714+05:30] sustained_7/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=111
+  TTFT=28228 ms  total=33039 ms
+  prefill≈63.8 tok/s  decode≈22.9 tok/s
+  RSS=537472KB  PSS=1295152KB  availRAM=2173MB  battery=79%
+  preview=Here are the 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which allow
+
+[2026-08-22T04:48:54.550+05:30] sustained_8/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=132
+  TTFT=28895 ms  total=34667 ms
+  prefill≈62.4 tok/s  decode≈22.7 tok/s
+  RSS=537832KB  PSS=1295152KB  availRAM=2166MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+* **Reduced latency**: Decode Tok/S uses a batched matrix multiply approach, whi
+
+[2026-08-22T04:49:33.431+05:30] sustained_9/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=129
+  TTFT=31662 ms  total=37580 ms
+  prefill≈56.9 tok/s  decode≈21.6 tok/s
+  RSS=538968KB  PSS=1295152KB  availRAM=2205MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* **Batched matrix multiplication**: Decode tok/s uses batched matrix multiplica
+
+[2026-08-22T04:50:11.847+05:30] sustained_10/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=115
+  TTFT=31725 ms  total=36954 ms
+  prefill≈56.8 tok/s  decode≈21.8 tok/s
+  RSS=538888KB  PSS=1315366KB  availRAM=2182MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+* Decode Tok/S uses a more efficient decoding algorithm, which reduces the numbe
+
+[2026-08-22T04:50:53.588+05:30] sustained_11/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=171
+  TTFT=32469 ms  total=40402 ms
+  prefill≈55.5 tok/s  decode≈21.4 tok/s
+  RSS=539644KB  PSS=1315366KB  availRAM=2173MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* **Batched matrix multiplication**: Decode tok/s uses batched matrix multiplica
+
+[2026-08-22T04:51:33.966+05:30] sustained_12/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=131
+  TTFT=32660 ms  total=39008 ms
+  prefill≈55.2 tok/s  decode≈20.5 tok/s
+  RSS=534580KB  PSS=1315366KB  availRAM=2182MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* **Reduced latency**: Decode tok/s typically has lower latency due to the batch
+
+[2026-08-22T04:52:15.893+05:30] sustained_13/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=162
+  TTFT=32642 ms  total=40546 ms
+  prefill≈55.2 tok/s  decode≈20.4 tok/s
+  RSS=534860KB  PSS=1315366KB  availRAM=2182MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+* **Reduced latency**: Decode Tok/S uses a batched matrix multiply approach, whi
+
+[2026-08-22T04:52:57.871+05:30] sustained_14/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=163
+  TTFT=32645 ms  total=40579 ms
+  prefill≈55.2 tok/s  decode≈20.4 tok/s
+  RSS=534984KB  PSS=1315366KB  availRAM=2161MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode/ Tok/S is often lower than prefill/ Tok/S on a phone:
+
+* **Preprocessing is more expensive than decoding**: Preprocessing involves lo
+
+[2026-08-22T04:53:38.207+05:30] sustained_15/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=132
+  TTFT=32592 ms  total=39025 ms
+  prefill≈55.3 tok/s  decode≈20.4 tok/s
+  RSS=534576KB  PSS=1315366KB  availRAM=2147MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+* **Reduced latency**: Decode Tok/S emits one token at a time, which reduces lat
+
+[2026-08-22T04:54:20.098+05:30] sustained_16/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=160
+  TTFT=32638 ms  total=40516 ms
+  prefill≈55.2 tok/s  decode≈20.2 tok/s
+  RSS=534528KB  PSS=1315366KB  availRAM=2166MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+* **Reduced model loading time**: Prefill Tok/S loads the entire prompt as a bat
+
+[2026-08-22T04:55:01.739+05:30] sustained_17/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=160
+  TTFT=32605 ms  total=40332 ms
+  prefill≈55.3 tok/s  decode≈20.6 tok/s
+  RSS=535008KB  PSS=1315366KB  availRAM=2160MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which is faster
+
+[2026-08-22T04:55:45.094+05:30] sustained_18/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=192
+  TTFT=32609 ms  total=41882 ms
+  prefill≈55.3 tok/s  decode≈20.6 tok/s
+  RSS=535376KB  PSS=1316004KB  availRAM=2185MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* Decode Tok/S uses a batched matrix multiply approach, which reduces latency by
+
+[2026-08-22T04:56:25.443+05:30] sustained_19/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=132
+  TTFT=32622 ms  total=38986 ms
+  prefill≈55.2 tok/s  decode≈20.6 tok/s
+  RSS=534804KB  PSS=1316004KB  availRAM=2161MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* **Lower latency**: Decode tok/s uses a batched matrix multiply approach, which
+
+[2026-08-22T04:57:06.219+05:30] sustained_20/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=141
+  TTFT=32585 ms  total=39391 ms
+  prefill≈55.3 tok/s  decode≈20.6 tok/s
+  RSS=534588KB  PSS=1316004KB  availRAM=2189MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+* Decoding tok/s is often lower than prefill tok/s because it uses a batched mat
+

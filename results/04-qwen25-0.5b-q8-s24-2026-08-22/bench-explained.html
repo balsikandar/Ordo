@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to read Ordo bench logs</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --card: #fff;
+      --ink: #1c1c1c;
+      --muted: #5c6358;
+      --line: #dfe4d8;
+      --good: #1f7a3a;
+      --warn: #9a6b00;
+      --bad: #b42318;
+      --chip: #eef3e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    main { max-width: 920px; margin: 0 auto; padding: 32px 20px 72px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    h2 { font-size: 20px; margin: 36px 0 12px; }
+    h3 { font-size: 17px; margin: 24px 0 8px; }
+    p, li { color: var(--ink); }
+    .sub { color: var(--muted); margin: 0 0 28px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--card);
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--chip); font-weight: 600; }
+    .good { color: var(--good); font-weight: 600; }
+    .warn { color: var(--warn); font-weight: 600; }
+    .bad { color: var(--bad); font-weight: 600; }
+    code { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+    .formula { font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #111; color: #e8eedf; padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+    .note { font-size: 14px; color: var(--muted); }
+    dl { margin: 0; }
+    dt { font-weight: 650; margin-top: 12px; }
+    dd { margin: 4px 0 0 0; color: #333; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>How to read the Ordo bench log</h1>
+  <p class="sub">Galaxy S24 (SM-S921E, Snapdragon 8 Gen 3) · Qwen 2.5 0.5B Instruct Q4 · llama.cpp CPU inside the Android app · 22 Aug 2026</p>
+
+  <div class="card">
+    <strong>Short answer on “are these tok/s good?”</strong>
+    <p>For a <em>tiny</em> 0.5B Q4 model on a flagship CPU, <span class="good">~50–85 decode tok/s</span> and <span class="good">177 ms TTFT</span> on a short prompt are solid. They would feel like a snappy chat.</p>
+    <p>They are <span class="bad">not product-ready for Ordo’s “reply within two seconds of speech”</span> once the prompt gets long: first token took <strong>12.6 s → 42 s</strong> on the 500+ token stress prompt. Decode also <strong>halved</strong> over four sustained runs (thermal). Ignore run 5 (0 tokens) — that is a logger bug, not a model result.</p>
+  </div>
+
+  <h2>1. What one “run” is</h2>
+  <p>Each block is one Generate: we send a prompt, the model reads it (<strong>prefill</strong>), then writes a reply one chunk at a time (<strong>decode</strong>). We timestamp the first output chunk (<strong>TTFT</strong>) and the end.</p>
+  <p>A <strong>token</strong> is a chunk of text (often ~¾ of an English word). Speed is tokens per second, not words per second.</p>
+  <pre class="formula">prompt  →  prefill (ingest all prompt tokens)  →  first output token (TTFT)
+         →  decode (more tokens)  →  stop</pre>
+
+  <h2>2. Field dictionary</h2>
+  <div class="card">
+    <dl>
+      <dt>condition</dt>
+      <dd><code>manual</code> = you/we tapped Generate with the short prompt. <code>sustained_N/20</code> = Nth run in the 20-in-a-row stress test, using the long briefing prompt.</dd>
+      <dt>model</dt>
+      <dd>Which GGUF was in RAM. Here always Qwen 2.5 0.5B Q4.</dd>
+      <dt>loadMs</dt>
+      <dd>Milliseconds to load weights into llama.cpp (this session: <strong>1515 ms</strong>). Same number repeats because we did not reload between Generates. This is “cold load once,” not paid on every chat turn.</dd>
+      <dt>promptChars / promptTokEst</dt>
+      <dd>Character count, and a <em>rough</em> token guess (<code>chars / 4</code>). Not the real tokenizer. Fine for ballpark; not for a paper.</dd>
+      <dt>outTokens</dt>
+      <dd>How many pieces the model actually emitted (we count streamed llama.cpp tokens).</dd>
+      <dt>TTFT (ms)</dt>
+      <dd>Time to first token: send → first output. This is what a user feels. For a spoken 2-second budget, this is the number that matters most.</dd>
+      <dt>total (ms)</dt>
+      <dd>Until generation finished. Includes prefill + whole reply.</dd>
+      <dt>prefill tok/s (estimated)</dt>
+      <dd><code>promptTokEst / (TTFT seconds)</code>. Noisy on tiny prompts (11 tokens). More meaningful on the long prompt (~1800 est. tokens).</dd>
+      <dt>decode tok/s</dt>
+      <dd><code>(outTokens − 1) / ((total − TTFT) seconds)</code>. Speed of writing the reply after the first token.</dd>
+      <dt>RSS / PSS (KB)</dt>
+      <dd>Android memory of <em>our app process</em>. PSS ~626 MB here (~0.61 GB) is the fairer “how much RAM does this cost.” RSS in our log is a private/shared mix and jumps around; use PSS for the assignment table.</dd>
+      <dt>availRAM (MB)</dt>
+      <dd>Free RAM left on the phone, not the model size. ~2.0–2.3 GB free means we were not at the OOM cliff.</dd>
+      <dt>battery % / charge_uah</dt>
+      <dd>% is coarse (stayed 79%). <code>charge_uah</code> is microamp-hours remaining — it dropped ~11.6 mAh over these runs. Better than % for a short bench.</dd>
+      <dt>preview</dt>
+      <dd>Start of the model’s text. Quality check, not a speed metric.</dd>
+    </dl>
+  </div>
+
+  <h2>3. Your actual numbers</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Run</th>
+        <th>Prompt</th>
+        <th>TTFT</th>
+        <th>Prefill est.</th>
+        <th>Decode</th>
+        <th>Total</th>
+        <th>PSS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>manual</td>
+        <td>short (~11 tok)</td>
+        <td class="good">177 ms</td>
+        <td class="warn">62 tok/s*</td>
+        <td class="good">84 tok/s</td>
+        <td>1.0 s</td>
+        <td>626 MB</td>
+      </tr>
+      <tr>
+        <td>sustained 1</td>
+        <td>long (~1800 tok est.)</td>
+        <td class="bad">12.6 s</td>
+        <td>143 tok/s</td>
+        <td>55 tok/s</td>
+        <td>18.9 s</td>
+        <td>626 MB</td>
+      </tr>
+      <tr>
+        <td>sustained 2</td>
+        <td>same long</td>
+        <td class="bad">22.5 s</td>
+        <td>80 tok/s</td>
+        <td>35 tok/s</td>
+        <td>32.6 s</td>
+        <td>626 MB</td>
+      </tr>
+      <tr>
+        <td>sustained 3</td>
+        <td>same long</td>
+        <td class="bad">33.9 s</td>
+        <td>53 tok/s</td>
+        <td>29 tok/s</td>
+        <td>46.0 s</td>
+        <td>626 MB</td>
+      </tr>
+      <tr>
+        <td>sustained 4</td>
+        <td>same long</td>
+        <td class="bad">42.2 s</td>
+        <td>43 tok/s</td>
+        <td>24 tok/s</td>
+        <td>67.1 s</td>
+        <td>626 MB</td>
+      </tr>
+      <tr>
+        <td>sustained 5</td>
+        <td colspan="6" class="bad">Discard — 0 tokens, 18 ms. Logger overlapped the next run; not a real measurement.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">*Short-prompt prefill tok/s is unreliable: 11 estimated tokens in 177 ms. Prefer the long-prompt prefill column.</p>
+
+  <h2>4. Are they good?</h2>
+  <h3>Compared with “a phone LLM that chats”</h3>
+  <p>Yes, for this <strong>0.5B</strong> model. Human reading is roughly 3–5 words/s. <strong>24–84 tok/s decode</strong> is faster than you can read. Short-prompt <strong>TTFT 177 ms</strong> is well inside a 2-second spoken budget <em>if the model is already loaded</em> and the prompt is short (a voice turn, not a 1800-token dump).</p>
+  <h3>Compared with Ordo’s two-second spoken product</h3>
+  <p>The long prompt is the assignment’s 500+ token <em>prefill stress test</em>, not a realistic “user just spoke.” <strong>12–42 s to first token</strong> would feel broken. Load time (1.5 s) barely matters after the first turn. Peak RAM (~0.6 GB PSS) is comfortable on 8 GB. The metric that would fail the product SLO is <strong>TTFT on a long context</strong>, not decode tok/s.</p>
+  <h3>Compared with “did we hit GPU/NPU?”</h3>
+  <p>No. This is CPU llama.cpp. These speeds are plausible for a 0.5B Q4 on Snapdragon 8 Gen 3. A 1B or 3B model will be slower. GPU/NPU (LiteRT / Vulkan / QNN) is the “what we’d try next” lever, not something these rows prove.</p>
+  <h3>Sustained load (the interesting part)</h3>
+  <p>Decode <strong>55 → 35 → 29 → 24 tok/s</strong> and TTFT <strong>12.6 → 42 s</strong> on identical prompts. That is the phone getting hot / clocks dropping. The assignment asked exactly this. Throughput did <em>not</em> hold.</p>
+  <h3>Quality (not speed)</h3>
+  <p>On the short prompt the 0.5B model explained “4-bit quantization” as analog DSP, not ML weight compression. Fast but not trustworthy. A 1B+ instruct model is for the quality side of the take-home.</p>
+
+  <h2>5. Caveats (so we don’t over-claim in the README)</h2>
+  <ul>
+    <li>Prefill tok/s uses estimated prompt tokens and TTFT, not llama.cpp’s native <code>n_p_eval / t_p_eval_ms</code> yet.</li>
+    <li>The 20-run stopped at 5 because overlapping Generate calls confused the engine. Fix that before quoting a full 20-run battery number.</li>
+    <li>PSS stuck at 626181 KB looks like a sticky reading; RSS moving 384 → 448 MB is the more live private-memory signal until we tighten the RAM probe.</li>
+    <li>Context in the engine is 8192 tokens; the model was trained with a much larger window. Long prompts still fit, but not “full 32k.”</li>
+  </ul>
+
+  <h2>6. What to measure next</h2>
+  <ol>
+    <li>Same 0.5B at Q8 (does half the bits half the latency? almost certainly no).</li>
+    <li>Llama 3.2 1B Q4 vs Q8 on this same S24.</li>
+    <li>Short-prompt TTFT with the model already loaded — that is the spoken-SLO row.</li>
+    <li>Battery saver / background / memory pressure, after the 20-run loop is reliable.</li>
+  </ol>
+</main>
+</body>
+</html>

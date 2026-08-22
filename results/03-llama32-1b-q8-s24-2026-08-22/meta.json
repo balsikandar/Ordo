@@ -1,0 +1,58 @@
+{
+  "id": "03-llama32-1b-q8-s24-2026-08-22",
+  "captured": "2026-08-22T12:17:38.185+05:30",
+  "assignment_step": 6,
+  "device": {
+    "model": "SM-S921E",
+    "name": "Galaxy S24",
+    "android": 16,
+    "soc": "SM8650 Snapdragon 8 Gen 3",
+    "ram_sticker_gb": 8
+  },
+  "runtime": "llama.cpp via Arm AI Chat 0.1.0, CPU, in-app (com.ordo.takehome)",
+  "model": {
+    "family": "Llama 3.2",
+    "size": "1B Instruct",
+    "quant": "Q8_0",
+    "file": "Llama-3.2-1B-Instruct-Q8_0.gguf",
+    "bytes": 1321083008
+  },
+  "workload": "1 short Generate then 20 consecutive long-prompt generations (~1800 tok est. prompt), predictLength 128",
+  "load_ms": 6296,
+  "short": {
+    "ttft_ms": 221,
+    "decode_tps": 39.62,
+    "pss_kb": 2472527
+  },
+  "ttft_ms": {
+    "run1": 7341,
+    "run20": 14027,
+    "min": 6954,
+    "max": 14251,
+    "median": 12860
+  },
+  "prefill_tps_est": {
+    "run1": 245.47,
+    "run20": 128.47
+  },
+  "decode_tps": {
+    "run1": 30.36,
+    "run20": 19.89,
+    "min": 19.83,
+    "median": 22.65
+  },
+  "pss_kb": {
+    "run1": 2472527,
+    "run20": 2369447,
+    "peak": 2472527
+  },
+  "battery_pct": "69 throughout \u2014 USB plugged in; not a valid unplugged drain",
+  "wall_clock_min": 9.3,
+  "vs_llama_1b_q4": "Q8 file is larger (~1259 MiB vs 770 MiB) and PSS much higher (~2.4 GB vs ~1.26 GB). Long-prompt TTFT was *faster* than Q4 on this phone (see FINAL-results). Decode similar/slightly higher. Do not assume Q8 is slower.",
+  "notes": [
+    "Official 20/20. Do not confuse with results/03-...-PARTIAL from the overnight pause.",
+    "Prefill stayed above decode.",
+    "Battery % is USB-plugged.",
+    "Do not overwrite this folder."
+  ]
+}

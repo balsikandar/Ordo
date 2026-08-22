@@ -1,0 +1,57 @@
+Part 2 — AccessibilityService, second run (official Bluetooth page)
+Galaxy S24 SM-S921E, One UI / Android 16
+Captured 2026-08-22 13:37 IST
+
+This folder is the successful dump. Folder 05 is the first run: we
+landed on Samsung’s “Check Bluetooth tips” overlay instead of the page.
+
+What ran
+  1. APK install disables the service; re-enabled via
+     settings put secure enabled_accessibility_services
+     (com.ordo.takehome/com.ordo.takehome.OrdoA11yService).
+  2. App button opened Settings.
+  3. Service dumped Settings home → a11y-tree-settings.txt
+  4. Bluetooth is still not on Settings home. Tapped Connections.
+  5. Dumped Connections → a11y-tree-connections.txt
+     (Wi-Fi / Bluetooth / NFC rows each have a Switch sibling).
+  6. Tapped the Bluetooth *row*, not the Switch.
+  7. After-tap window was the Bluetooth page (title “Bluetooth”,
+     switchbar On, “Available devices”). No tip overlay this time.
+     a11y-tree-after-tap.txt and a11y-tree-bluetooth.txt match.
+
+Code change vs 05
+  findRowNotSwitch() prefers a clickable LinearLayout whose text is
+  “Bluetooth” over a Switch with the same label. 05 likely flipped
+  the switch (or raced into the tip). 06 opened the page.
+
+What surprised us
+  - OEM IA: Pixel would have Bluetooth on Settings home; One UI
+    nests it under Connections. Hard-coding one node fails.
+  - Same English label on two clickable nodes (row vs Switch).
+    findAccessibilityNodeInfosByText("Bluetooth") is not unique.
+    Tapping the first match can toggle radio instead of navigating.
+  - rootInActiveWindow is whatever is on top. 05 scraped a tip
+    overlay after a “successful” tap. 06 got the real page; the
+    overlay is still a real race (code now BACK-dismisses if it sees
+    sem_tip_popup / “Check Bluetooth tips”).
+  - The tree is not just buttons. Settings home includes the signed-in
+    Samsung account name. Connections includes the current Wi-Fi SSID.
+    Bluetooth includes the phone’s Bluetooth name in the visibility
+    copy. Accessibility can read any on-screen PII.
+  - Installing a new APK silently disables the service. A product
+    cannot assume the grant survives an update.
+
+What worries us for a product
+  - Permission is all-or-nothing. Once on, the service can tap
+    Settings, banking, OTP, anything on screen.
+  - Matching English strings breaks on other locales and OEM skins.
+  - Fixed delays (0.9–1.4 s) are racy against animations.
+  - Samsung tips steal the active window after a tap.
+  - adb can grant the service here; field users get a scary system
+    dialog and many will refuse. Do not treat adb grant as the
+    product path.
+
+PII in these dumps (redact before sharing a zip)
+  Samsung account name, Wi-Fi SSID, Bluetooth device name.
+
+Do not overwrite this folder. Do not overwrite 05.

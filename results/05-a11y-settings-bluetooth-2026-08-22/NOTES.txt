@@ -1,0 +1,33 @@
+Part 2 — AccessibilityService (Galaxy S24, One UI / Android 16)
+Captured 2026-08-22 12:50 IST
+
+What ran
+  1. User (via adb) enabled “Ordo Settings tapper”.
+  2. App button opened Settings.
+  3. Service dumped the on-screen tree → a11y-tree-settings.txt
+  4. “Bluetooth” is NOT on the Settings home list on this Samsung build.
+     First visible match path: Connections → Bluetooth.
+  5. Tapped Connections, dumped again → a11y-tree-connections.txt
+  6. Tapped Bluetooth. Window title became “Bluetooth”.
+     After-tap tree is a Samsung tip popup (“Check Bluetooth tips.”).
+
+What surprised us
+  - Settings IA is OEM-specific. A Pixel would have Bluetooth on the first page;
+    this S24 does not. Hard-coding “tap the Bluetooth node on Settings home”
+    fails. A product has to search, then fall back (Connections, Connected devices).
+  - The dump includes the signed-in Samsung account name on Settings home.
+    Accessibility can read PII that is on screen, not just “buttons.”
+  - After the tap, the active window was a tip overlay, not the full Bluetooth
+    page. rootInActiveWindow is whatever is on top — easy to scrape the wrong tree.
+  - Enabling the service via `settings put secure enabled_accessibility_services`
+    worked here. On many devices the user must toggle it in the UI and confirm
+    a scary dialog. Do not assume adb can grant this in the field.
+
+What worries us for a product
+  - Once enabled, the service can tap any on-screen control in other apps
+    (Settings, banking, OTP). The permission is all-or-nothing.
+  - Tree matching by English text (“Bluetooth”) breaks on other locales.
+  - Timing: we delayed 0.8–1.4 s. Animations and slow Settings make this racy.
+  - Samsung tip popups steal the active window after a successful tap.
+
+Do not overwrite this folder.

@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Ordo Take-Home</string>
+    <string name="status_starting">Starting llama.cpp engine…</string>
+    <string name="pick_gguf">Pick GGUF</string>
+    <string name="retry_load">Retry load (use cached file, no recopy)</string>
+    <string name="model_unknown">No model on disk yet.</string>
+    <string name="prompt_label">Prompt (this box is not the model name):</string>
+    <string name="generate">Generate</string>
+    <string name="bench20">20-run bench</string>
+    <string name="share_log">Share log</string>
+    <string name="long_prompt">Long prompt (500+ tok)</string>
+    <string name="prompt_hint">Prompt</string>
+    <string name="default_prompt">Explain 4-bit quantization in two sentences.</string>
+    <string name="a11y_button">Part 2: open Settings, dump tree, tap Bluetooth</string>
+    <string name="a11y_label">Ordo Settings tapper</string>
+    <string name="a11y_description">Part 2 of the Ordo take-home. Reads the Settings screen and taps Bluetooth. Used only for that demo.</string>
+</resources>

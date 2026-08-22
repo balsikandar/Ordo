@@ -1,0 +1,6 @@
+13:37:10.675  dumped Settings (34 lines)
+13:37:10.690  Bluetooth not on Settings home; tapped Connections
+13:37:12.120  dumped Connections
+13:37:12.135  tapped Bluetooth row (not the switch)
+13:37:13.545  dumped Bluetooth page
+13:37:13.545  TAPPED Bluetooth. Trees written under files/results/a11y-*.txt

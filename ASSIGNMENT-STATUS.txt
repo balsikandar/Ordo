@@ -1,0 +1,170 @@
+Ordo take-home — living status
+Last updated: 2026-08-22 03:52 IST
+Device: Galaxy S24 SM-S921E, Android 16, Snapdragon 8 Gen 3 (SM8650), ~7 GB MemTotal / 8 GB sticker
+Dev machine: MacBook Pro M2 Pro 18 GB
+Repo: /Users/bali/Desktop/Ordo
+Do NOT use RAM Plus as extra RAM for benches (swap, lying RSS). Keep it off for the main table.
+
+================================================================================
+WHERE WE ARE (one paragraph)
+================================================================================
+STAGE: Part 1, first model only (Qwen 2.5 0.5B Instruct Q4), running inside a real
+Android app via llama.cpp (Arm AI Chat). We have load + Generate + a log/share
+button. We do NOT yet have the assignment's interesting comparison (same model
+at Q4 and Q8), nor a second model family, nor a complete stress matrix, nor
+Part 2 AccessibilityService.
+
+Current on-phone model: copy of
+  Download/qwen2.5-0.5b-instruct-q4_k_m.gguf
+  stored as app-private files/models/chat.gguf (~468 MB)
+  "Model ready / cached" = that copy is already in llama.cpp RAM. Pick GGUF
+  again only to SWITCH files (overwrites chat.gguf and reloads).
+
+================================================================================
+ASSIGNMENT REQUIREMENTS vs STATUS
+================================================================================
+
+PART 1 — Run a model on the phone
+---------------------------------
+REQ-1  Two small quantized LMs from Gemma / Qwen / Llama 3.2 / SmolLM / Phi,
+       0.5B–3B band, running LOCALLY.
+       STATUS: PARTIAL. Only Qwen 2.5 0.5B Q4 is running.
+       MISSING: second family (planned: Llama 3.2 1B).
+
+REQ-2  Same model at two quantization levels (Q4 and Q8). Brief says this
+       comparison is the interesting one.
+       STATUS: NOT STARTED.
+       Q4 = ~4 bits per weight, smaller file, slightly lower quality.
+       Q8 = ~8 bits per weight, bigger file, closer to original.
+       Halving bits does NOT automatically halve latency (memory bandwidth +
+       dequant cost). We must MEASURE, not assume.
+       PLANNED: Llama 3.2 1B Instruct Q4_K_M (~808 MB) AND Q8_0 (~1.32 GB)
+       on the same S24, same prompt, same app.
+
+REQ-3  Runs MUST be inside an actual Android app process, not Termux.
+       STATUS: DONE. Package com.ordo.takehome, llama.cpp via com.arm:ai-chat:0.1.0.
+
+REQ-4  UI does not matter. Debug screen is fine.
+       STATUS: DONE (ugly on purpose).
+
+REQ-5  Metrics, prefill and decode SEPARATELY:
+         - Prefill tok/s (long prompt 500+ tokens)
+         - Decode tok/s
+         - Time to first token (TTFT)
+         - Peak RAM
+         - Model load time (cold)
+         - Battery drain (e.g. 20 consecutive generations)
+       STATUS: INSTRUMENTED, DATA INCOMPLETE.
+       We log TTFT, estimated prefill tok/s (chars/4 over TTFT — noisy),
+       decode tok/s, loadMs, RSS/PSS, battery % and uAh.
+       HAVE: 1 short run + 4 usable long sustained runs (run 5 is a bug, discard).
+       MISSING: native llama.cpp prefill counters; full 20-run; Q4 vs Q8 table.
+
+REQ-6  Under stress, report what changes:
+         1. Sustained load — throughput hold or fall?
+         2. Battery saver on
+         3. Memory pressure (heavy apps open)
+         4. Backgrounded mid-generation
+         5. Hot phone vs cold phone
+       STATUS: PARTIAL.
+       Sustained: decode 55 → 24 tok/s, TTFT 12.6s → 42s over 4 long runs
+       (thermal). 20-run loop hung at 5 (overlapping Generate / coroutine bug).
+       2–5: NOT RUN.
+
+REQ-7  Shipping questions — WRITE ONLY, do not implement:
+         - How a 1–2 GB model gets onto the phone
+         - Keeping inference off the main thread
+         - What happens when Android reclaims memory
+         - Load/unload strategy for a shipping app
+       STATUS: NOT WRITTEN into the submission README yet (discussed in plan).
+
+PART 2 — AccessibilityService
+-----------------------------
+REQ-8  Minimal app with AccessibilityService that:
+         1. Requests and receives accessibility permission
+         2. Opens Settings
+         3. Reads on-screen elements and logs them
+         4. Taps one specific element (e.g. Bluetooth)
+       Then: what surprised you / what worries you about building a product on this API.
+       STATUS: NOT STARTED.
+
+DELIVERABLE
+-----------
+REQ-9  2–4 pages or repo+README covering: setup, results table, what surprised
+       you, explanation, what didn't work, what you'd try next.
+       STATUS: Repo exists; explainer HTML exists; submission README not done.
+
+================================================================================
+Q4 vs Q8 — what the assignment means (for later runs)
+================================================================================
+Quantization = store each weight with fewer bits so the file fits in phone RAM.
+
+  F16 (not required) ~2 bytes/weight
+  Q8  ~1 byte/weight     Llama 3.2 1B Q8_0  ~1.32 GB file
+  Q4  ~0.5 byte/weight   Llama 3.2 1B Q4_K_M ~0.81 GB file
+
+Same architecture, same tokenizer, different precision. Compare:
+  file size, load time, peak PSS, TTFT, prefill tok/s, decode tok/s, quality of
+  a fixed prompt. Expect: Q4 smaller; latency NOT 2× better; decode often
+  bandwidth-bound.
+
+Current Qwen 0.5B run is Q4 ONLY. Need a Q8 of the SAME model (or Llama 3.2
+1B Q4+Q8) before we can fill the assignment table's Quant column properly.
+
+================================================================================
+HARDWARE / PATHS
+================================================================================
+App:     /Users/bali/Desktop/Ordo
+APK:     com.ordo.takehome
+GGUF on phone Download: qwen2.5-0.5b-instruct-q4_k_m.gguf (~469 MB)
+App copy: /data/user/0/com.ordo.takehome/files/models/chat.gguf
+Logs on phone: files/results/bench-log.txt (TSV) + bench-log-readable.txt
+Share:   in-app "Share log" → Slack etc.
+Mac explainer: /Users/bali/Desktop/Ordo/results/bench-explained.html
+Mac copy of share: attachments + this tracker
+
+RAM Plus: OFF for official numbers. Optional footnote run with it ON.
+
+================================================================================
+KEY NUMBERS SO FAR (Qwen 0.5B Q4, CPU llama.cpp, S24)
+================================================================================
+Load: 1515 ms. PSS ~626 MB. Battery % stuck 79%; uAh 3092360 → 3080720 (~11.6 mAh).
+
+manual (short prompt ~11 tok est):
+  TTFT 177 ms, decode 83.7 tok/s, total 1.0 s
+  QUALITY: model thought "4-bit quantization" was analog DSP, not ML weights.
+
+sustained long prompt (~1800 tok est, 500+ required):
+  run1 TTFT 12.6s  prefill~143  decode 55.5  total 18.9s
+  run2 TTFT 22.5s  prefill~80   decode 34.8  total 32.6s
+  run3 TTFT 33.9s  prefill~53   decode 28.9  total 46.0s
+  run4 TTFT 42.2s  prefill~43   decode 23.6  total 67.1s
+  run5 INVALID (0 tokens, 18 ms) — discard
+
+Verdict: short-prompt TTFT is good for a 2s spoken SLO if model already loaded.
+Long-prompt TTFT is not product-viable. Decode falling is the thermal finding.
+Prefill tok/s on tiny prompts is noisy (chars/4 estimate). CPU only, not NPU.
+
+================================================================================
+NEXT (in order)
+================================================================================
+1. Fix 20-run so Generates do not overlap (then finish sustained + battery).
+2. Download Llama 3.2 1B Q4_K_M and Q8_0, push to phone Download, Pick GGUF,
+   same prompts, fill assignment table Quant column.
+3. Optional: Qwen 0.5B Q8 for a small-model Q4/Q8 pair if 1B Q8 is tight.
+4. Stress 2–5 (battery saver, memory pressure, background, hot/cold).
+5. Part 2 AccessibilityService.
+6. Submission README (setup, table, surprises, shipping strategy).
+
+================================================================================
+STAGE LABELS (for chatting)
+================================================================================
+P1-APP        done
+P1-Q4-ONE     current (one Q4 model in-app)
+P1-Q4Q8       not started (same model two quants)
+P1-TWO-FAM    not started (second family)
+P1-METRICS    partial
+P1-STRESS     partial (thermal only)
+P1-SHIP-PROSE not started
+P2-A11Y       not started
+SUBMIT        not started

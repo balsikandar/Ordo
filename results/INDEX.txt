@@ -1,0 +1,13 @@
+Ordo results archive
+====================
+Canonical folder: /Users/bali/Downloads/Ordo-takehome/results/
+
+  01-qwen25-0.5b-q4-s24-2026-08-22              DONE
+  02-llama32-1b-q4-s24-2026-08-22               DONE
+  03-llama32-1b-q8-s24-2026-08-22               DONE (official; ignore -PARTIAL)
+  04-qwen25-0.5b-q8-s24-2026-08-22              DONE
+
+Table: /Users/bali/Downloads/Ordo-takehome/FINAL-results.html
+  05-a11y-settings-bluetooth-2026-08-22         DONE — Part 2 tree dumps + NOTES
+  05-a11y-settings-bluetooth-2026-08-22         DONE — Part 2 tree dumps + NOTES
+

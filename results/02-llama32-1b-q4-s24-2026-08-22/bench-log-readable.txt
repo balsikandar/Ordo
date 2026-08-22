@@ -1,0 +1,159 @@
+[2026-08-22T04:44:55.701+05:30] sustained_1/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=190
+  TTFT=18899 ms  total=25645 ms
+  prefill≈95.3 tok/s  decode≈28.0 tok/s
+  RSS=511760KB  PSS=1295152KB  availRAM=2079MB  battery=79%
+  preview=Here are three short bullets explaining why decode/tok/s is often lower than prefill/tok/s on a phone:
+
+[2026-08-22T04:45:28.928+05:30] sustained_2/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=158
+  TTFT=26078 ms  total=32171 ms
+  prefill≈69.1 tok/s  decode≈25.8 tok/s
+  RSS=543440KB  PSS=1295152KB  availRAM=2035MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:46:01.636+05:30] sustained_3/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=140
+  TTFT=26245 ms  total=31645 ms
+  prefill≈68.7 tok/s  decode≈25.7 tok/s
+  RSS=536840KB  PSS=1295152KB  availRAM=2254MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+[2026-08-22T04:46:36.029+05:30] sustained_4/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=130
+  TTFT=27839 ms  total=33229 ms
+  prefill≈64.7 tok/s  decode≈23.9 tok/s
+  RSS=537096KB  PSS=1295152KB  availRAM=2317MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:47:10.088+05:30] sustained_5/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=122
+  TTFT=27837 ms  total=32887 ms
+  prefill≈64.7 tok/s  decode≈24.0 tok/s
+  RSS=537036KB  PSS=1295152KB  availRAM=2269MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:47:44.508+05:30] sustained_6/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=130
+  TTFT=27810 ms  total=33165 ms
+  prefill≈64.8 tok/s  decode≈24.1 tok/s
+  RSS=537548KB  PSS=1295152KB  availRAM=2283MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:48:18.714+05:30] sustained_7/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=111
+  TTFT=28228 ms  total=33039 ms
+  prefill≈63.8 tok/s  decode≈22.9 tok/s
+  RSS=537472KB  PSS=1295152KB  availRAM=2173MB  battery=79%
+  preview=Here are the 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:48:54.550+05:30] sustained_8/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=132
+  TTFT=28895 ms  total=34667 ms
+  prefill≈62.4 tok/s  decode≈22.7 tok/s
+  RSS=537832KB  PSS=1295152KB  availRAM=2166MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+[2026-08-22T04:49:33.431+05:30] sustained_9/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=129
+  TTFT=31662 ms  total=37580 ms
+  prefill≈56.9 tok/s  decode≈21.6 tok/s
+  RSS=538968KB  PSS=1295152KB  availRAM=2205MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:50:11.847+05:30] sustained_10/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=115
+  TTFT=31725 ms  total=36954 ms
+  prefill≈56.8 tok/s  decode≈21.8 tok/s
+  RSS=538888KB  PSS=1315366KB  availRAM=2182MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+[2026-08-22T04:50:53.588+05:30] sustained_11/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=171
+  TTFT=32469 ms  total=40402 ms
+  prefill≈55.5 tok/s  decode≈21.4 tok/s
+  RSS=539644KB  PSS=1315366KB  availRAM=2173MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:51:33.966+05:30] sustained_12/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=131
+  TTFT=32660 ms  total=39008 ms
+  prefill≈55.2 tok/s  decode≈20.5 tok/s
+  RSS=534580KB  PSS=1315366KB  availRAM=2182MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:52:15.893+05:30] sustained_13/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=162
+  TTFT=32642 ms  total=40546 ms
+  prefill≈55.2 tok/s  decode≈20.4 tok/s
+  RSS=534860KB  PSS=1315366KB  availRAM=2182MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+[2026-08-22T04:52:57.871+05:30] sustained_14/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=163
+  TTFT=32645 ms  total=40579 ms
+  prefill≈55.2 tok/s  decode≈20.4 tok/s
+  RSS=534984KB  PSS=1315366KB  availRAM=2161MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode/ Tok/S is often lower than prefill/ Tok/S on a phone:
+
+[2026-08-22T04:53:38.207+05:30] sustained_15/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=132
+  TTFT=32592 ms  total=39025 ms
+  prefill≈55.3 tok/s  decode≈20.4 tok/s
+  RSS=534576KB  PSS=1315366KB  availRAM=2147MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+[2026-08-22T04:54:20.098+05:30] sustained_16/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=160
+  TTFT=32638 ms  total=40516 ms
+  prefill≈55.2 tok/s  decode≈20.2 tok/s
+  RSS=534528KB  PSS=1315366KB  availRAM=2166MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode Tok/S is often lower than prefill Tok/S on a phone:
+
+[2026-08-22T04:55:01.739+05:30] sustained_17/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=160
+  TTFT=32605 ms  total=40332 ms
+  prefill≈55.3 tok/s  decode≈20.6 tok/s
+  RSS=535008KB  PSS=1315366KB  availRAM=2160MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:55:45.094+05:30] sustained_18/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=192
+  TTFT=32609 ms  total=41882 ms
+  prefill≈55.3 tok/s  decode≈20.6 tok/s
+  RSS=535376KB  PSS=1316004KB  availRAM=2185MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:56:25.443+05:30] sustained_19/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=132
+  TTFT=32622 ms  total=38986 ms
+  prefill≈55.2 tok/s  decode≈20.6 tok/s
+  RSS=534804KB  PSS=1316004KB  availRAM=2161MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:
+
+[2026-08-22T04:57:06.219+05:30] sustained_20/20
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=731
+  promptChars=7210  promptTokEst=1802  outTokens=141
+  TTFT=32585 ms  total=39391 ms
+  prefill≈55.3 tok/s  decode≈20.6 tok/s
+  RSS=534588KB  PSS=1316004KB  availRAM=2189MB  battery=79%
+  preview=Here are 3 short bullets explaining why decode tok/s is often lower than prefill tok/s on a phone:

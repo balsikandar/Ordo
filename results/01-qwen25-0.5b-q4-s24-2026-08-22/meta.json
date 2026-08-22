@@ -1,0 +1,34 @@
+{
+  "id": "01-qwen25-0.5b-q4-s24-2026-08-22",
+  "captured": "2026-08-22T04:22:45+05:30",
+  "assignment_step": 5,
+  "device": {
+    "model": "SM-S921E",
+    "name": "Galaxy S24",
+    "android": 16,
+    "soc": "SM8650 Snapdragon 8 Gen 3",
+    "ram_sticker_gb": 8
+  },
+  "runtime": "llama.cpp via Arm AI Chat 0.1.0, CPU, in-app (com.ordo.takehome)",
+  "model": {
+    "family": "Qwen 2.5",
+    "size": "0.5B Instruct",
+    "quant": "Q4_K_M",
+    "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "file_mb": 469
+  },
+  "workload": "20 consecutive long-prompt generations (~1800 tok est. prompt), predictLength 128 (model sometimes ran longer)",
+  "load_ms": 1099,
+  "ttft_ms": { "run1": 12918, "run20": 21615, "min": 12918, "max": 21615 },
+  "prefill_tps_est": { "run1": 139.5, "run20": 83.4 },
+  "decode_tps": { "run1": 56.5, "run20": 34.4, "min": 22.3, "median": 36.0 },
+  "pss_kb": { "run1": 738289, "run20": 787377 },
+  "battery_pct": "79 throughout — USB plugged in; not a valid unplugged drain number",
+  "wall_clock_min": 11.0,
+  "notes": [
+    "Prefill faster than decode.",
+    "Sustained: TTFT and decode worsened then flattened ~21.5s / ~35 tok/s.",
+    "0.5B quality is weak (often rambles).",
+    "Do not overwrite this folder when Step 6 starts."
+  ]
+}

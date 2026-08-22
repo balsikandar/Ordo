@@ -1,0 +1,56 @@
+{
+  "id": "04-qwen25-0.5b-q8-s24-2026-08-22",
+  "captured": "2026-08-22T12:49:22.809+05:30",
+  "assignment_step": 6,
+  "device": {
+    "model": "SM-S921E",
+    "name": "Galaxy S24",
+    "android": 16,
+    "soc": "SM8650 Snapdragon 8 Gen 3",
+    "ram_sticker_gb": 8
+  },
+  "runtime": "llama.cpp via Arm AI Chat 0.1.0, CPU, in-app (com.ordo.takehome)",
+  "model": {
+    "family": "Qwen 2.5",
+    "size": "0.5B Instruct",
+    "quant": "Q8_0",
+    "file": "Qwen2.5-0.5B-Instruct-Q8_0.gguf",
+    "bytes": 531068480
+  },
+  "workload": "1 short Generate then 20 consecutive long-prompt generations (~1800 tok est.)",
+  "load_ms": 2832,
+  "short": {
+    "ttft_ms": 75,
+    "decode_tps": 77.46,
+    "pss_kb": 1115649
+  },
+  "ttft_ms": {
+    "run1": 5501,
+    "run20": 7038,
+    "min": 5368,
+    "max": 7107,
+    "median": 6999
+  },
+  "prefill_tps_est": {
+    "run1": 327.58,
+    "run20": 256.04
+  },
+  "decode_tps": {
+    "run1": 55.82,
+    "run20": 42.66,
+    "min": 38.87,
+    "median": 42.01
+  },
+  "pss_kb": {
+    "run1": 1115649,
+    "run20": 1173141,
+    "peak": 1173141
+  },
+  "battery_pct": "79 \u2014 USB plugged in; not a valid unplugged drain",
+  "wall_clock_min": 6.4,
+  "vs_qwen_0.5b_q4": "Q8 file ~506 MiB vs Q4 ~469 MB. Decode similar. Long TTFT faster on Q8 in this session (same pattern as Llama Q4 vs Q8). PSS higher.",
+  "notes": [
+    "Official 20/20. Do not overwrite.",
+    "USB-plugged battery %."
+  ]
+}
