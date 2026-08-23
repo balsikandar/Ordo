@@ -78,6 +78,41 @@ object SweepPlan {
         else -> 0
     }
 
+    fun helpGuideBody(): String = buildString {
+        append(
+            """
+            When you tap RUN ON QWEN + LLAMA… on Home, the app runs exactly $TOTAL_STEPS sequential tests — not in parallel, with only one model loaded in RAM at a time.
+            """.trimIndent(),
+        )
+        append("\n\n")
+        append(
+            """
+            Why $TOTAL_STEPS and not more?
+            • 4 models × 3 tests each = $TOTAL_STEPS. That is the minimum matrix the assignment asks for: every required GGUF, plus load time, a short generate, and the long prefill prompt.
+            • The 20-run thermal bench is excluded from the sweep. Adding it for all four models would mean 80 extra back-to-back generations (~45+ minutes, heavy throttling). Those official numbers are frozen on Results and available per model card if you want to rerun one.
+            • Assignment B (accessibility demo) is a separate flow — not part of these $TOTAL_STEPS.
+            • You can still run individual loads/generates from each model card; the sweep is just the full scripted pass in one sitting.
+            """.trimIndent(),
+        )
+        append("\n\nThe $TOTAL_STEPS test cases:\n")
+        buildSteps().forEach { step ->
+            val model = BenchModels.byId(step.modelId)
+            val line = when (step.phase) {
+                "load" ->
+                    "Test ${step.index} — Load ${model.title}: copy GGUF from Download into llama.cpp; measure load ms (generation comes next)."
+                "short" ->
+                    "Test ${step.index} — Short prompt on ${model.title}: your question (or default); measures TTFT, estimated prefill tok/s, decode tok/s, peak PSS."
+                "long" ->
+                    "Test ${step.index} — Long prompt on ${model.title}: ~500+ token assignment briefing; stress-tests batched prefill before decode."
+                else -> "Test ${step.index} — ${step.label}"
+            }
+            append("• ")
+            appendLine(line)
+        }
+        append("\n")
+        append("On the sweep screen, tap any step row to see what it does, its input, and expected output — same definitions as above.")
+    }
+
     fun stepDetail(step: SweepStepUi, userPrompt: String): SweepStepDetail {
         val model = BenchModels.byId(step.modelId)
         return when (step.phase) {

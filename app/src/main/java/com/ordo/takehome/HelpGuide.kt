@@ -35,8 +35,12 @@ object HelpGuide {
                 3. Long ~500+ token assignment prompt (prefill stress test)
                 4. Optional 20-run thermal bench on each model card (official numbers already on Results)
 
-                “Run all models” on Home runs steps 1–3 sequentially on all four GGUFs and saves results on device.
+                “Run all models” on Home runs all ${SweepPlan.TOTAL_STEPS} steps sequentially (see “The ${SweepPlan.TOTAL_STEPS} sweep test cases” below).
             """.trimIndent(),
+        ),
+        HelpSection(
+            title = "The ${SweepPlan.TOTAL_STEPS} sweep test cases",
+            body = SweepPlan.helpGuideBody(),
         ),
         HelpSection(
             title = "Assignment B — AccessibilityService",
