@@ -80,7 +80,7 @@ class SweepFragment : Fragment() {
             }
         }
         binding.elapsedLine.text = when {
-            state.running || state.finished -> "Elapsed: ${formatElapsed(state.elapsedTotalMs)} · ${state.currentStepIndex.coerceAtLeast(0)} / ${state.totalSteps} steps"
+            state.running || state.finished -> "Elapsed: ${SweepCharts.formatElapsed(state.elapsedTotalMs)} · ${state.currentStepIndex.coerceAtLeast(0)} / ${state.totalSteps} steps"
             else -> ""
         }
         binding.progressBar.visibility = if (state.running || state.finished) View.VISIBLE else View.GONE
@@ -142,7 +142,7 @@ class SweepFragment : Fragment() {
                 badge.setBackgroundResource(R.drawable.bg_step_done)
                 badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.green))
                 spinner.visibility = View.GONE
-                status.text = step.elapsedMs?.let { formatElapsed(it) } ?: "Done"
+                status.text = step.elapsedMs?.let { SweepCharts.formatElapsed(it) } ?: "Done"
                 status.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary))
             }
             "failed" -> {
@@ -245,56 +245,16 @@ class SweepFragment : Fragment() {
     }
 
     private fun bindTable(rows: List<SweepResultRow>, finished: Boolean) {
-        binding.resultTable.removeAllViews()
-        if (rows.isEmpty()) {
-            val hint = android.widget.TextView(requireContext()).apply {
-                text = if (finished) "No result rows (models may have been skipped)." else "Table fills in as each test completes."
-                setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary))
-                textSize = 13f
-            }
-            binding.resultTable.addView(hint)
-            return
-        }
-        binding.resultTable.addView(buildTableRow("Model", "Quant", "Test", "TTFT", "Prefill", "Decode", "PSS", "Total", bold = true))
-        for (row in rows) {
-            binding.resultTable.addView(
-                buildTableRow(row.model, row.quant, row.test, row.ttft, row.prefill, row.decode, row.pss, row.totalMs),
-            )
-        }
-    }
-
-    private fun buildTableRow(
-        model: String,
-        quant: String,
-        test: String,
-        ttft: String,
-        prefill: String,
-        decode: String,
-        pss: String,
-        total: String,
-        bold: Boolean = false,
-    ): View {
-        val row = ItemSweepTableRowBinding.inflate(layoutInflater, binding.resultTable, false)
-        row.cellModel.text = model
-        row.cellQuant.text = quant
-        row.cellTest.text = test
-        row.cellTtft.text = ttft
-        row.cellPrefill.text = prefill
-        row.cellDecode.text = decode
-        row.cellPss.text = pss
-        row.cellTotal.text = total
-        if (bold) {
-            listOf(row.cellModel, row.cellQuant, row.cellTest, row.cellTtft, row.cellPrefill, row.cellDecode, row.cellPss, row.cellTotal)
-                .forEach { it.setTypeface(it.typeface, android.graphics.Typeface.BOLD) }
-            row.root.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.card_border))
-        }
-        return row.root
-    }
-
-    private fun formatElapsed(ms: Long): String {
-        val sec = ms / 1000
-        val min = sec / 60
-        return if (min > 0) "${min}m ${sec % 60}s" else "${sec}s"
+        SweepResultTable.bindTable(
+            binding.resultTable,
+            layoutInflater,
+            rows,
+            emptyHint = if (finished) {
+                "No result rows (models may have been skipped)."
+            } else {
+                "Table fills in as each test completes."
+            },
+        )
     }
 
     override fun onDestroyView() {

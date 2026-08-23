@@ -51,6 +51,59 @@ object SweepCharts {
         }.filter { it.values.size >= 2 }
     }
 
+    fun avgDecodeBars(context: android.content.Context, history: List<SavedSweepRun>): List<BarEntry> =
+        avgBars(context, history) { it.shortDecodeTps?.toFloat() }
+
+    fun avgLongTtftBars(context: android.content.Context, history: List<SavedSweepRun>): List<BarEntry> =
+        avgBars(context, history) { it.longTtftMs?.div(1000f)?.toFloat() }
+
+    fun avgDecodeComparison(context: android.content.Context, history: List<SavedSweepRun>): List<BarGroup> =
+        avgComparison(context, history) { it.shortDecodeTps?.toFloat() }
+
+    fun avgLongTtftComparison(context: android.content.Context, history: List<SavedSweepRun>): List<BarGroup> =
+        avgComparison(context, history) { it.longTtftMs?.div(1000f)?.toFloat() }
+
+    fun avgLongPrefillComparison(context: android.content.Context, history: List<SavedSweepRun>): List<BarGroup> =
+        avgComparison(context, history) { it.longPrefillTps?.toFloat() }
+
+    private fun avgBars(
+        context: android.content.Context,
+        history: List<SavedSweepRun>,
+        value: (SavedSweepSlot) -> Float?,
+    ): List<BarEntry> {
+        return BenchModels.all.mapNotNull { model ->
+            val values = history.mapNotNull { run ->
+                run.slots.firstOrNull { it.modelId == model.id }?.let(value)
+            }
+            if (values.isEmpty()) return@mapNotNull null
+            BarEntry(
+                label = model.title.replace("  ·  ", "\n"),
+                value = values.average().toFloat(),
+                color = barColor(context, model.id),
+            )
+        }
+    }
+
+    private fun avgComparison(
+        context: android.content.Context,
+        history: List<SavedSweepRun>,
+        value: (SavedSweepSlot) -> Float?,
+    ): List<BarGroup> {
+        fun avgFor(modelId: String): Float? {
+            val values = history.mapNotNull { run ->
+                run.slots.firstOrNull { it.modelId == modelId }?.let(value)
+            }
+            return if (values.isEmpty()) null else values.average().toFloat()
+        }
+        return comparisonGroups(
+            context,
+            avgFor(BenchModels.QWEN_Q4),
+            avgFor(BenchModels.QWEN_Q8),
+            avgFor(BenchModels.LLAMA_Q4),
+            avgFor(BenchModels.LLAMA_Q8),
+        )
+    }
+
     fun decodeComparison(context: android.content.Context, run: SavedSweepRun): List<BarGroup> =
         comparisonGroups(context, run) { it.shortDecodeTps?.toFloat() }
 

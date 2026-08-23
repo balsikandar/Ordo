@@ -42,12 +42,35 @@
             android:textColor="@color/text_primary"
             android:textSize="13sp" />
 
-        <TextView
-            android:id="@+id/historyMetrics"
+        <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="10dp"
+            android:scrollbars="horizontal">
+
+            <LinearLayout
+                android:id="@+id/runTable"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/runWinners"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:lineSpacingExtra="2dp"
             android:textColor="@color/green"
             android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/historyTapHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/history_tap_detail"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

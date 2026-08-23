@@ -2,7 +2,9 @@ package com.ordo.takehome
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -18,6 +20,7 @@ class MainActivity : AppCompatActivity() {
     lateinit var llm: LlmController
         private set
     private var awaitingStorageGrant = false
+    private var lastBackPressAt = 0L
     private lateinit var drawerToggle: ActionBarDrawerToggle
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,6 +39,20 @@ class MainActivity : AppCompatActivity() {
         )
         binding.drawerLayout.addDrawerListener(drawerToggle)
         binding.toolbar.setNavigationOnClickListener { onToolbarNavigationClick() }
+        onBackPressedDispatcher.addCallback(
+            this,
+            object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    when {
+                        supportFragmentManager.backStackEntryCount > 0 ->
+                            supportFragmentManager.popBackStack()
+                        binding.drawerLayout.isDrawerOpen(GravityCompat.START) ->
+                            binding.drawerLayout.closeDrawer(GravityCompat.START)
+                        else -> handleHomeBackPress()
+                    }
+                }
+            },
+        )
         binding.navigationView.setNavigationItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {
@@ -156,6 +173,16 @@ class MainActivity : AppCompatActivity() {
             binding.drawerLayout.isDrawerOpen(GravityCompat.START) ->
                 binding.drawerLayout.closeDrawer(GravityCompat.START)
             else -> binding.drawerLayout.openDrawer(GravityCompat.START)
+        }
+    }
+
+    private fun handleHomeBackPress() {
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastBackPressAt < 2000L) {
+            finish()
+        } else {
+            lastBackPressAt = now
+            Toast.makeText(this, R.string.press_back_again, Toast.LENGTH_SHORT).show()
         }
     }
 

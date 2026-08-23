@@ -110,7 +110,10 @@ object SweepPlan {
             appendLine(line)
         }
         append("\n")
-        append("On the sweep screen, tap any step row to see what it does, its input, and expected output — same definitions as above.")
+        append(
+            "On the sweep screen, tap any step row to see what it does, its input, and expected output — same definitions as above.\n\n" +
+                "Results lists a winner (model + Q4 or Q8) for each measurable outcome — load, short/long TTFT, prefill, decode, peak RAM. Different tests can crown different quants.",
+        )
     }
 
     fun stepDetail(step: SweepStepUi, userPrompt: String): SweepStepDetail {

@@ -58,15 +58,26 @@
     <string name="storage_permission_granted">Download folder access enabled.</string>
     <string name="storage_banner_body">Models load from Download. Turn on “All files access” once so Assignment A can find them.</string>
     <string name="history_heading">Your runs on this phone</string>
-    <string name="history_blurb">Last 10 “Run all models” attempts are saved in app storage. Charts use the most recent run; the trend chart compares short-prompt decode across runs.</string>
+    <string name="history_blurb">Last 10 “Run all models” sweeps are saved as full result tables below — same layout as during a live run. Scroll each table horizontally for all columns.</string>
     <string name="history_empty">No saved runs yet. Use Run all models on the home screen — results are stored automatically when a sweep finishes.</string>
-    <string name="chart_decode_title">Short prompt · decode speed (latest run)</string>
-    <string name="chart_ttft_title">Long prompt · TTFT seconds (latest run)</string>
+    <string name="history_tap_detail">Tap card for plain-text export of this run.</string>
+    <string name="charts_section_heading">Charts · combined across saved runs</string>
+    <string name="charts_section_blurb">Bar charts average your saved sweeps (up to 10). Use them to spot patterns — tables above keep each run’s exact numbers.</string>
+    <string name="winners_heading">Winners by test (model + quantization)</string>
+    <string name="chart_decode_title">Short prompt · decode speed (avg of %d runs)</string>
+    <string name="chart_ttft_title">Long prompt · TTFT seconds (avg of %d runs)</string>
     <string name="chart_trend_title">Decode trend across saved runs</string>
-    <string name="chart_compare_heading">Q4 vs Q8 comparison (latest run)</string>
+    <string name="chart_compare_heading">Q4 vs Q8 comparison (avg of %d runs)</string>
     <string name="chart_compare_decode">Short prompt decode</string>
     <string name="chart_compare_ttft">Long prompt TTFT</string>
     <string name="chart_compare_prefill">Long prompt prefill</string>
+    <string name="chart_hint_decode">Expectation: higher is better. More tokens per second after the first token — e.g. 86 tok/s is faster than 32 tok/s.</string>
+    <string name="chart_hint_ttft">Expectation: lower is better. Less waiting before the first token on the long prompt — e.g. 6 s beats 19 s.</string>
+    <string name="chart_hint_trend">Expectation: higher lines are faster decode. Flat or rising lines mean stable or improving speed across runs (watch thermal throttling).</string>
+    <string name="chart_hint_compare_decode">Expectation: taller bar = faster. Within each model family, compare Q4 (left) vs Q8 (right) — higher wins on decode.</string>
+    <string name="chart_hint_compare_ttft">Expectation: shorter bar = faster. Lower TTFT on the long prompt means quicker time-to-first-token.</string>
+    <string name="chart_hint_compare_prefill">Expectation: taller bar = faster. Higher prefill tok/s means the model ingests the long prompt more quickly.</string>
+    <string name="press_back_again">Press back again to exit</string>
     <string name="a11y_dump_title">What the helper saw</string>
     <string name="a11y_dump_subtitle">Raw accessibility tree or a simplified visual preview built from the same capture.</string>
     <string name="a11y_view_log">Log</string>

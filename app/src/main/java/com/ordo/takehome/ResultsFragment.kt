@@ -87,21 +87,26 @@ class ResultsFragment : Fragment() {
         val history = ordo().llm.sweepHistory()
         val empty = history.isEmpty()
         binding.historyEmpty.visibility = if (empty) View.VISIBLE else View.GONE
-        binding.chartsCard.visibility = if (empty) View.GONE else View.VISIBLE
+        val chartsVisible = if (empty) View.GONE else View.VISIBLE
+        binding.chartsCard.visibility = chartsVisible
+        binding.chartsSectionHeading.visibility = chartsVisible
+        binding.chartsSectionBlurb.visibility = chartsVisible
+        binding.winnersCard.visibility = chartsVisible
         binding.historyList.removeAllViews()
         if (empty) return
 
-        val latest = history.first()
-        binding.decodeChart.chartTitle = getString(R.string.chart_decode_title)
+        val runCount = history.size
+        binding.winnersSummary.text = SweepWinners.formatSummary(history)
+        binding.decodeChart.chartTitle = getString(R.string.chart_decode_title, runCount)
         binding.decodeChart.unitLabel = "tok/s"
-        binding.decodeChart.bars = SweepCharts.decodeBars(requireContext(), latest)
-        binding.ttftChart.chartTitle = getString(R.string.chart_ttft_title)
+        binding.decodeChart.bars = SweepCharts.avgDecodeBars(requireContext(), history)
+        binding.ttftChart.chartTitle = getString(R.string.chart_ttft_title, runCount)
         binding.ttftChart.unitLabel = "seconds"
-        binding.ttftChart.bars = SweepCharts.longTtftBars(requireContext(), latest)
+        binding.ttftChart.bars = SweepCharts.avgLongTtftBars(requireContext(), history)
         binding.trendChart.chartTitle = getString(R.string.chart_trend_title)
         binding.trendChart.yUnit = "tok/s"
         binding.trendChart.series = SweepCharts.decodeTrend(requireContext(), history)
-        bindComparisonCharts(latest)
+        bindComparisonCharts(history, runCount)
 
         for ((index, run) in history.withIndex()) {
             val item = ItemHistoryRunBinding.inflate(layoutInflater, binding.historyList, false)
@@ -114,18 +119,18 @@ class ResultsFragment : Fragment() {
             item.historyMeta.text =
                 "${SweepCharts.formatElapsed(run.elapsedTotalMs)} total · $okCount/4 models measured"
             item.historyPrompt.text = run.prompt
-            val decodes = run.slots.mapNotNull { it.shortDecodeTps }
-            item.historyMetrics.text = if (decodes.isEmpty()) {
-                "Some models were skipped or failed."
+            SweepResultTable.bindTable(
+                item.runTable,
+                layoutInflater,
+                SweepResultTable.rowsFromSavedRun(run),
+                emptyHint = "No measurements recorded for this run.",
+            )
+            val runWinners = SweepWinners.formatRunSummary(run)
+            if (runWinners.isBlank()) {
+                item.runWinners.visibility = View.GONE
             } else {
-                val best = run.slots.maxByOrNull { it.shortDecodeTps ?: 0.0 }
-                val slow = run.slots.minByOrNull { it.longTtftMs ?: Long.MAX_VALUE }
-                buildString {
-                    append("Fastest decode: ${best?.title} ≈ ${best?.shortDecodeTps?.let { "%.1f".format(it) } ?: "—"} tok/s")
-                    slow?.longTtftMs?.let {
-                        append(" · Longest TTFT: ${slow.title} ${it / 1000.0}s")
-                    }
-                }
+                item.runWinners.visibility = View.VISIBLE
+                item.runWinners.text = runWinners
             }
             item.root.setOnClickListener {
                 ResultSheetFragment.show(
@@ -138,16 +143,17 @@ class ResultsFragment : Fragment() {
         }
     }
 
-    private fun bindComparisonCharts(run: SavedSweepRun) {
+    private fun bindComparisonCharts(history: List<SavedSweepRun>, runCount: Int) {
+        binding.chartCompareHeading.text = getString(R.string.chart_compare_heading, runCount)
         binding.decodeCompareChart.chartTitle = getString(R.string.chart_compare_decode)
-        binding.decodeCompareChart.unitLabel = "tok/s · higher is faster"
-        binding.decodeCompareChart.groups = SweepCharts.decodeComparison(requireContext(), run)
+        binding.decodeCompareChart.unitLabel = "tok/s"
+        binding.decodeCompareChart.groups = SweepCharts.avgDecodeComparison(requireContext(), history)
         binding.ttftCompareChart.chartTitle = getString(R.string.chart_compare_ttft)
-        binding.ttftCompareChart.unitLabel = "seconds · lower is faster"
-        binding.ttftCompareChart.groups = SweepCharts.longTtftComparison(requireContext(), run)
+        binding.ttftCompareChart.unitLabel = "seconds"
+        binding.ttftCompareChart.groups = SweepCharts.avgLongTtftComparison(requireContext(), history)
         binding.prefillCompareChart.chartTitle = getString(R.string.chart_compare_prefill)
-        binding.prefillCompareChart.unitLabel = "tok/s · long prompt only"
-        binding.prefillCompareChart.groups = SweepCharts.longPrefillComparison(requireContext(), run)
+        binding.prefillCompareChart.unitLabel = "tok/s"
+        binding.prefillCompareChart.groups = SweepCharts.avgLongPrefillComparison(requireContext(), history)
     }
 
     private fun formatRunDetail(run: SavedSweepRun): String = buildString {

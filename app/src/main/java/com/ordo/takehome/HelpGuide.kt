@@ -108,7 +108,7 @@ object HelpGuide {
             body = """
                 1. Allow Download access if prompted; put four GGUF files in Download (filenames shown on each model card)
                 2. Home → Run all models (or open one model card and chat)
-                3. Results → charts, Q4 vs Q8 comparison, saved run history
+                3. Results → per-run tables, winners by test (model + Q4/Q8), charts averaged across runs
                 4. Assignment B → enable helper → Run demo → Preview captured UI
                 5. Share log from Results if you need to attach evidence
 
