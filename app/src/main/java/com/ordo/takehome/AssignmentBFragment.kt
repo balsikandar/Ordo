@@ -30,7 +30,8 @@ class AssignmentBFragment : Fragment() {
         }
         binding.runButton.setOnClickListener { startDemo() }
         binding.viewDumpButton.setOnClickListener { showDumpSheet() }
-        binding.resultCard.setOnClickListener { showDumpSheet() }
+        binding.previewUiButton.setOnClickListener { showDumpPreview() }
+        binding.resultCard.setOnClickListener { showDumpPreview() }
         if (requireArguments().getBoolean(ARG_SHOW_DUMP, false)) {
             view.post { showDumpSheet() }
         }
@@ -42,9 +43,13 @@ class AssignmentBFragment : Fragment() {
     }
 
     fun showDumpSheet() {
-        val body = A11yDump.format(requireContext())
         refreshDumpCard()
-        ResultSheetFragment.show(parentFragmentManager, "What the helper saw", body)
+        A11yDumpSheetFragment.show(parentFragmentManager)
+    }
+
+    fun showDumpPreview() {
+        refreshDumpCard()
+        A11yDumpSheetFragment.show(parentFragmentManager, startPreview = true)
     }
 
     private fun refreshStatus() {
@@ -61,9 +66,13 @@ class AssignmentBFragment : Fragment() {
     private fun refreshDumpCard() {
         if (!A11yDump.hasDump(requireContext())) {
             binding.resultCard.visibility = View.GONE
+            binding.viewDumpButton.visibility = View.GONE
+            binding.previewUiButton.visibility = View.GONE
             return
         }
         binding.resultCard.visibility = View.VISIBLE
+        binding.viewDumpButton.visibility = View.VISIBLE
+        binding.previewUiButton.visibility = View.VISIBLE
         val log = File(A11yDump.dir(requireContext()), "a11y-log.txt")
         val preview = if (log.exists()) log.readText() else "Lists are saved. Tap to read them in plain English, then the raw lines."
         binding.resultPreview.text = OrdoA11yService.lastResult.ifBlank { preview }

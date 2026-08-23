@@ -1,6 +1,8 @@
 package com.ordo.takehome
 
 import android.os.Bundle
+import android.text.TextUtils
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -91,10 +93,19 @@ class ModelTestFragment : Fragment() {
         }
 
         binding.chipRow.removeAllViews()
+        val chipHeight = dp(36)
+        val chipWidth = dp(112)
         for ((label, prompt) in BenchPrompts.chips) {
             val chip = Chip(requireContext())
             chip.text = label
             chip.isCheckable = false
+            chip.maxLines = 1
+            chip.ellipsize = TextUtils.TruncateAt.END
+            chip.chipMinHeight = chipHeight.toFloat()
+            chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+            chip.layoutParams = ViewGroup.MarginLayoutParams(chipWidth, chipHeight).apply {
+                marginEnd = dp(8)
+            }
             chip.setOnClickListener {
                 binding.promptInput.setText(prompt)
                 binding.promptInput.setSelection(prompt.length)
@@ -226,6 +237,9 @@ class ModelTestFragment : Fragment() {
             }
         }
     }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density).toInt()
 
     private fun confirmBench20() {
         AlertDialog.Builder(requireContext())

@@ -90,7 +90,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/result_card_hint"
+                    android:text="@string/a11y_preview_card_title"
                     android:textColor="@color/green"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -112,7 +112,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:layout_marginBottom="24dp"
             android:text="@string/view_a11y_dump" />
+
+        <Button
+            android:id="@+id/previewUiButton"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:text="@string/a11y_open_preview"
+            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

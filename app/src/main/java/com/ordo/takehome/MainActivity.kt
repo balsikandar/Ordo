@@ -6,7 +6,10 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.core.view.GravityCompat
 import com.ordo.takehome.databinding.ActivityMainBinding
+import androidx.drawerlayout.widget.DrawerLayout
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -15,6 +18,7 @@ class MainActivity : AppCompatActivity() {
     lateinit var llm: LlmController
         private set
     private var awaitingStorageGrant = false
+    private lateinit var drawerToggle: ActionBarDrawerToggle
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -23,7 +27,31 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
+        drawerToggle = ActionBarDrawerToggle(
+            this,
+            binding.drawerLayout,
+            binding.toolbar,
+            R.string.drawer_open,
+            R.string.drawer_close,
+        )
+        binding.drawerLayout.addDrawerListener(drawerToggle)
+        drawerToggle.syncState()
         binding.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        binding.navigationView.setNavigationItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    popToHome()
+                    binding.drawerLayout.closeDrawer(GravityCompat.START)
+                    true
+                }
+                R.id.nav_help -> {
+                    binding.drawerLayout.closeDrawer(GravityCompat.START)
+                    openHelp()
+                    true
+                }
+                else -> false
+            }
+        }
         supportFragmentManager.addOnBackStackChangedListener { syncToolbar() }
 
         if (savedInstanceState == null) {
@@ -89,6 +117,17 @@ class MainActivity : AppCompatActivity() {
 
     fun openResults() = push(ResultsFragment(), getString(R.string.results_title))
 
+    fun openHelp() {
+        val current = supportFragmentManager.findFragmentById(R.id.container)
+        if (current is HelpFragment) return
+        push(HelpFragment(), getString(R.string.nav_help))
+    }
+
+    fun popToHome() {
+        supportFragmentManager.popBackStackImmediate(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        syncToolbar()
+    }
+
     fun openSweep(prompt: String) = push(SweepFragment.newInstance(prompt), getString(R.string.run_all_title))
 
     fun openModelTest(id: String) {
@@ -110,11 +149,19 @@ class MainActivity : AppCompatActivity() {
     private fun syncToolbar() {
         val count = supportFragmentManager.backStackEntryCount
         if (count > 0) {
+            binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
             binding.toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material)
+            binding.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
             binding.toolbar.title = supportFragmentManager.getBackStackEntryAt(count - 1).name
         } else {
-            binding.toolbar.navigationIcon = null
+            binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
+            drawerToggle.isDrawerIndicatorEnabled = true
+            drawerToggle.syncState()
             binding.toolbar.title = getString(R.string.app_name)
+            val current = supportFragmentManager.findFragmentById(R.id.container)
+            binding.navigationView.setCheckedItem(
+                if (current is HelpFragment) R.id.nav_help else R.id.nav_home,
+            )
         }
     }
 

@@ -6,4 +6,26 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowBackground">@color/page_bg</item>
     </style>
+
+    <style name="OrdoToolbarButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minWidth">92dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="SweepTableCell">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+    </style>
 </resources>

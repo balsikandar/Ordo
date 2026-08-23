@@ -3,8 +3,57 @@ package com.ordo.takehome
 import android.content.Context
 import java.io.File
 
+data class A11yScreenMeta(
+    val id: String,
+    val shortTitle: String,
+    val filename: String,
+    val explain: String,
+)
+
 object A11yDump {
+    const val SCREEN_SETTINGS = "settings"
+    const val SCREEN_CONNECTIONS = "connections"
+    const val SCREEN_AFTER_TAP = "after_tap"
+    const val SCREEN_BLUETOOTH = "bluetooth"
+
+    private val allScreens = listOf(
+        A11yScreenMeta(
+            id = SCREEN_BLUETOOTH,
+            shortTitle = "Bluetooth",
+            filename = "a11y-tree-bluetooth.txt",
+            explain = "Target page. Should show Bluetooth title, switch, and Available devices.",
+        ),
+        A11yScreenMeta(
+            id = SCREEN_CONNECTIONS,
+            shortTitle = "Connections",
+            filename = "a11y-tree-connections.txt",
+            explain = "One UI Connections page. Wi-Fi / Bluetooth rows — we tap the Bluetooth row, not the tiny switch.",
+        ),
+        A11yScreenMeta(
+            id = SCREEN_SETTINGS,
+            shortTitle = "Settings",
+            filename = "a11y-tree-settings.txt",
+            explain = "Settings home. On Galaxy, Bluetooth is usually under Connections, not here.",
+        ),
+        A11yScreenMeta(
+            id = SCREEN_AFTER_TAP,
+            shortTitle = "After tap",
+            filename = "a11y-tree-after-tap.txt",
+            explain = "First snapshot after tapping Bluetooth. May be a Samsung tip popup instead of the real page.",
+        ),
+    )
+
     fun dir(context: Context): File = File(context.filesDir, "results").also { it.mkdirs() }
+
+    fun availableScreens(context: Context): List<A11yScreenMeta> {
+        val d = dir(context)
+        return allScreens.filter { File(d, it.filename).exists() }
+    }
+
+    fun readScreen(context: Context, filename: String): String? {
+        val f = File(dir(context), filename)
+        return f.takeIf { it.exists() }?.readText()
+    }
 
     fun format(context: Context): String {
         val dir = dir(context)
@@ -18,40 +67,16 @@ object A11yDump {
                 append(log.readText())
                 appendLine()
             }
-            fun add(title: String, explain: String, name: String) {
-                val f = File(dir, name)
-                if (!f.exists()) return
-                appendLine("=== $title ===")
-                appendLine(explain)
+            for (screen in allScreens) {
+                val f = File(dir, screen.filename)
+                if (!f.exists()) continue
+                appendLine("=== ${screen.shortTitle} ===")
+                appendLine(screen.explain)
                 appendLine(f.readText())
             }
-            add(
-                "Bluetooth page (what we wanted)",
-                "This should say Bluetooth at the top. “Available devices” = searching for headphones. The switch is On or Off.",
-                "a11y-tree-bluetooth.txt",
-            )
-            add(
-                "Right after the tap",
-                "Sometimes Samsung shows a tip popup first. If this looks like “Check Bluetooth tips,” that is the popup, not the real page.",
-                "a11y-tree-after-tap.txt",
-            )
-            add(
-                "Connections",
-                "The page under Settings. Wi-Fi / Bluetooth / NFC rows. We tap the Bluetooth row, not the tiny switch.",
-                "a11y-tree-connections.txt",
-            )
-            add(
-                "Settings home",
-                "The first Settings page. Bluetooth is usually not here on a Galaxy. The top row may be your Samsung account name.",
-                "a11y-tree-settings.txt",
-            )
             if (!contains("===")) append("No dump yet. Run the Part B demo first.")
         }
     }
 
-    fun hasDump(context: Context): Boolean {
-        val dir = dir(context)
-        return File(dir, "a11y-tree-bluetooth.txt").exists() ||
-            File(dir, "a11y-tree-settings.txt").exists()
-    }
+    fun hasDump(context: Context): Boolean = availableScreens(context).isNotEmpty()
 }

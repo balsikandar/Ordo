@@ -68,6 +68,12 @@ data class SweepUi(
     val waitingForPicker: String? = null,
     val finished: Boolean = false,
     val summary: String = "",
+    val steps: List<SweepStepUi> = emptyList(),
+    val currentStepIndex: Int = 0,
+    val totalSteps: Int = SweepPlan.TOTAL_STEPS,
+    val sweepStartedAt: Long = 0L,
+    val elapsedTotalMs: Long = 0L,
+    val resultRows: List<SweepResultRow> = emptyList(),
 )
 
 class LlmController(private val context: Context) {
@@ -302,35 +308,60 @@ class LlmController(private val context: Context) {
     suspend fun runSweep(prompt: String) {
         if (_sweep.value.running) return
         val p = prompt.trim().ifBlank { BenchPrompts.SHORT }
+        val startedAt = SystemClock.elapsedRealtime()
+        val planSteps = SweepPlan.buildSteps()
         _sweep.value = SweepUi(
             running = true,
             prompt = p,
-            log = "Starting the same tests on all four GGUFs.\nYour prompt, then the long assignment prompt, on Qwen Q4 / Qwen Q8 / Llama Q4 / Llama Q8.\n20-run is skipped here (already on Results; would take ~40 minutes).\n\n",
+            sweepStartedAt = startedAt,
+            totalSteps = SweepPlan.TOTAL_STEPS,
+            steps = planSteps,
+            log = buildString {
+                appendLine(SweepPlan.intro)
+                appendLine()
+                appendLine("Your prompt: $p")
+                appendLine()
+                append("Starting Test 1 of ${SweepPlan.TOTAL_STEPS}…")
+                appendLine()
+            },
             slots = BenchModels.all.map { SweepSlot(it.id, it.title, "waiting") },
         )
         try {
             for ((index, model) in BenchModels.all.withIndex()) {
+                val loadStep = SweepPlan.stepIndex(index, "load")
+                beginSweepStep(loadStep, "Loading ${model.title} (${model.quant})")
                 patchSlot(model.id) { it.copy(phase = "loading") }
-                appendSweep("(${index + 1}/4) Loading ${model.title}…")
-                _sweep.update { it.copy(current = "Loading ${model.title}") }
+                appendSweep("Test $loadStep/${SweepPlan.TOTAL_STEPS}: Loading ${model.title}…")
                 if (!loadForSweep(model)) {
+                    finishSweepStep(loadStep, "skipped")
                     patchSlot(model.id) {
                         it.copy(
                             phase = "failed",
                             error = "Not in Download: ${model.filename}. Put that file in the phone Download folder, then run again.",
                         )
                     }
+                    finishSweepStep(SweepPlan.stepIndex(index, "short"), "skipped")
+                    finishSweepStep(SweepPlan.stepIndex(index, "long"), "skipped")
                     appendSweep("Skipped ${model.title}.")
                     continue
                 }
+                finishSweepStep(loadStep, "done", lastLoadMs)
+
+                val shortStep = SweepPlan.stepIndex(index, "short")
+                beginSweepStep(shortStep, "${model.title} · your prompt")
                 patchSlot(model.id) { it.copy(phase = "your prompt") }
-                appendSweep("Your prompt on ${model.title}…")
-                _sweep.update { it.copy(current = "${model.title} · your prompt") }
+                appendSweep("Test $shortStep/${SweepPlan.TOTAL_STEPS}: Your prompt on ${model.title}…")
+                val shortStarted = SystemClock.elapsedRealtime()
                 val short = runOnce(p, "sweep_short_${model.id}", addToChat = false)
+                finishSweepStep(shortStep, if (short != null) "done" else "failed", SystemClock.elapsedRealtime() - shortStarted)
                 patchSlot(model.id) { it.copy(shortRecord = short, phase = "long prompt") }
-                appendSweep("Long assignment prompt on ${model.title}…")
-                _sweep.update { it.copy(current = "${model.title} · long prompt (500+ tokens)") }
+
+                val longStep = SweepPlan.stepIndex(index, "long")
+                beginSweepStep(longStep, "${model.title} · long prompt (500+ tokens)")
+                appendSweep("Test $longStep/${SweepPlan.TOTAL_STEPS}: Long assignment prompt on ${model.title}…")
+                val longStarted = SystemClock.elapsedRealtime()
                 val long = runOnce(BenchPrompts.long500, "sweep_long_${model.id}", addToChat = false)
+                finishSweepStep(longStep, if (long != null) "done" else "failed", SystemClock.elapsedRealtime() - longStarted)
                 val ok = short != null && long != null
                 patchSlot(model.id) {
                     it.copy(
@@ -339,20 +370,103 @@ class LlmController(private val context: Context) {
                         error = if (ok) null else "A generate failed",
                     )
                 }
-                appendSweep("Finished ${model.title}.")
+                appendSweep("Finished ${model.title} (${formatElapsed(SystemClock.elapsedRealtime() - startedAt)} total so far).")
+                _sweep.update { it.copy(resultRows = buildSweepResultRows()) }
             }
             val summary = buildSweepSummary()
+            val rows = buildSweepResultRows()
+            val elapsed = SystemClock.elapsedRealtime() - startedAt
+            val saved = SweepHistoryStore.fromSweepUi(p, elapsed, deviceLine(), _sweep.value.slots)
+            SweepHistoryStore.save(context, saved)
             _sweep.update {
-                it.copy(running = false, finished = true, summary = summary, current = "Done")
+                it.copy(
+                    running = false,
+                    finished = true,
+                    summary = summary,
+                    resultRows = rows,
+                    current = "All ${SweepPlan.TOTAL_STEPS} tests finished",
+                    currentStepIndex = SweepPlan.TOTAL_STEPS,
+                    elapsedTotalMs = elapsed,
+                )
             }
-            appendSweep("All four finished. Scroll down for the assignment-style table.")
+            appendSweep("Done in ${formatElapsed(elapsed)}. Saved to device (last ${SweepHistoryStore.load(context).size} runs kept).")
         } catch (t: Throwable) {
             Log.e(TAG, "sweep failed", t)
             _sweep.update {
-                it.copy(running = false, current = "Stopped: ${t.message ?: t.javaClass.simpleName}")
+                it.copy(
+                    running = false,
+                    current = "Stopped: ${t.message ?: t.javaClass.simpleName}",
+                    elapsedTotalMs = SystemClock.elapsedRealtime() - startedAt,
+                )
             }
             appendSweep("Stopped: ${t.message ?: t.javaClass.simpleName}")
         }
+    }
+
+    private fun beginSweepStep(stepIndex: Int, headline: String) {
+        _sweep.update { s ->
+            s.copy(
+                currentStepIndex = stepIndex,
+                current = "Test $stepIndex of ${SweepPlan.TOTAL_STEPS}: $headline",
+                elapsedTotalMs = if (s.sweepStartedAt > 0) SystemClock.elapsedRealtime() - s.sweepStartedAt else 0L,
+                steps = s.steps.map { step ->
+                    if (step.index == stepIndex) step.copy(status = "running", elapsedMs = null) else step
+                },
+            )
+        }
+    }
+
+    private fun finishSweepStep(stepIndex: Int, status: String, elapsedMs: Long? = null) {
+        _sweep.update { s ->
+            s.copy(
+                elapsedTotalMs = if (s.sweepStartedAt > 0) SystemClock.elapsedRealtime() - s.sweepStartedAt else 0L,
+                steps = s.steps.map { step ->
+                    if (step.index == stepIndex) step.copy(status = status, elapsedMs = elapsedMs) else step
+                },
+            )
+        }
+    }
+
+    private fun buildSweepResultRows(): List<SweepResultRow> {
+        val rows = mutableListOf<SweepResultRow>()
+        for (slot in _sweep.value.slots) {
+            val model = BenchModels.byId(slot.modelId)
+            slot.shortRecord?.let { rec ->
+                rows.add(
+                    SweepResultRow(
+                        model = model.family,
+                        quant = model.quant,
+                        test = "Your prompt",
+                        ttft = rec.ttftMs?.let { "${it} ms" } ?: "—",
+                        prefill = rec.prefillTpsEst?.let { "%.1f tok/s".format(it) } ?: "—",
+                        decode = rec.decodeTps?.let { "%.1f tok/s".format(it) } ?: "—",
+                        pss = "${rec.pssKb / 1024} MB",
+                        totalMs = "${rec.totalMs} ms",
+                    ),
+                )
+            }
+            slot.longRecord?.let { rec ->
+                rows.add(
+                    SweepResultRow(
+                        model = model.family,
+                        quant = model.quant,
+                        test = "Long prompt",
+                        ttft = rec.ttftMs?.let { "${it} ms" } ?: "—",
+                        prefill = rec.prefillTpsEst?.let { "%.1f tok/s".format(it) } ?: "—",
+                        decode = rec.decodeTps?.let { "%.1f tok/s".format(it) } ?: "—",
+                        pss = "${rec.pssKb / 1024} MB",
+                        totalMs = "${rec.totalMs} ms",
+                    ),
+                )
+            }
+        }
+        return rows
+    }
+
+    private fun formatElapsed(ms: Long): String {
+        val sec = ms / 1000
+        val min = sec / 60
+        return if (min > 0) "${min}m ${sec % 60}s" else "${sec}s"
     }
 
     private suspend fun loadForSweep(model: BenchModel): Boolean {
@@ -401,7 +515,7 @@ class LlmController(private val context: Context) {
                 appendLine("— ${slot.title} —")
                 if (slot.error != null) appendLine("  ${slot.error}")
                 slot.shortRecord?.let { rec ->
-                    appendLine("  Your prompt:  TTFT ${rec.ttftMs ?: "—"} ms  decode ≈ ${rec.decodeTps?.let { v -> "%.1f".format(v) } ?: "—"} tok/s  PSS ${rec.pssKb / 1024} MB  load ${rec.loadMs ?: "—"} ms")
+                    appendLine("  Your prompt:  TTFT ${rec.ttftMs ?: "—"} ms  prefill ≈ ${rec.prefillTpsEst?.let { v -> "%.1f".format(v) } ?: "—"} tok/s  decode ≈ ${rec.decodeTps?.let { v -> "%.1f".format(v) } ?: "—"} tok/s  PSS ${rec.pssKb / 1024} MB  load ${rec.loadMs ?: "—"} ms")
                     appendLine("  Reply: ${rec.outputPreview.take(280).replace('\n', ' ')}")
                 }
                 slot.longRecord?.let { rec ->
@@ -410,7 +524,7 @@ class LlmController(private val context: Context) {
                 }
                 appendLine()
             }
-            appendLine("How to read this: TTFT is wait until the first word. Prefill is swallowing the long prompt. Decode is words after that. PSS is RAM. Q8 is the bigger file — on this phone it was often faster on the long prompt, not slower.")
+            appendLine("How to read this: TTFT is wait until the first word. Prefill is prompt ingestion speed (estimated as prompt tokens ÷ TTFT). Decode is tokens after the first. PSS is RAM.")
             appendLine("20 consecutive runs (thermal) are on the Results page from the official benches, not re-run here.")
         }
     }
@@ -448,6 +562,8 @@ class LlmController(private val context: Context) {
             )
         }
     }
+
+    fun sweepHistory(): List<SavedSweepRun> = SweepHistoryStore.load(context)
 
     fun shareIntent(): Intent {
         val bundle = File(runLog.file.parentFile, "ordo-bench-share.txt")

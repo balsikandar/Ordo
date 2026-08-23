@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:orientation="horizontal"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/cellModel"
+        style="@style/SweepTableCell"
+        android:layout_width="140dp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/cellQuant"
+        style="@style/SweepTableCell"
+        android:layout_width="72dp" />
+
+    <TextView
+        android:id="@+id/cellTest"
+        style="@style/SweepTableCell"
+        android:layout_width="88dp" />
+
+    <TextView
+        android:id="@+id/cellTtft"
+        style="@style/SweepTableCell"
+        android:layout_width="72dp" />
+
+    <TextView
+        android:id="@+id/cellPrefill"
+        style="@style/SweepTableCell"
+        android:layout_width="80dp" />
+
+    <TextView
+        android:id="@+id/cellDecode"
+        style="@style/SweepTableCell"
+        android:layout_width="80dp" />
+
+    <TextView
+        android:id="@+id/cellPss"
+        style="@style/SweepTableCell"
+        android:layout_width="64dp" />
+
+    <TextView
+        android:id="@+id/cellTotal"
+        style="@style/SweepTableCell"
+        android:layout_width="72dp" />
+</LinearLayout>

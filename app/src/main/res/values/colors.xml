@@ -9,4 +9,8 @@
     <color name="text_secondary">#FF6D6E70</color>
     <color name="icon_circle">#FFB2E2BF</color>
     <color name="danger">#FFDA251C</color>
+    <color name="chart_qwen_q4">#FF23AB49</color>
+    <color name="chart_qwen_q8">#FF1B7A35</color>
+    <color name="chart_llama_q4">#FF5B9BD5</color>
+    <color name="chart_llama_q8">#FF2E6BA8</color>
 </resources>
