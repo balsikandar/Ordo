@@ -24,7 +24,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         llm = LlmController(applicationContext)
         binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView(binding.drawerLayout)
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowTitleEnabled(false)
         drawerToggle = ActionBarDrawerToggle(
@@ -35,8 +35,7 @@ class MainActivity : AppCompatActivity() {
             R.string.drawer_close,
         )
         binding.drawerLayout.addDrawerListener(drawerToggle)
-        drawerToggle.syncState()
-        binding.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        binding.toolbar.setNavigationOnClickListener { onToolbarNavigationClick() }
         binding.navigationView.setNavigationItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.nav_home -> {
@@ -125,6 +124,11 @@ class MainActivity : AppCompatActivity() {
 
     fun popToHome() {
         supportFragmentManager.popBackStackImmediate(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
+        if (supportFragmentManager.findFragmentById(R.id.container) !is HomeFragment) {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.container, HomeFragment())
+                .commit()
+        }
         syncToolbar()
     }
 
@@ -146,12 +150,21 @@ class MainActivity : AppCompatActivity() {
             .commit()
     }
 
+    private fun onToolbarNavigationClick() {
+        when {
+            supportFragmentManager.backStackEntryCount > 0 -> onBackPressedDispatcher.onBackPressed()
+            binding.drawerLayout.isDrawerOpen(GravityCompat.START) ->
+                binding.drawerLayout.closeDrawer(GravityCompat.START)
+            else -> binding.drawerLayout.openDrawer(GravityCompat.START)
+        }
+    }
+
     private fun syncToolbar() {
         val count = supportFragmentManager.backStackEntryCount
         if (count > 0) {
             binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
+            drawerToggle.isDrawerIndicatorEnabled = false
             binding.toolbar.setNavigationIcon(androidx.appcompat.R.drawable.abc_ic_ab_back_material)
-            binding.toolbar.setNavigationOnClickListener { onBackPressedDispatcher.onBackPressed() }
             binding.toolbar.title = supportFragmentManager.getBackStackEntryAt(count - 1).name
         } else {
             binding.drawerLayout.setDrawerLockMode(DrawerLayout.LOCK_MODE_UNLOCKED)
