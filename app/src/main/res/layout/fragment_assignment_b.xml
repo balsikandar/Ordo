@@ -180,11 +180,37 @@
             android:layout_marginTop="12dp"
             android:text="@string/enable_a11y" />
 
-        <Button
-            android:id="@+id/runButton"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/run_a11y" />
+            android:layout_marginTop="16dp"
+            android:text="@string/a11y_demos_heading"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/runBluetoothButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/run_a11y_bluetooth" />
+
+        <Button
+            android:id="@+id/runInstagramButton"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/run_a11y_instagram" />
+
+        <Button
+            android:id="@+id/runCalculatorButton"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/run_a11y_calculator" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/resultCard"

@@ -28,7 +28,9 @@ class AssignmentBFragment : Fragment() {
         binding.steps.text = AssignmentCopy.PART_B_STEPS
         binding.output.text = AssignmentCopy.PART_B_OUTPUT
         binding.enableButton.setOnClickListener { openEnableFlow() }
-        binding.runButton.setOnClickListener { startDemo() }
+        binding.runBluetoothButton.setOnClickListener { startDemo(A11yDemoFlow.SETTINGS_BT) }
+        binding.runInstagramButton.setOnClickListener { startDemo(A11yDemoFlow.INSTAGRAM_REELS) }
+        binding.runCalculatorButton.setOnClickListener { startDemo(A11yDemoFlow.CALCULATOR_SUM) }
         binding.viewDumpButton.setOnClickListener { showDumpSheet() }
         binding.previewUiButton.setOnClickListener { showDumpPreview() }
         binding.resultCard.setOnClickListener { showDumpPreview() }
@@ -64,7 +66,9 @@ class AssignmentBFragment : Fragment() {
             AssignmentCopy.PART_B_STATUS_OFF
         }
         binding.setupGuideCard.visibility = if (enabled) View.GONE else View.VISIBLE
-        binding.runButton.isEnabled = enabled
+        binding.runBluetoothButton.isEnabled = enabled
+        binding.runInstagramButton.isEnabled = enabled
+        binding.runCalculatorButton.isEnabled = enabled
         refreshDumpCard()
     }
 
@@ -83,21 +87,20 @@ class AssignmentBFragment : Fragment() {
         binding.resultPreview.text = OrdoA11yService.lastResult.ifBlank { preview }
     }
 
-    private fun startDemo() {
+    private fun startDemo(flow: A11yDemoFlow) {
         if (!OrdoA11yService.isEnabled(requireContext())) {
             binding.statusText.text = AssignmentCopy.PART_B_STATUS_OFF
             openEnableFlow()
             return
         }
-        File(requireContext().filesDir, "results/a11y-log.txt").delete()
-        OrdoA11yService.requestSettingsBluetooth()
-        binding.statusText.text = "Opening Settings. Watch the screen move, then this app will come back with the lists."
-        Toast.makeText(
-            requireContext(),
-            R.string.a11y_run_toast,
-            Toast.LENGTH_LONG,
-        ).show()
-        startActivity(Intent(Settings.ACTION_SETTINGS))
+        A11yDump.clearFlow(requireContext(), flow)
+        A11yDump.appendLogHeader(requireContext(), flow)
+        OrdoA11yService.request(flow)
+        binding.statusText.text = flow.startingStatus
+        Toast.makeText(requireContext(), R.string.a11y_run_toast, Toast.LENGTH_LONG).show()
+        if (flow == A11yDemoFlow.SETTINGS_BT) {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
+        }
     }
 
     override fun onDestroyView() {

@@ -18,6 +18,7 @@ class A11yDumpSheetFragment : BottomSheetDialogFragment() {
 
     private var _binding: SheetA11yDumpBinding? = null
     private val binding get() = _binding!!
+    private var selectedFlowId: String = A11yDemoFlow.SETTINGS_BT.cmd
     private var selectedScreenId: String = A11yDump.SCREEN_BLUETOOTH
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
@@ -39,26 +40,15 @@ class A11yDumpSheetFragment : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.sheetTitle.text = getString(R.string.a11y_dump_title)
-        val screens = A11yDump.availableScreens(requireContext())
-        if (screens.isEmpty()) {
+        val flows = A11yDump.availableFlows(requireContext())
+        if (flows.isEmpty()) {
             binding.sheetBody.text = getString(R.string.a11y_no_dump)
             binding.viewToggle.visibility = View.GONE
             return
         }
-        selectedScreenId = screens.first().id
-        binding.screenChips.removeAllViews()
-        for (screen in screens) {
-            val chip = Chip(requireContext())
-            chip.text = screen.shortTitle
-            chip.isCheckable = true
-            chip.tag = screen.id
-            chip.setOnClickListener {
-                selectedScreenId = screen.id
-                renderSelectedScreen()
-            }
-            binding.screenChips.addView(chip)
-            if (screen.id == selectedScreenId) chip.isChecked = true
-        }
+        selectedFlowId = flows.first().cmd
+        setupFlowChips(flows)
+        setupScreenChips()
         binding.viewToggle.check(if (openPreview) binding.previewButton.id else binding.logButton.id)
         openPreview = false
         binding.viewToggle.addOnButtonCheckedListener { _, checkedId, isChecked ->
@@ -74,6 +64,48 @@ class A11yDumpSheetFragment : BottomSheetDialogFragment() {
             renderPreview()
         }
         renderSelectedScreen()
+    }
+
+    private fun setupFlowChips(flows: List<A11yDemoFlow>) {
+        binding.flowChips.removeAllViews()
+        if (flows.size <= 1) {
+            binding.flowChips.visibility = View.GONE
+            return
+        }
+        binding.flowChips.visibility = View.VISIBLE
+        for (flow in flows) {
+            val chip = Chip(requireContext())
+            chip.text = flow.title
+            chip.isCheckable = true
+            chip.tag = flow.cmd
+            chip.setOnClickListener {
+                selectedFlowId = flow.cmd
+                setupScreenChips()
+                renderSelectedScreen()
+            }
+            binding.flowChips.addView(chip)
+            if (flow.cmd == selectedFlowId) chip.isChecked = true
+        }
+    }
+
+    private fun setupScreenChips() {
+        val flow = A11yDemoFlow.fromCmd(selectedFlowId) ?: return
+        val screens = A11yDump.screensForFlow(requireContext(), flow)
+        if (screens.isEmpty()) return
+        selectedScreenId = screens.first().id
+        binding.screenChips.removeAllViews()
+        for (screen in screens) {
+            val chip = Chip(requireContext())
+            chip.text = screen.shortTitle
+            chip.isCheckable = true
+            chip.tag = screen.id
+            chip.setOnClickListener {
+                selectedScreenId = screen.id
+                renderSelectedScreen()
+            }
+            binding.screenChips.addView(chip)
+            if (screen.id == selectedScreenId) chip.isChecked = true
+        }
     }
 
     private fun renderSelectedScreen() {
@@ -95,6 +127,15 @@ class A11yDumpSheetFragment : BottomSheetDialogFragment() {
             ?: return
         val raw = A11yDump.readScreen(requireContext(), screen.filename).orEmpty()
         val rows = A11yPreviewBuilder.build(raw)
+        val frame = A11yPreviewBuilder.sourceFrame(rows)
+        val hasSpatial = A11yTreeParser.hasSpatialData(raw) && frame != null
+        binding.spatialPreview.setPreview(rows, frame)
+        binding.spatialPreview.visibility = if (hasSpatial && binding.spatialPreview.hasContent()) {
+            View.VISIBLE
+        } else {
+            View.GONE
+        }
+        binding.spatialHint.visibility = if (hasSpatial) View.GONE else View.VISIBLE
         binding.previewList.removeAllViews()
         val titleRow = rows.firstOrNull { it.kind == A11yPreviewKind.SCREEN_TITLE }
         binding.previewScreenTitle.text = titleRow?.title ?: screen.shortTitle

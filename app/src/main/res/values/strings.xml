@@ -53,7 +53,11 @@
     <string name="a11y_setup_mock_installed">Installed apps</string>
     <string name="a11y_setup_mock_service">Ordo Settings tapper</string>
     <string name="a11y_setup_mock_toggle">Use service</string>
-    <string name="a11y_run_toast">Settings will open. The helper runs in the background — do not force-close this app.</string>
+    <string name="a11y_run_toast">The helper runs in the background — do not force-close this app.</string>
+    <string name="a11y_demos_heading">Pick a demo (helper must be ON)</string>
+    <string name="run_a11y_bluetooth">Demo 1: Settings → Bluetooth</string>
+    <string name="run_a11y_instagram">Demo 2: Home → Instagram → Reels</string>
+    <string name="run_a11y_calculator">Demo 3: Calculator 100 + 102</string>
     <string name="run_a11y">Run demo: Settings → Bluetooth</string>
     <string name="view_a11y_dump">View last dump</string>
     <string name="a11y_label">Ordo Settings tapper</string>
@@ -92,10 +96,13 @@
     <string name="chart_hint_compare_prefill">Expectation: taller bar = faster. Higher prefill tok/s means the model ingests the long prompt more quickly.</string>
     <string name="press_back_again">Press back again to exit</string>
     <string name="a11y_dump_title">What the helper saw</string>
-    <string name="a11y_dump_subtitle">Raw accessibility tree or a simplified visual preview built from the same capture.</string>
+    <string name="a11y_dump_subtitle">Raw accessibility tree or a preview built from the same capture — wireframe layout plus a readable list.</string>
     <string name="a11y_view_log">Log</string>
     <string name="a11y_view_preview">Preview</string>
     <string name="a11y_preview_heading">Reconstructed UI (from captured tree)</string>
+    <string name="a11y_preview_spatial_heading">Where on screen (wireframe)</string>
+    <string name="a11y_preview_spatial_hint">Boxes are scaled from captured screen coordinates. Re-run the demo after updating the app to capture positions.</string>
+    <string name="a11y_preview_list_heading">Detailed list</string>
     <string name="a11y_preview_empty">Could not extract preview rows from this dump.</string>
     <string name="a11y_no_dump">No dump yet. Run the Part B demo first.</string>
     <string name="a11y_open_preview">Preview captured UI</string>
