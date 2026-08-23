@@ -6,6 +6,8 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.ordo.takehome.databinding.FragmentAssignmentBBinding
 import java.io.File
@@ -25,9 +27,7 @@ class AssignmentBFragment : Fragment() {
         binding.permission.text = AssignmentCopy.PART_B_PERMISSION
         binding.steps.text = AssignmentCopy.PART_B_STEPS
         binding.output.text = AssignmentCopy.PART_B_OUTPUT
-        binding.enableButton.setOnClickListener {
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        }
+        binding.enableButton.setOnClickListener { openEnableFlow() }
         binding.runButton.setOnClickListener { startDemo() }
         binding.viewDumpButton.setOnClickListener { showDumpSheet() }
         binding.previewUiButton.setOnClickListener { showDumpPreview() }
@@ -52,6 +52,10 @@ class AssignmentBFragment : Fragment() {
         A11yDumpSheetFragment.show(parentFragmentManager, startPreview = true)
     }
 
+    private fun openEnableFlow() {
+        A11yPermissions.showEnableRationale(requireActivity() as AppCompatActivity)
+    }
+
     private fun refreshStatus() {
         val enabled = OrdoA11yService.isEnabled(requireContext())
         binding.statusText.text = if (enabled) {
@@ -59,6 +63,7 @@ class AssignmentBFragment : Fragment() {
         } else {
             AssignmentCopy.PART_B_STATUS_OFF
         }
+        binding.setupGuideCard.visibility = if (enabled) View.GONE else View.VISIBLE
         binding.runButton.isEnabled = enabled
         refreshDumpCard()
     }
@@ -81,12 +86,17 @@ class AssignmentBFragment : Fragment() {
     private fun startDemo() {
         if (!OrdoA11yService.isEnabled(requireContext())) {
             binding.statusText.text = AssignmentCopy.PART_B_STATUS_OFF
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            openEnableFlow()
             return
         }
         File(requireContext().filesDir, "results/a11y-log.txt").delete()
         OrdoA11yService.requestSettingsBluetooth()
         binding.statusText.text = "Opening Settings. Watch the screen move, then this app will come back with the lists."
+        Toast.makeText(
+            requireContext(),
+            R.string.a11y_run_toast,
+            Toast.LENGTH_LONG,
+        ).show()
         startActivity(Intent(Settings.ACTION_SETTINGS))
     }
 

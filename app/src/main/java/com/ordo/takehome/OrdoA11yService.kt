@@ -2,6 +2,7 @@ package com.ordo.takehome
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Handler
@@ -168,13 +169,27 @@ class OrdoA11yService : AccessibilityService() {
         @Volatile private var running = false
 
         fun isEnabled(context: Context): Boolean {
+            if (Settings.Secure.getInt(
+                    context.contentResolver,
+                    Settings.Secure.ACCESSIBILITY_ENABLED,
+                    0,
+                ) != 1
+            ) {
+                return false
+            }
             val enabled = Settings.Secure.getString(
                 context.contentResolver,
                 Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
             ) ?: return false
-            val me = "${context.packageName}/${OrdoA11yService::class.java.name}"
-            val shortName = "${context.packageName}/.OrdoA11yService"
-            return enabled.split(':').any { it.equals(me, true) || it.equals(shortName, true) }
+            val cn = ComponentName(context, OrdoA11yService::class.java)
+            val flat = cn.flattenToString()
+            val short = cn.flattenToShortString()
+            return enabled.split(':').any { entry ->
+                entry.equals(flat, ignoreCase = true) ||
+                    entry.equals(short, ignoreCase = true) ||
+                    entry.contains(context.packageName, ignoreCase = true) &&
+                    entry.contains("OrdoA11yService", ignoreCase = true)
+            }
         }
 
         fun requestSettingsBluetooth() {

@@ -45,12 +45,12 @@ This demo is a tiny helper named “Ordo Settings tapper.” It only opens Setti
 
     const val PART_B_PERMISSION =
         """What the phone will ask
-1. Tap “Open Accessibility settings” below.
-2. Find Installed apps → Ordo Settings tapper (wording varies by Samsung).
-3. Turn it on. Android will warn that the app can see what you do and tap for you. That warning is real — read it.
-4. Come back here. When the status says the helper is ON, tap Run demo.
+1. Read the green “What you should see in Settings” card on this page — Accessibility does NOT open straight to our helper on Samsung / Android 16.
+2. Tap “Enable helper — show me where” below. Accept the dialog, then Settings opens.
+3. Scroll to Installed apps (Samsung One UI) → Ordo Settings tapper → turn Use service ON → Allow on the warning.
+4. Press Back until you return here. Status must say the helper is ON before Run demo works.
 
-Installing a new version of this app usually turns the helper OFF again. You have to switch it back on."""
+Installing a new APK usually turns the helper OFF again — repeat these steps after each install."""
 
     const val PART_B_STEPS =
         """What happens when you press Run demo
@@ -82,7 +82,7 @@ Tap the result card to scroll the full lists. That is the same evidence we would
 Why this matters even if the demo is harmless: a helper that can read Settings can also read whatever is on screen next. The permission is all-or-nothing. Samsung also hides Bluetooth one level down, so an app that assumes “tap Bluetooth on the first page” would fail on this phone."""
 
     const val PART_B_STATUS_OFF =
-        "The helper is OFF. Open Accessibility, turn on “Ordo Settings tapper,” accept the warning, then come back."
+        "The helper is OFF. Use the green guide above, then Enable helper — you need Installed apps → Ordo Settings tapper → ON."
 
     const val PART_B_STATUS_ON =
         "The helper is ON. Press Run demo. Settings will open by itself, then this app will return with the lists."
