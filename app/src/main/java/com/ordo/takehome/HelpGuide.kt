@@ -49,11 +49,59 @@ object HelpGuide {
                 • read every visible label, switch, and text field on screen
                 • perform taps and navigation as if the user did
 
-                Our demo helper (“Ordo Settings tapper”) only automates: open Settings → Connections → tap Bluetooth row → dump the UI tree. It does not send data off the phone.
+                Our demo helper (“Ordo Settings tapper”) runs three scripted flows: Settings → Bluetooth, Home → Instagram → Reels, and Calculator 100 + 102. Each flow dumps UI trees (class, clickable?, label, bounds) — not screenshots. Preview shows a wireframe plus a readable list.
 
-                On Samsung Galaxy S24, Bluetooth is not on Settings home — it is under Connections. The helper must tap the row, not the on/off switch. Samsung may show a “Bluetooth tips” popup first; we dismiss it and dump the real page.
+                On Samsung Galaxy S24, Bluetooth is under Connections, not Settings home. The helper taps the row, not the on/off switch. These flows are hard-coded today — not yet a free-form “do anything I ask” agent (see FAQs).
+            """.trimIndent(),
+        ),
+        HelpSection(
+            title = "FAQs — model size, device support, and agents",
+            body = """
+                Q: What is the maximum model size we can run on Android and iOS?
 
-                The dump is a text tree (class, clickable?, label) — not a screenshot. Tap “Preview captured UI” to see a simplified visual reconstruction.
+                There is no single “max” — it depends on RAM, quantization, context length, and how much memory the OS and your app already use.
+
+                Practical rule: weights on disk (GGUF size) plus KV cache plus runtime overhead (often 0.5–1.5 GB for llama.cpp) must fit in available RAM. Do not assume the phone’s total RAM is free.
+
+                Rough tiers (CPU inference, chat-style use, Q4_K_M-ish):
+                • 4 GB RAM phones (many Android 11 budget devices): ~0.5–1 B parameters — tight; 1 B Q4 may work with short context if little else is loaded
+                • 6 GB: ~1–2 B Q4 comfortably; 3 B Q4 is often too large unless context is tiny
+                • 8 GB (this S24): ~1–3 B Q4; we run 0.5 B and 1 B here; 3 B Q4 is plausible with care; 7 B+ usually needs more RAM or GPU/NPU paths
+                • iPhone 8 (2 GB RAM): not a realistic LLM target — sub-500 M quantized at best; not comparable to a modern Galaxy
+                • iPhone XR / SE 2 (3 GB), iPhone 11 (4 GB): similar to low-end Android — small models only
+                • iPhone 12+ (4–6 GB+): comparable to mid-range Android for on-device LLM; Apple’s Core ML / Neural Engine helps different stacks, not necessarily raw llama.cpp CPU
+
+                Bigger is not always better on phone CPU: a 3 B model may load but decode slowly. Product “max” is usually the largest model that still meets latency and RAM on your target floor device.
+
+                Q: Android 11+ for most devices, and iPhone 8/9 — should hardware be fine?
+
+                Android 11 (API 30) is a software floor, not a hardware floor. Devices on Android 11 span 2–12 GB RAM and weak-to-flagship CPUs. Supporting “most” Android 11+ users means tiered models (e.g. 0.5 B on 4 GB, 1 B on 6 GB, optional 3 B on 8 GB+), not one global maximum.
+
+                iPhone 8 / early “9-series” (XR, etc.) are not “similar hardware” to a Galaxy S24 or iPhone 15. iPhone 8’s 2 GB RAM is a hard ceiling. A sensible iOS floor for on-device LLM is closer to iPhone 11 or 12 (4 GB+), unless you ship a very small model and accept slow inference.
+
+                Accessibility automation (Part B) is less RAM-heavy than the LLM, but still needs recent OS APIs and user-granted permission — same on Android 11+ and modern iOS (different APIs: AccessibilityService vs VoiceOver/UI automation patterns).
+
+                Q: Can Ordo do whatever I ask end-to-end on this device (like TalkBack + AI)? Could we build an agent plan?
+
+                Not in this build. Today Part B runs three fixed scripts. Part A chat does not drive the helper.
+
+                Yes, you can design an agent architecture on this same device stack:
+
+                1. User goal in natural language (“open Calculator and compute 100 × 250”)
+                2. Observe — accessibility dumps a compressed UI tree (labels + bounds)
+                3. Plan — LLM outputs a strict action (tap, back, launch app, type, done) as JSON
+                4. Act — helper executes one step
+                5. Repeat until done or step limit; log every tree for audit
+
+                Will 0.5 B / 1 B models (what we benchmark here) do that reliably? Usually no for open-ended tasks. They are fine for chat and simple structured output; picking the right button from a noisy Settings or Instagram tree fails often. More realistic options:
+
+                • Tier A — constrained domains without full AI: parse “100 × 250” into calculator key taps (no new code per sum, but not general NL)
+                • Tier B — small model plans once, executor runs taps (works for Calculator + a few apps; fragile on Instagram)
+                • Tier C — 3 B–7 B+ model or cloud planner + on-device executor; or a model fine-tuned for UI actions (research / product direction)
+
+                Even with a strong model, expect allowlists (which apps), step caps, confirmations for destructive actions, and failure messages — full device control is a security risk, not just a UX problem.
+
+                Summary: an Ordo-style agent (local LLM + accessibility hands) is architecturally sound on this phone; this take-home proves the pieces separately. End-to-end “do anything I ask” needs a generic agent loop (one engineering investment) and likely a larger or specialized model than the 0.5 B / 1 B GGUFs we measure in Part A.
             """.trimIndent(),
         ),
         HelpSection(
@@ -65,7 +113,7 @@ object HelpGuide {
                 • Last 10 sweep runs stored in app private storage (files/results/sweep-history.json)
                 • Bench log (TSV + readable) for every generation
                 • Download-folder access prompt on first launch (Android 11+ all-files access)
-                • Part B: enable helper, run demo, view log or visual preview of captured UI trees
+                • Part B: enable helper, three scripted demos, log + wireframe/list preview of UI trees
                 • Navigation drawer (this guide) on the home screen
             """.trimIndent(),
         ),
@@ -109,7 +157,7 @@ object HelpGuide {
                 1. Allow Download access if prompted; put four GGUF files in Download (filenames shown on each model card)
                 2. Home → Run all models (or open one model card and chat)
                 3. Results → per-run tables, winners by test (model + Q4/Q8), charts averaged across runs
-                4. Assignment B → enable helper → Run demo → Preview captured UI
+                4. Assignment B → enable helper → run a demo → Preview captured UI
                 5. Share log from Results if you need to attach evidence
 
                 Use this drawer anytime you need context on what a screen is measuring and why.
