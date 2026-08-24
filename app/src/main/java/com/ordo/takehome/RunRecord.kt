@@ -2,8 +2,11 @@ package com.ordo.takehome
 
 import android.app.ActivityManager
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Debug
+import android.os.PowerManager
 import android.os.Process
 
 data class RunRecord(
@@ -84,5 +87,24 @@ object ProcessMetrics {
         val bm = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
         val n = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
         return n.toLong().takeIf { it > 0 }
+    }
+
+    fun isCharging(context: Context): Boolean {
+        val intent = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        val plugged = intent?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0
+        return plugged != 0
+    }
+
+    fun powerSave(context: Context): Boolean {
+        val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
+        return pm.isPowerSaveMode
+    }
+
+    fun snapshotLine(context: Context): String {
+        val (rss, pss, avail) = snapshot(context)
+        val pct = batteryPct(context)
+        val uah = chargeCounterUah(context)
+        return "battery=${pct ?: "-"}% charging=${isCharging(context)} uAh=${uah ?: "-"} " +
+            "powerSave=${powerSave(context)} PSS=${pss}KB availRAM=${avail}MB RSS=${rss}KB"
     }
 }

@@ -1,0 +1,956 @@
+=== assignment lab log (share this file) ===
+Ordo assignment lab log
+started=2026-08-24T17:16:25.584+05:30
+
+2026-08-24T17:16:25.589+05:30  
+2026-08-24T17:16:25.589+05:30  ======== Battery drain · 20-run (unplug USB) ========
+2026-08-24T17:16:25.590+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:16:25.590+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:16:25.669+05:30  snapshot battery=53% charging=false uAh=2071920 powerSave=false PSS=163063KB availRAM=1596MB RSS=155568KB
+2026-08-24T17:16:27.356+05:30  model loaded loadMs=1641
+2026-08-24T17:16:27.394+05:30  snapshot battery=53% charging=false uAh=2071920 powerSave=false PSS=163063KB availRAM=1551MB RSS=411144KB
+2026-08-24T17:16:27.423+05:30  20-run START battery=53% charging=false uAh=2071920 battery=53% charging=false uAh=2071920 powerSave=false PSS=163063KB availRAM=1551MB RSS=410896KB
+2026-08-24T17:16:27.423+05:30  20-run 1/20 start
+2026-08-24T17:16:46.372+05:30  20-run 1/20 ttft=12421 decode=57.03715122552798 pss=163063 battery=53%
+2026-08-24T17:16:47.358+05:30  20-run 2/20 start
+2026-08-24T17:17:03.583+05:30  20-run 2/20 ttft=13487 decode=49.08205320344698 pss=163063 battery=53%
+2026-08-24T17:17:04.984+05:30  20-run 3/20 start
+2026-08-24T17:17:24.025+05:30  20-run 3/20 ttft=16104 decode=48.81450488145049 pss=163063 battery=52%
+2026-08-24T17:17:25.495+05:30  20-run 4/20 start
+2026-08-24T17:17:44.115+05:30  20-run 4/20 ttft=16842 decode=46.25292740046839 pss=163063 battery=52%
+2026-08-24T17:17:45.643+05:30  20-run 5/20 start
+2026-08-24T17:18:24.362+05:30  20-run 5/20 ttft=17124 decode=44.52388690282743 pss=163063 battery=52%
+2026-08-24T17:18:25.884+05:30  20-run 6/20 start
+2026-08-24T17:19:18.722+05:30  20-run 6/20 ttft=17099 decode=40.604582036398305 pss=163063 battery=51%
+2026-08-24T17:19:20.422+05:30  20-run 7/20 start
+2026-08-24T17:19:40.070+05:30  20-run 7/20 ttft=18288 decode=43.07692307692308 pss=163063 battery=51%
+2026-08-24T17:19:41.772+05:30  20-run 8/20 start
+2026-08-24T17:20:05.477+05:30  20-run 8/20 ttft=18271 decode=42.016806722689076 pss=163063 battery=51%
+2026-08-24T17:20:07.196+05:30  20-run 9/20 start
+2026-08-24T17:20:30.181+05:30  20-run 9/20 ttft=18258 decode=43.0775825117874 pss=163063 battery=50%
+2026-08-24T17:20:31.979+05:30  20-run 10/20 start
+2026-08-24T17:20:54.456+05:30  20-run 10/20 ttft=18247 decode=42.07742245732147 pss=163063 battery=50%
+2026-08-24T17:20:56.259+05:30  20-run 11/20 start
+2026-08-24T17:21:21.668+05:30  20-run 11/20 ttft=18379 decode=41.5349238286864 pss=163063 battery=50%
+2026-08-24T17:21:23.519+05:30  20-run 12/20 start
+2026-08-24T17:21:45.007+05:30  20-run 12/20 ttft=18253 decode=42.73227581741664 pss=780326 battery=50%
+2026-08-24T17:21:46.683+05:30  20-run 13/20 start
+2026-08-24T17:22:06.176+05:30  20-run 13/20 ttft=18260 decode=42.241379310344826 pss=780326 battery=50%
+2026-08-24T17:22:07.905+05:30  20-run 14/20 start
+2026-08-24T17:22:28.087+05:30  20-run 14/20 ttft=18263 decode=42.49596557288865 pss=780326 battery=49%
+2026-08-24T17:22:29.895+05:30  20-run 15/20 start
+2026-08-24T17:22:53.134+05:30  20-run 15/20 ttft=18280 decode=42.15264988745652 pss=780326 battery=49%
+2026-08-24T17:22:54.849+05:30  20-run 16/20 start
+2026-08-24T17:23:00.276+05:30  lifecycle ON_STOP (app backgrounded) generating=true Generating (sustained_16/20)…
+2026-08-24T17:23:00.398+05:30  snapshot battery=49% charging=false uAh=1936120 powerSave=false PSS=780326KB availRAM=1729MB RSS=427412KB
+2026-08-24T17:23:25.225+05:30  20-run 16/20 ttft=19719 decode=16.08934317622563 pss=780326 battery=49%
+2026-08-24T17:23:27.059+05:30  20-run 17/20 start
+2026-08-24T17:24:36.379+05:30  20-run 17/20 ttft=31075 decode=16.688498821063664 pss=780326 battery=49%
+2026-08-24T17:24:38.091+05:30  20-run 18/20 start
+2026-08-24T17:25:14.352+05:30  lifecycle ON_START (app foreground) generating=true Generating (sustained_18/20)…
+2026-08-24T17:25:14.421+05:30  snapshot battery=48% charging=false uAh=1901200 powerSave=false PSS=780326KB availRAM=1583MB RSS=363744KB
+2026-08-24T17:25:17.436+05:30  20-run 18/20 ttft=29847 decode=26.70057215511761 pss=780326 battery=48%
+2026-08-24T17:25:18.853+05:30  20-run 19/20 start
+2026-08-24T17:25:29.830+05:30  lifecycle ON_STOP (app backgrounded) generating=true Generating (sustained_19/20)…
+2026-08-24T17:25:29.924+05:30  snapshot battery=48% charging=false uAh=1901200 powerSave=false PSS=780326KB availRAM=1700MB RSS=374216KB
+2026-08-24T17:25:36.879+05:30  20-run 19/20 ttft=16815 decode=29.17046490428441 pss=780326 battery=48%
+2026-08-24T17:25:39.346+05:30  20-run 20/20 start
+2026-08-24T17:26:01.991+05:30  20-run 20/20 ttft=19494 decode=35.985473753714096 pss=780326 battery=48%
+2026-08-24T17:26:01.998+05:30  20-run DONE in 9.6 min. battery 53% → 48% (Δ -5) charging false → false uAh 2071920 → 1897320
+2026-08-24T17:26:02.066+05:30  Done Battery drain · 20-run (unplug USB). battery=48% charging=false uAh=1897320 powerSave=false PSS=780326KB availRAM=1400MB RSS=112652KB
+
+=== bench readable (extra) ===
+Ordo on-device LLM bench log
+written=2026-08-24T17:28:20.166+05:30
+
+=== readable ===
+[2026-08-23T17:52:38.086+05:30] sweep_short_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1588
+  promptChars=44  promptTokEst=11  outTokens=58
+  TTFT=159 ms  total=822 ms
+  prefill≈69.2 tok/s  decode≈86.0 tok/s
+  RSS=420112KB  PSS=769475KB  availRAM=1887MB  battery=80%
+  preview=4-bit quantization is a method used in digital signal processing to convert a continuous signal into a discrete one, typically by reducing the number of possible values to 4. This 
+
+[2026-08-23T17:52:52.105+05:30] sweep_long_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1588
+  promptChars=7211  promptTokEst=1802  outTokens=63
+  TTFT=12831 ms  total=13909 ms
+  prefill≈140.4 tok/s  decode≈57.5 tok/s
+  RSS=458932KB  PSS=769475KB  availRAM=1842MB  battery=79%
+  preview=Prefill ingests the whole prompt as a batched matrix multiply, while decode emits one token at a time and reloads model weights from DRAM each step. This method reduces latency, bu
+
+[2026-08-23T17:52:56.078+05:30] sweep_short_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2991
+  promptChars=44  promptTokEst=11  outTokens=58
+  TTFT=48 ms  total=717 ms
+  prefill≈229.2 tok/s  decode≈85.2 tok/s
+  RSS=769308KB  PSS=769475KB  availRAM=2012MB  battery=79%
+  preview=4-bit quantization involves converting a signal into a binary code, where each bit represents a specific value in the signal range, typically between 0 and 1. This process reduces 
+
+[2026-08-23T17:53:01.092+05:30] sweep_long_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2991
+  promptChars=7211  promptTokEst=1802  outTokens=55
+  TTFT=4044 ms  total=4880 ms
+  prefill≈445.6 tok/s  decode≈64.6 tok/s
+  RSS=811268KB  PSS=769475KB  availRAM=1958MB  battery=79%
+  preview=Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfer, but it does not automatically halve latency due to dequanti
+
+[2026-08-23T17:53:05.848+05:30] sweep_short_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=1838
+  promptChars=44  promptTokEst=11  outTokens=86
+  TTFT=301 ms  total=2557 ms
+  prefill≈36.5 tok/s  decode≈37.7 tok/s
+  RSS=478524KB  PSS=769475KB  availRAM=2443MB  battery=79%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing a continuous value as a discrete value using a fixed number of bits, 
+
+[2026-08-23T17:53:31.188+05:30] sweep_long_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=1838
+  promptChars=7211  promptTokEst=1802  outTokens=128
+  TTFT=20360 ms  total=25154 ms
+  prefill≈88.5 tok/s  decode≈26.5 tok/s
+  RSS=551124KB  PSS=769475KB  availRAM=2273MB  battery=79%
+  preview=Here are the answers in 3 bullets:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which allows for faster decoding and reloads model weights from DRAM each step,
+
+[2026-08-23T17:53:45.274+05:30] sweep_short_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=10310
+  promptChars=44  promptTokEst=11  outTokens=96
+  TTFT=152 ms  total=3044 ms
+  prefill≈72.4 tok/s  decode≈32.8 tok/s
+  RSS=1584144KB  PSS=769475KB  availRAM=1638MB  battery=79%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing digital data using a fixed number of bits (in this case, 4 bits) to r
+
+[2026-08-23T17:54:00.124+05:30] sweep_long_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=10310
+  promptChars=7211  promptTokEst=1802  outTokens=140
+  TTFT=9394 ms  total=14612 ms
+  prefill≈191.8 tok/s  decode≈26.6 tok/s
+  RSS=1664808KB  PSS=769475KB  availRAM=1537MB  battery=79%
+  preview=Here are 3 bullets summarizing the key points:
+
+* Prefill ingesting the prompt as a batched matrix multiply results in lower latency due to reduced dequant work and cache effects, 
+
+[2026-08-23T18:03:06.685+05:30] chat
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1593
+  promptChars=41  promptTokEst=10  outTokens=146
+  TTFT=180 ms  total=2055 ms
+  prefill≈55.6 tok/s  decode≈77.3 tok/s
+  RSS=384844KB  PSS=733874KB  availRAM=1840MB  battery=79%
+  preview=Ranthambore is a popular tourist destination in Rajasthan, India. Here are some of the attractions in Ranthambore:
+
+1. Ranthambore National Park: This is the largest national park 
+
+[2026-08-23T18:08:27.218+05:30] sweep_short_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1008
+  promptChars=44  promptTokEst=11  outTokens=59
+  TTFT=209 ms  total=935 ms
+  prefill≈52.6 tok/s  decode≈79.9 tok/s
+  RSS=403744KB  PSS=748561KB  availRAM=1883MB  battery=79%
+  preview=4-bit quantization is a method of converting a 16-bit value into a 4-bit value, which is commonly used in digital audio and image processing to reduce the number of bits required f
+
+[2026-08-23T18:08:50.017+05:30] sweep_long_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1008
+  promptChars=7211  promptTokEst=1802  outTokens=506
+  TTFT=13253 ms  total=22685 ms
+  prefill≈136.0 tok/s  decode≈53.5 tok/s
+  RSS=451880KB  PSS=748561KB  availRAM=1806MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply. 2. Decode emits one token at a time and reloads model weights from DRAM each step. 3. Quantization (Q4 vs Q8) shri
+
+[2026-08-23T18:08:54.658+05:30] sweep_short_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=3534
+  promptChars=44  promptTokEst=11  outTokens=57
+  TTFT=47 ms  total=731 ms
+  prefill≈234.0 tok/s  decode≈81.9 tok/s
+  RSS=761880KB  PSS=748561KB  availRAM=1828MB  battery=79%
+  preview=4-bit quantization is a method used in digital signal processing to represent and encode data with a fixed number of bits, typically 4 bits, to represent a range of values. This te
+
+[2026-08-23T18:09:08.426+05:30] sweep_long_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=3534
+  promptChars=7211  promptTokEst=1802  outTokens=549
+  TTFT=4275 ms  total=13611 ms
+  prefill≈421.5 tok/s  decode≈58.7 tok/s
+  RSS=811392KB  PSS=748561KB  availRAM=1769MB  battery=79%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which can increase the file size and processing time.
+2. Decode emits one token at a time and reloads model weight
+
+[2026-08-23T18:09:15.114+05:30] sweep_short_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2201
+  promptChars=44  promptTokEst=11  outTokens=121
+  TTFT=393 ms  total=4048 ms
+  prefill≈28.0 tok/s  decode≈32.8 tok/s
+  RSS=480648KB  PSS=748561KB  availRAM=2102MB  battery=79%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing binary data with a limited number of bits, typically 4, to reduce the
+
+[2026-08-23T18:09:47.852+05:30] sweep_long_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2201
+  promptChars=7211  promptTokEst=1802  outTokens=131
+  TTFT=27275 ms  total=32524 ms
+  prefill≈66.1 tok/s  decode≈24.8 tok/s
+  RSS=565136KB  PSS=748561KB  availRAM=1988MB  battery=79%
+  preview=Here are 3 short bullets explaining why 4-bit quantization is often lower than 8-bit quantization in mobile devices:
+
+* 4-bit quantization reduces the number of possible values, bu
+
+[2026-08-23T18:10:03.885+05:30] sweep_short_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=11306
+  promptChars=44  promptTokEst=11  outTokens=95
+  TTFT=176 ms  total=4071 ms
+  prefill≈62.5 tok/s  decode≈24.1 tok/s
+  RSS=1616008KB  PSS=748561KB  availRAM=1531MB  battery=79%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing binary data as a series of discrete values, where each value represen
+
+[2026-08-23T18:10:17.987+05:30] sweep_long_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=11306
+  promptChars=7211  promptTokEst=1802  outTokens=115
+  TTFT=9629 ms  total=13876 ms
+  prefill≈187.1 tok/s  decode≈26.8 tok/s
+  RSS=1704236KB  PSS=748561KB  availRAM=1509MB  battery=79%
+  preview=Here are the answers to your questions in 3 short bullets:
+
+* Prefill ingests the prompt as a batched matrix multiply, which reduces latency due to dequant work and cache effects, 
+
+[2026-08-23T18:15:33.546+05:30] sweep_short_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1602
+  promptChars=44  promptTokEst=11  outTokens=41
+  TTFT=162 ms  total=645 ms
+  prefill≈67.9 tok/s  decode≈82.8 tok/s
+  RSS=396800KB  PSS=754567KB  availRAM=1924MB  battery=79%
+  preview=4-bit quantization is a method of converting a digital signal into a binary code that can represent a wide range of values, typically 0-255, which is more suitable for hardware imp
+
+[2026-08-23T18:15:47.694+05:30] sweep_long_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1602
+  promptChars=7211  promptTokEst=1802  outTokens=65
+  TTFT=12941 ms  total=14045 ms
+  prefill≈139.2 tok/s  decode≈58.0 tok/s
+  RSS=440328KB  PSS=754567KB  availRAM=1866MB  battery=79%
+  preview=Prefill ingests the whole prompt as a batched matrix multiply, which is more efficient for processing and reduces the number of operations, leading to lower latency. However, when 
+
+[2026-08-23T18:15:51.496+05:30] sweep_short_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2990
+  promptChars=44  promptTokEst=11  outTokens=53
+  TTFT=43 ms  total=619 ms
+  prefill≈255.8 tok/s  decode≈90.3 tok/s
+  RSS=745704KB  PSS=754567KB  availRAM=1761MB  battery=79%
+  preview=4-bit quantization is a technique used to represent and process binary data in a more manageable format, typically by reducing the number of possible values (bits) used to represen
+
+[2026-08-23T18:15:56.324+05:30] sweep_long_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=2990
+  promptChars=7211  promptTokEst=1802  outTokens=56
+  TTFT=3930 ms  total=4765 ms
+  prefill≈458.5 tok/s  decode≈65.9 tok/s
+  RSS=784624KB  PSS=754567KB  availRAM=1720MB  battery=79%
+  preview=Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of tokens per token, but does not automatically halve latency because dequant work and cache
+
+[2026-08-23T18:16:01.598+05:30] sweep_short_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2028
+  promptChars=44  promptTokEst=11  outTokens=104
+  TTFT=308 ms  total=3018 ms
+  prefill≈35.7 tok/s  decode≈38.0 tok/s
+  RSS=446224KB  PSS=754567KB  availRAM=2218MB  battery=79%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing binary data as a series of discrete values, where each value represen
+
+[2026-08-23T18:16:31.822+05:30] sweep_long_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2028
+  promptChars=7211  promptTokEst=1802  outTokens=131
+  TTFT=25006 ms  total=30141 ms
+  prefill≈72.1 tok/s  decode≈25.3 tok/s
+  RSS=523828KB  PSS=754567KB  availRAM=2226MB  battery=79%
+  preview=Here are three short bullets explaining why 4-bit quantization is often lower than 8-bit quantization:
+
+* **Reduced latency**: 4-bit quantization reduces the number of clock cycles
+
+[2026-08-23T18:16:43.535+05:30] sweep_short_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=8643
+  promptChars=44  promptTokEst=11  outTokens=101
+  TTFT=122 ms  total=2698 ms
+  prefill≈90.2 tok/s  decode≈38.8 tok/s
+  RSS=1606788KB  PSS=754567KB  availRAM=1814MB  battery=79%
+  preview=Here is a two-sentence explanation of 4-bit quantization:
+
+4-bit quantization is a method of representing digital data as a series of discrete values, where each value represents a
+
+[2026-08-23T18:16:55.914+05:30] sweep_long_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=8643
+  promptChars=7211  promptTokEst=1802  outTokens=134
+  TTFT=7722 ms  total=12270 ms
+  prefill≈233.4 tok/s  decode≈29.2 tok/s
+  RSS=1671460KB  PSS=754567KB  availRAM=1657MB  battery=79%
+  preview=Here are 3 short bullets explaining why prefilling as a batched matrix multiply is often lower than prefilling as a single token:
+
+* Prefilling as a batched matrix multiply reduces
+
+[2026-08-23T19:33:00.021+05:30] chat
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1642
+  promptChars=44  promptTokEst=11  outTokens=144
+  TTFT=205 ms  total=2009 ms
+  prefill≈53.7 tok/s  decode≈79.3 tok/s
+  RSS=376512KB  PSS=737227KB  availRAM=2014MB  battery=78%
+  preview=India's politics has faced several challenges, including:
+
+1. Political polarization: There has been a growing divide between the left and right, with many people feeling alienated
+
+[2026-08-23T19:34:06.447+05:30] sustained_1/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=806
+  promptChars=7211  promptTokEst=1802  outTokens=263
+  TTFT=12230 ms  total=16888 ms
+  prefill≈147.3 tok/s  decode≈56.2 tok/s
+  RSS=441420KB  PSS=737227KB  availRAM=2062MB  battery=78%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: Q4 (Quantization Level 4) is a lower quantization level
+
+[2026-08-23T19:34:21.167+05:30] sustained_2/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=806
+  promptChars=7211  promptTokEst=1802  outTokens=32
+  TTFT=13070 ms  total=13684 ms
+  prefill≈137.9 tok/s  decode≈50.5 tok/s
+  RSS=419964KB  PSS=737227KB  availRAM=2087MB  battery=78%
+  preview=decode tok/s is often lower than prefill tok/s because it consumes less memory and power, allowing the phone to run more tasks at once without slowing down.
+
+[2026-08-23T19:34:40.547+05:30] sustained_3/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=806
+  promptChars=7211  promptTokEst=1802  outTokens=98
+  TTFT=15867 ms  total=18048 ms
+  prefill≈113.6 tok/s  decode≈44.5 tok/s
+  RSS=436796KB  PSS=737227KB  availRAM=2094MB  battery=77%
+  preview=decode tok/s is often lower than prefill tok/s because dequant work and cache effects intervene, which can slow down the model's performance and reduce the file size. This is due t
+
+[2026-08-23T19:35:01.434+05:30] sustained_4/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=806
+  promptChars=7211  promptTokEst=1802  outTokens=78
+  TTFT=17094 ms  total=19277 ms
+  prefill≈105.4 tok/s  decode≈35.3 tok/s
+  RSS=381840KB  PSS=737227KB  availRAM=1901MB  battery=77%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the file size, which in turn decreases latency. However, this approach does not aut
+
+[2026-08-23T19:37:47.811+05:30] sustained_5/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=806
+  promptChars=7211  promptTokEst=1802  outTokens=546
+  TTFT=150907 ms  total=164969 ms
+  prefill≈11.9 tok/s  decode≈38.8 tok/s
+  RSS=394204KB  PSS=737227KB  availRAM=2096MB  battery=77%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.
+
+2. Decode emits one token at a time and relo
+
+[2026-08-23T19:43:02.221+05:30] sustained_6/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=806
+  promptChars=7211  promptTokEst=1802  outTokens=86
+  TTFT=311582 ms  total=313350 ms
+  prefill≈5.8 tok/s  decode≈48.1 tok/s
+  RSS=438608KB  PSS=737227KB  availRAM=2050MB  battery=76%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the file size but does not automatically halve the latency. This is because dequant
+
+[2026-08-23T19:43:17.352+05:30] sustained_7/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=806
+  promptChars=7211  promptTokEst=1802  outTokens=95
+  TTFT=12365 ms  total=14051 ms
+  prefill≈145.7 tok/s  decode≈55.8 tok/s
+  RSS=438532KB  PSS=737227KB  availRAM=2062MB  battery=76%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because decode is a faster and more efficient process compared to prefill. The faster decoding process allows the model to
+
+[2026-08-23T19:44:04.028+05:30] sweep_short_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=806
+  promptChars=44  promptTokEst=11  outTokens=25
+  TTFT=201 ms  total=591 ms
+  prefill≈54.7 tok/s  decode≈61.5 tok/s
+  RSS=456312KB  PSS=737227KB  availRAM=2044MB  battery=76%
+  preview=4-bit quantization reduces the file size but does not automatically halve the latency because dequant work and cache effects intervene.
+
+[2026-08-23T19:44:26.010+05:30] sweep_long_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=806
+  promptChars=7211  promptTokEst=1802  outTokens=134
+  TTFT=18830 ms  total=21898 ms
+  prefill≈95.7 tok/s  decode≈43.4 tok/s
+  RSS=464700KB  PSS=737227KB  availRAM=2070MB  battery=76%
+  preview=The primary reason for the lower latency when decoding a token from a pre-filled prompt is due to the following factors:
+
+1. **Quantization (Q4 vs Q8)**: This method reduces the fi
+
+[2026-08-23T19:44:30.689+05:30] sweep_short_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=3660
+  promptChars=44  promptTokEst=11  outTokens=69
+  TTFT=46 ms  total=807 ms
+  prefill≈239.1 tok/s  decode≈89.4 tok/s
+  RSS=756344KB  PSS=737227KB  availRAM=1986MB  battery=75%
+  preview=4-bit quantization is a method of representing a signal or data as a binary code, where each bit corresponds to a specific range of values, typically between 0 and 255. This encodi
+
+[2026-08-23T19:44:36.258+05:30] sweep_long_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=3660
+  promptChars=7211  promptTokEst=1802  outTokens=90
+  TTFT=4147 ms  total=5507 ms
+  prefill≈434.5 tok/s  decode≈65.4 tok/s
+  RSS=795624KB  PSS=737227KB  availRAM=1946MB  battery=75%
+  preview=Prefill ingests the whole prompt as a batched matrix multiply, which requires a large amount of data to be loaded into memory. This results in a larger file size, which can negativ
+
+[2026-08-23T19:44:41.676+05:30] sweep_short_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=1870
+  promptChars=44  promptTokEst=11  outTokens=101
+  TTFT=369 ms  total=3329 ms
+  prefill≈29.8 tok/s  decode≈33.8 tok/s
+  RSS=389044KB  PSS=737227KB  availRAM=2610MB  battery=75%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing digital data by representing it as a series of 4-bit binary numbers, 
+
+[2026-08-23T19:45:07.428+05:30] sweep_long_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=1870
+  promptChars=7211  promptTokEst=1802  outTokens=123
+  TTFT=21298 ms  total=25606 ms
+  prefill≈84.6 tok/s  decode≈28.3 tok/s
+  RSS=532820KB  PSS=1335779KB  availRAM=2474MB  battery=75%
+  preview=Here are three short bullets explaining why decode tokens are often lower than prefill tokens in 4-bit quantization:
+
+* **Reduced latency**: In 4-bit quantization, each token is sm
+
+[2026-08-23T19:45:22.215+05:30] sweep_short_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=10797
+  promptChars=44  promptTokEst=11  outTokens=110
+  TTFT=180 ms  total=3479 ms
+  prefill≈61.1 tok/s  decode≈33.0 tok/s
+  RSS=1548848KB  PSS=1335779KB  availRAM=1660MB  battery=75%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing binary data as a fixed number of bits, typically 4, to reduce the num
+
+[2026-08-23T19:46:10.617+05:30] sweep_long_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=10797
+  promptChars=7211  promptTokEst=1802  outTokens=149
+  TTFT=43348 ms  total=48196 ms
+  prefill≈41.6 tok/s  decode≈30.5 tok/s
+  RSS=1578744KB  PSS=1335779KB  availRAM=1249MB  battery=74%
+  preview=Here are the answers to your questions in 3 short bullets:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which allows for faster decoding because it reduces the
+
+[2026-08-23T19:47:13.251+05:30] sweep_short_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1639
+  promptChars=44  promptTokEst=11  outTokens=79
+  TTFT=158 ms  total=1147 ms
+  prefill≈69.6 tok/s  decode≈78.9 tok/s
+  RSS=402328KB  PSS=1335779KB  availRAM=2481MB  battery=74%
+  preview=4-bit quantization is a method used in digital signal processing to convert a wide range of values into a smaller number of bits, typically 4, which is more manageable for hardware
+
+[2026-08-23T19:52:09.069+05:30] sweep_long_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1639
+  promptChars=7211  promptTokEst=1802  outTokens=1659
+  TTFT=60145 ms  total=295720 ms
+  prefill≈30.0 tok/s  decode≈7.0 tok/s
+  RSS=215388KB  PSS=1335779KB  availRAM=2249MB  battery=73%
+  preview=4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bi
+
+[2026-08-23T19:53:20.727+05:30] sweep_short_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=5077
+  promptChars=44  promptTokEst=11  outTokens=67
+  TTFT=57263 ms  total=62407 ms
+  prefill≈0.2 tok/s  decode≈12.8 tok/s
+  RSS=681188KB  PSS=1335779KB  availRAM=1976MB  battery=73%
+  preview=4-bit quantization is a method used in digital signal processing to represent and process data with a limited number of possible values, typically 16 or fewer. This technique invol
+
+[2026-08-23T19:53:59.696+05:30] sweep_long_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=5077
+  promptChars=7211  promptTokEst=1802  outTokens=95
+  TTFT=36256 ms  total=38898 ms
+  prefill≈49.7 tok/s  decode≈35.6 tok/s
+  RSS=715624KB  PSS=1335779KB  availRAM=1435MB  battery=73%
+  preview=Prefill ingests the whole prompt as a batched matrix multiply, which involves a large number of calculations and requires more time to complete. However, decode emits one token at 
+
+[2026-08-23T19:54:06.480+05:30] sweep_short_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2173
+  promptChars=44  promptTokEst=11  outTokens=111
+  TTFT=465 ms  total=4313 ms
+  prefill≈23.7 tok/s  decode≈28.6 tok/s
+  RSS=365904KB  PSS=1335779KB  availRAM=1841MB  battery=73%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing binary data as a series of discrete values, where each value represen
+
+[2026-08-23T19:54:51.073+05:30] sweep_long_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2173
+  promptChars=7211  promptTokEst=1802  outTokens=166
+  TTFT=32228 ms  total=44474 ms
+  prefill≈55.9 tok/s  decode≈13.5 tok/s
+  RSS=80076KB  PSS=1335779KB  availRAM=1739MB  battery=72%
+  preview=Here are the answers to your questions in 3 short bullets:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which reduces latency by emitting one token at a time a
+
+[2026-08-23T19:55:07.567+05:30] sweep_short_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=11933
+  promptChars=44  promptTokEst=11  outTokens=92
+  TTFT=182 ms  total=3945 ms
+  prefill≈60.4 tok/s  decode≈24.2 tok/s
+  RSS=1484028KB  PSS=1335779KB  availRAM=569MB  battery=72%
+  preview=Here is a two-sentence explanation of 4-bit quantization:
+
+4-bit quantization is a method of representing binary data as a series of discrete values, where each value represents a 
+
+[2026-08-23T19:56:36.955+05:30] sweep_long_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=11933
+  promptChars=7211  promptTokEst=1802  outTokens=137
+  TTFT=13213 ms  total=89293 ms
+  prefill≈136.4 tok/s  decode≈1.8 tok/s
+  RSS=1128824KB  PSS=1335779KB  availRAM=1395MB  battery=71%
+  preview=Here are the answers to your questions in 3 short bullets:
+
+* Prefill ingesting the prompt as a batched matrix multiply can result in lower latency due to reduced dequantization wo
+
+[2026-08-23T19:59:31.304+05:30] sweep_short_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1643
+  promptChars=44  promptTokEst=11  outTokens=81
+  TTFT=188 ms  total=1245 ms
+  prefill≈58.5 tok/s  decode≈75.7 tok/s
+  RSS=410820KB  PSS=782574KB  availRAM=2618MB  battery=70%
+  preview=4-bit quantization is a method used in digital signal processing to represent and manipulate data in a more manageable and computationally efficient manner. It involves dividing a 
+
+[2026-08-23T19:59:57.692+05:30] sweep_long_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1643
+  promptChars=7211  promptTokEst=1802  outTokens=548
+  TTFT=13925 ms  total=26293 ms
+  prefill≈129.4 tok/s  decode≈44.2 tok/s
+  RSS=482088KB  PSS=782574KB  availRAM=2532MB  battery=70%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency.
+2. Decode emits one token at a t
+
+[2026-08-23T20:00:03.574+05:30] sweep_short_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=4713
+  promptChars=44  promptTokEst=11  outTokens=57
+  TTFT=54 ms  total=927 ms
+  prefill≈203.7 tok/s  decode≈64.1 tok/s
+  RSS=758764KB  PSS=782574KB  availRAM=2337MB  battery=70%
+  preview=4-bit quantization is a method used to represent and compress audio and video data by converting it into a smaller, more manageable format. This process involves dividing the range
+
+[2026-08-23T20:00:21.573+05:30] sweep_long_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=4713
+  promptChars=7211  promptTokEst=1802  outTokens=534
+  TTFT=6167 ms  total=17918 ms
+  prefill≈292.2 tok/s  decode≈45.4 tok/s
+  RSS=809336KB  PSS=782574KB  availRAM=2276MB  battery=70%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply, which can lead to a larger file size.
+2. Decode emits one token at a time and reloads model weights from DRAM each
+
+[2026-08-23T20:00:29.325+05:30] sweep_short_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2864
+  promptChars=44  promptTokEst=11  outTokens=92
+  TTFT=476 ms  total=4304 ms
+  prefill≈23.1 tok/s  decode≈23.8 tok/s
+  RSS=445156KB  PSS=782574KB  availRAM=2708MB  battery=69%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing data as a series of discrete values, typically 0s and 1s, by assignin
+
+[2026-08-23T20:01:05.697+05:30] sweep_long_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2864
+  promptChars=7211  promptTokEst=1802  outTokens=141
+  TTFT=29602 ms  total=36154 ms
+  prefill≈60.9 tok/s  decode≈21.4 tok/s
+  RSS=522344KB  PSS=782574KB  availRAM=2693MB  battery=69%
+  preview=Here are the answers to your questions in 3 bullets:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of tokens emitted and reloads model 
+
+[2026-08-23T20:01:22.087+05:30] sweep_short_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=11513
+  promptChars=44  promptTokEst=11  outTokens=101
+  TTFT=153 ms  total=3936 ms
+  prefill≈71.9 tok/s  decode≈26.4 tok/s
+  RSS=1644580KB  PSS=782574KB  availRAM=1830MB  battery=69%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing data as a series of discrete values, where each value represents a ra
+
+[2026-08-23T20:01:38.849+05:30] sweep_long_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=11513
+  promptChars=7211  promptTokEst=1802  outTokens=127
+  TTFT=11012 ms  total=16458 ms
+  prefill≈163.6 tok/s  decode≈23.1 tok/s
+  RSS=1674508KB  PSS=782574KB  availRAM=1871MB  battery=69%
+  preview=Here are 3 short bullets explaining why Prefill is often lower than Prefill-Only in 4-bit quantization:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which allo
+
+[2026-08-23T20:02:14.676+05:30] sweep_short_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=2161
+  promptChars=44  promptTokEst=11  outTokens=60
+  TTFT=195 ms  total=1178 ms
+  prefill≈56.4 tok/s  decode≈60.0 tok/s
+  RSS=405748KB  PSS=782574KB  availRAM=2959MB  battery=69%
+  preview=4-bit quantization is a method used in digital signal processing to convert a continuous signal into a discrete one, typically using a 4-bit representation. This process reduces th
+
+[2026-08-23T20:04:00.791+05:30] sweep_long_qwen_q4
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=2161
+  promptChars=7211  promptTokEst=1802  outTokens=78
+  TTFT=104583 ms  total=106005 ms
+  prefill≈17.2 tok/s  decode≈54.1 tok/s
+  RSS=434564KB  PSS=782574KB  availRAM=2656MB  battery=69%
+  preview=Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the f
+
+[2026-08-23T20:04:05.637+05:30] sweep_short_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=3566
+  promptChars=44  promptTokEst=11  outTokens=75
+  TTFT=43 ms  total=933 ms
+  prefill≈255.8 tok/s  decode≈83.1 tok/s
+  RSS=742884KB  PSS=782574KB  availRAM=2452MB  battery=69%
+  preview=4-bit quantization is a technique used in digital signal processing to convert a wide range of analog signal levels into a smaller, more manageable range of values, typically betwe
+
+[2026-08-23T20:04:11.409+05:30] sweep_long_qwen_q8
+  model=Qwen2.5 0.5B Instruct (0.5B)  Q8_0  loadMs=3566
+  promptChars=7211  promptTokEst=1802  outTokens=58
+  TTFT=4680 ms  total=5622 ms
+  prefill≈385.0 tok/s  decode≈60.5 tok/s
+  RSS=783844KB  PSS=782574KB  availRAM=2413MB  battery=69%
+  preview=Prefill ingests the whole prompt as a batched matrix multiply, which results in a larger file size. However, quantization techniques shrink the file size but do not automatically h
+
+[2026-08-23T20:04:18.916+05:30] sweep_short_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2321
+  promptChars=44  promptTokEst=11  outTokens=105
+  TTFT=457 ms  total=4824 ms
+  prefill≈24.1 tok/s  decode≈23.8 tok/s
+  RSS=397128KB  PSS=782574KB  availRAM=2478MB  battery=68%
+  preview=Here is an explanation of 4-bit quantization in two sentences:
+
+4-bit quantization is a method of representing binary data as a series of discrete values, where each value is repre
+
+[2026-08-23T20:05:02.474+05:30] sweep_long_llama_q4
+  model=Llama 3.2 1B Instruct (1B)  Q4_K_M  loadMs=2321
+  promptChars=7211  promptTokEst=1802  outTokens=152
+  TTFT=34822 ms  total=43436 ms
+  prefill≈51.7 tok/s  decode≈17.5 tok/s
+  RSS=152684KB  PSS=782574KB  availRAM=2185MB  battery=68%
+  preview=Here are the answers in 3 bullets:
+
+* Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of tokens emitted and reloads model weights from DRAM 
+
+[2026-08-23T20:05:23.728+05:30] sweep_short_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=16761
+  promptChars=44  promptTokEst=11  outTokens=61
+  TTFT=276 ms  total=3919 ms
+  prefill≈39.9 tok/s  decode≈16.5 tok/s
+  RSS=1504848KB  PSS=782574KB  availRAM=1419MB  battery=68%
+  preview=Four-bit quantization is a method of representing binary data as a series of discrete values, typically 0 and 1, to reduce the number of bits required to represent the data. This t
+
+[2026-08-23T20:05:41.373+05:30] sweep_long_llama_q8
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=16761
+  promptChars=7211  promptTokEst=1802  outTokens=154
+  TTFT=10253 ms  total=17534 ms
+  prefill≈175.8 tok/s  decode≈21.0 tok/s
+  RSS=1581248KB  PSS=782574KB  availRAM=1384MB  battery=68%
+  preview=Here are three short bullets explaining why prefilling as a batched matrix multiply is often lower than prefilling as a whole prompt:
+
+* Prefill ingests the whole prompt as a batch
+
+[2026-08-23T21:13:31.477+05:30] chat
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1581
+  promptChars=44  promptTokEst=11  outTokens=43
+  TTFT=182 ms  total=690 ms
+  prefill≈60.4 tok/s  decode≈82.7 tok/s
+  RSS=406436KB  PSS=751472KB  availRAM=1965MB  battery=59%
+  preview=4-bit quantization is a method used in digital signal processing and machine learning to convert continuous data into discrete values, typically 0 to 255, which can be more easily 
+
+[2026-08-23T21:13:33.850+05:30] chat
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1581
+  promptChars=30  promptTokEst=7  outTokens=9
+  TTFT=128 ms  total=233 ms
+  prefill≈54.7 tok/s  decode≈76.2 tok/s
+  RSS=406404KB  PSS=751472KB  availRAM=1961MB  battery=59%
+  preview=The capital of Zambia is Lusaka.
+
+[2026-08-23T21:21:12.696+05:30] chat
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=7371
+  promptChars=19  promptTokEst=4  outTokens=126
+  TTFT=125 ms  total=3311 ms
+  prefill≈32.0 tok/s  decode≈39.2 tok/s
+  RSS=1558408KB  PSS=751472KB  availRAM=1360MB  battery=58%
+  preview=I couldn't find any information on a person named "Bal Sikandar". It's possible that you may have misspelled the name or that it's a fictional character.
+
+However, I did find a ref
+
+[2026-08-23T21:21:36.427+05:30] chat
+  model=Llama 3.2 1B Instruct (1B)  Q8_0  loadMs=7371
+  promptChars=25  promptTokEst=6  outTokens=122
+  TTFT=145 ms  total=3365 ms
+  prefill≈41.4 tok/s  decode≈37.6 tok/s
+  RSS=1567904KB  PSS=751472KB  availRAM=1321MB  battery=58%
+  preview=I couldn't find any information on a well-known software engineer by the name of Bal Sikandar. It's possible that he is a private individual or not a public figure, or he may not h
+
+[2026-08-24T17:16:46.365+05:30] sustained_1/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=371
+  TTFT=12421 ms  total=18908 ms
+  prefill≈145.1 tok/s  decode≈57.0 tok/s
+  RSS=463296KB  PSS=163063KB  availRAM=1525MB  battery=53%
+  preview=Decoding tokens in a batched matrix multiply (TMM) process often results in lower latency compared to Prefilling because:
+
+1. **Batched Matrix Multiply (BMM)**: BMM is a more effic
+
+[2026-08-24T17:17:03.577+05:30] sustained_2/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=132
+  TTFT=13487 ms  total=16156 ms
+  prefill≈133.6 tok/s  decode≈49.1 tok/s
+  RSS=470276KB  PSS=163063KB  availRAM=1581MB  battery=53%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because the phone's CPU and GPU are designed to handle batched matrix multiplication efficiently, which is not possible wi
+
+[2026-08-24T17:17:24.021+05:30] sustained_3/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=141
+  TTFT=16104 ms  total=18972 ms
+  prefill≈111.9 tok/s  decode≈48.8 tok/s
+  RSS=458404KB  PSS=163063KB  availRAM=1702MB  battery=52%
+  preview=Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the latency of the model, as it avoids the need to recompute the entire token matri
+
+[2026-08-24T17:17:44.112+05:30] sustained_4/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=80
+  TTFT=16842 ms  total=18550 ms
+  prefill≈107.0 tok/s  decode≈46.3 tok/s
+  RSS=458068KB  PSS=163063KB  availRAM=1704MB  battery=52%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks th
+
+[2026-08-24T17:18:24.359+05:30] sustained_5/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=960
+  TTFT=17124 ms  total=38663 ms
+  prefill≈105.2 tok/s  decode≈44.5 tok/s
+  RSS=460188KB  PSS=163063KB  availRAM=1687MB  battery=52%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: Quantization reduces the file size but does not automat
+
+[2026-08-24T17:19:18.718+05:30] sustained_6/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=1449
+  TTFT=17099 ms  total=52760 ms
+  prefill≈105.4 tok/s  decode≈40.6 tok/s
+  RSS=432672KB  PSS=163063KB  availRAM=1616MB  battery=51%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks th
+
+[2026-08-24T17:19:40.067+05:30] sustained_7/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=57
+  TTFT=18288 ms  total=19588 ms
+  prefill≈98.5 tok/s  decode≈43.1 tok/s
+  RSS=440864KB  PSS=163063KB  availRAM=1613MB  battery=51%
+  preview=Decoding often results in a lower latency because it reduces the file size, which is beneficial for mobile devices where memory pressure is high. Additionally, it helps in reducing
+
+[2026-08-24T17:20:05.473+05:30] sustained_8/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=226
+  TTFT=18271 ms  total=23626 ms
+  prefill≈98.6 tok/s  decode≈42.0 tok/s
+  RSS=441540KB  PSS=163063KB  availRAM=1603MB  battery=51%
+  preview=Decoding a token in a batched matrix multiply (BMX) process typically results in significantly lower latency compared to prefilling a single token. This is because:
+
+1. **Batching*
+
+[2026-08-24T17:20:30.178+05:30] sustained_9/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=202
+  TTFT=18258 ms  total=22924 ms
+  prefill≈98.7 tok/s  decode≈43.1 tok/s
+  RSS=441808KB  PSS=163063KB  availRAM=1598MB  battery=50%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: This reduces the file size but does not automatically h
+
+[2026-08-24T17:20:54.452+05:30] sustained_10/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=176
+  TTFT=18247 ms  total=22406 ms
+  prefill≈98.8 tok/s  decode≈42.1 tok/s
+  RSS=441980KB  PSS=163063KB  availRAM=1590MB  battery=50%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: This technique shrinks the file but does not automatica
+
+[2026-08-24T17:21:21.660+05:30] sustained_11/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=290
+  TTFT=18379 ms  total=25337 ms
+  prefill≈98.0 tok/s  decode≈41.5 tok/s
+  RSS=434972KB  PSS=163063KB  availRAM=1659MB  battery=50%
+  preview=Decoding tokens from a batched matrix multiply (BMM) process, which is often lower than prefilling, is due to several factors:
+
+1. **Batching**: BMM processes are typically batched
+
+[2026-08-24T17:21:45.003+05:30] sustained_12/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=133
+  TTFT=18253 ms  total=21342 ms
+  prefill≈98.7 tok/s  decode≈42.7 tok/s
+  RSS=434636KB  PSS=780326KB  availRAM=1746MB  battery=50%
+  preview=The decoding process consumes more resources due to the need for multiple token outputs and the increased computational load. This is because the model needs to process each token 
+
+[2026-08-24T17:22:06.172+05:30] sustained_13/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=50
+  TTFT=18260 ms  total=19420 ms
+  prefill≈98.7 tok/s  decode≈42.2 tok/s
+  RSS=434720KB  PSS=780326KB  availRAM=1728MB  battery=50%
+  preview=Decoding tokens at a time reduces the file size and latency, but it doesn't automatically halve the latency because dequant work and cache effects intervene. This can cause issues 
+
+[2026-08-24T17:22:28.084+05:30] sustained_14/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=80
+  TTFT=18263 ms  total=20122 ms
+  prefill≈98.7 tok/s  decode≈42.5 tok/s
+  RSS=434812KB  PSS=780326KB  availRAM=1720MB  battery=49%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks th
+
+[2026-08-24T17:22:53.129+05:30] sustained_15/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=207
+  TTFT=18280 ms  total=23167 ms
+  prefill≈98.6 tok/s  decode≈42.2 tok/s
+  RSS=431000KB  PSS=780326KB  availRAM=1764MB  battery=49%
+  preview=The main reasons for the lower latency when decoding compared to prefilling are:
+
+1. **Quantization (Q4 vs Q8)**: This reduces the file size, but it does not automatically halve th
+
+[2026-08-24T17:23:25.213+05:30] sustained_16/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=171
+  TTFT=19719 ms  total=30285 ms
+  prefill≈91.4 tok/s  decode≈16.1 tok/s
+  RSS=371080KB  PSS=780326KB  availRAM=1620MB  battery=49%
+  preview=Decoding tok/s is often lower than prefill tok/s because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: Quantization reduces the file size but does not automatically ha
+
+[2026-08-24T17:24:36.373+05:30] sustained_17/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=638
+  TTFT=31075 ms  total=69245 ms
+  prefill≈58.0 tok/s  decode≈16.7 tok/s
+  RSS=372112KB  PSS=780326KB  availRAM=1644MB  battery=49%
+  preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 2. Prefill ingests the whole promp
+
+[2026-08-24T17:25:17.426+05:30] sustained_18/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=253
+  TTFT=29847 ms  total=39285 ms
+  prefill≈60.4 tok/s  decode≈26.7 tok/s
+  RSS=410796KB  PSS=780326KB  availRAM=1600MB  battery=48%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:
+
+1. **Quantization (Q4 vs Q8)**: These optimizations shrink the file but do not automati
+
+[2026-08-24T17:25:36.859+05:30] sustained_19/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=33
+  TTFT=16815 ms  total=17912 ms
+  prefill≈107.2 tok/s  decode≈29.2 tok/s
+  RSS=332640KB  PSS=780326KB  availRAM=1378MB  battery=48%
+  preview=decode tok/s is often lower than prefill tok/s on a phone because dequant work and cache effects intervene, which can significantly reduce the file size and latency.
+
+[2026-08-24T17:26:01.972+05:30] sustained_20/20
+  model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=1641
+  promptChars=7211  promptTokEst=1802  outTokens=110
+  TTFT=19494 ms  total=22523 ms
+  prefill≈92.4 tok/s  decode≈36.0 tok/s
+  RSS=111200KB  PSS=780326KB  availRAM=1405MB  battery=48%
+  preview=The primary reason for the lower latency when decoding a token from a pre-filled prompt is due to the quantization process, which shrinks the file but does not automatically halve 
+
+=== tsv ===
+wall_iso	condition	model	load_ms	prompt_chars	prompt_tok_est	out_tokens	ttft_ms	total_ms	prefill_tps_est	decode_tps	rss_kb	pss_kb	avail_ram_mb	battery_pct	charge_uah	preview
+2026-08-23T17:52:38.086+05:30	sweep_short_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1588	44	11	58	159	822	69.18	85.97	420112	769475	1887	80	3104000	4-bit quantization is a method used in digital signal processing to convert a continuous signal into a discrete one, typically by reducing the number of possible values to 4. This is useful for tasks such as audio compression, where the signal is compressed to fit into a smaller amount of data.
+2026-08-23T17:52:52.105+05:30	sweep_long_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1588	7211	1802	63	12831	13909	140.44	57.51	458932	769475	1842	79	3104000	Prefill ingests the whole prompt as a batched matrix multiply, while decode emits one token at a time and reloads model weights from DRAM each step. This method reduces latency, but dequant work and cache effects can cause issues. Thermal throttling on sustained load drops clocks, which can cause delays.
+2026-08-23T17:52:56.078+05:30	sweep_short_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	2991	44	11	58	48	717	229.17	85.20	769308	769475	2012	79	3104000	4-bit quantization involves converting a signal into a binary code, where each bit represents a specific value in the signal range, typically between 0 and 1. This process reduces the number of possible values (bits) needed to represent the signal, making it easier to process and analyze.
+2026-08-23T17:53:01.092+05:30	sweep_long_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	2991	7211	1802	55	4044	4880	445.60	64.59	811268	769475	1958	79	3100120	Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfer, but it does not automatically halve latency due to dequantization and cache effects. This process can lead to increased latency, especially under sustained load conditions.
+2026-08-23T17:53:05.848+05:30	sweep_short_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	1838	44	11	86	301	2557	36.54	37.68	478524	769475	2443	79	3100120	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing a continuous value as a discrete value using a fixed number of bits, typically 4 bits, to represent the value. The value is divided into four ranges, with each range representing a specific level of the quantized value, allowing for a range of discrete values to be represented with a relatively small number of bits.
+2026-08-23T17:53:31.188+05:30	sweep_long_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	1838	7211	1802	128	20360	25154	88.51	26.49	551124	769475	2273	79	3100120	Here are the answers in 3 bullets:  * Prefill ingests the whole prompt as a batched matrix multiply, which allows for faster decoding and reloads model weights from DRAM each step, resulting in lower latency compared to prefill ingesting the prompt as a single token. * Quantization (Q4 vs Q8) shrinks the file size, but does not automatically halve the latency because dequant work and cache effects intervene. * Prefill ingests the whole prompt as a batched matrix multiply reduces thermal throttling on sustained load, battery saver, and memory pressure changes, allowing for more efficient use of resources.
+2026-08-23T17:53:45.274+05:30	sweep_short_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	10310	44	11	96	152	3044	72.37	32.85	1584144	769475	1638	79	3096240	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing digital data using a fixed number of bits (in this case, 4 bits) to represent the magnitude of the data, where each bit represents a power of 2. The resulting 4-bit values are then mapped to a range of values, often referred to as a "quantization range," which can be used to represent a wide range of data values.
+2026-08-23T17:54:00.124+05:30	sweep_long_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	10310	7211	1802	140	9394	14612	191.82	26.64	1664808	769475	1537	79	3096240	Here are 3 bullets summarizing the key points:  * Prefill ingesting the prompt as a batched matrix multiply results in lower latency due to reduced dequant work and cache effects, but may not automatically halve latency due to thermal throttling on sustained load. * Prefill ingesting the prompt as a batched matrix multiply results in lower latency due to reduced dequant work and cache effects, but may not automatically halve latency due to thermal throttling on sustained load. * Prefill ingesting the prompt as a batched matrix multiply results in lower latency due to reduced dequant work and cache effects, but may not automatically halve latency due to thermal throttling on sustained load.
+2026-08-23T18:03:06.685+05:30	chat	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1593	41	10	146	180	2055	55.56	77.33	384844	733874	1840	79	3092360	Ranthambore is a popular tourist destination in Rajasthan, India. Here are some of the attractions in Ranthambore:  1. Ranthambore National Park: This is the largest national park in Rajasthan, covering an area of 1,400 square kilometers. It is home to a variety of wildlife, including tigers, leopards, and other big cats.  2. Ranthambore Wildlife Sanctuary: This is a protected area within Ranthambore National Park. It is home to a variety of wildlife, including tigers, leopards, and other big cats.  3. Ranthambore Fort: This is a historic fort located within Ranthambore National Park. It
+2026-08-23T18:08:27.218+05:30	sweep_short_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1008	44	11	59	209	935	52.63	79.89	403744	748561	1883	79	3092360	4-bit quantization is a method of converting a 16-bit value into a 4-bit value, which is commonly used in digital audio and image processing to reduce the number of bits required for data representation, thereby increasing the range of possible values and potentially improving the quality of the data.
+2026-08-23T18:08:50.017+05:30	sweep_long_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1008	7211	1802	506	13253	22685	135.97	53.54	451880	748561	1806	79	3092360	1. Prefill ingests the whole prompt as a batched matrix multiply. 2. Decode emits one token at a time and reloads model weights from DRAM each step. 3. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. 4. Thermal throttling on sustained load drops clocks. 5. Battery saver and memory pressure change scheduling. 6. Prefill ingests the whole prompt as a batched matrix multiply. 7. Decode emits one token at a time and reloads model weights from DRAM each step. 8. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. 9. Thermal throttling on sustained load drops clocks. 10. Prefill ingests the whole prompt as a batched matrix multiply. 11. Decode emits one token at a time and reloads model weights from DRAM each step. 12. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. 13. Thermal throttling on sustained load drops clocks. 14. Prefill ingests the whole prompt as a batched matrix multiply. 15. Decode emits one token at a time and reloads model weights from DRAM each step. 16. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. 17. Thermal throttling on sustained load drops clocks. 18. Prefill ingests the whole prompt as a batched matrix multiply. 19. Decode emits one token at a time and reloads model weights from DRAM each step. 20. Prefill ingests the whole prompt as a batched matrix multiply. 21. Decode emits one token at a time and reloads model weights from DRAM each step. 22. Prefill ingests the whole prompt as a batched matrix multiply. 23. Decode emits one token at a time and reloads model weights from DRAM each step. 24. Prefill ingests the whole prompt as a batched matrix multiply. 25. Decode emits one token at a time and reloads model weights from DRAM each step.
+2026-08-23T18:08:54.658+05:30	sweep_short_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	3534	44	11	57	47	731	234.04	81.87	761880	748561	1828	79	3088480	4-bit quantization is a method used in digital signal processing to represent and encode data with a fixed number of bits, typically 4 bits, to represent a range of values. This technique reduces the number of possible values a signal can take, making it easier to process and analyze.
+2026-08-23T18:09:08.426+05:30	sweep_long_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	3534	7211	1802	549	4275	13611	421.52	58.70	811392	748561	1769	79	3088480	1. Prefill ingests the whole prompt as a batched matrix multiply, which can increase the file size and processing time. 2. Decode emits one token at a time and reloads model weights from DRAM each step, which can reduce latency but may not fully halve the file size. 3. Prefill ingests the whole prompt as a batched matrix multiply, which can increase the file size and processing time. 4. Decode emits one token at a time and reloads model weights from DRAM each step, which can reduce latency but may not fully halve the file size. 5. Prefill ingests the whole prompt as a batched matrix multiply, which can increase the file size and processing time. 6. Decode emits one token at a time and reloads model weights from DRAM each step, which can reduce latency but may not fully halve the file size. 7. Prefill ingests the whole prompt as a batched matrix multiply, which can increase the file size and processing time. 8. Decode emits one token at a time and reloads model weights from DRAM each step, which can reduce latency but may not fully halve the file size. 9. Prefill ingests the whole prompt as a batched matrix multiply, which can increase the file size and processing time. 10. Decode emits one token at a time and reloads model weights from DRAM each step, which can reduce latency but may not fully halve the file size. 11. Prefill ingests the whole prompt as a batched matrix multiply, which can increase the file size and processing time. 12. Decode emits one token at a time and reloads model weights from DRAM each step, which can reduce latency but may not fully halve the file size. 13. Prefill ingests the whole prompt as a batched matrix multiply, which can increase the file size and processing time. 14. Decode emits one token at a time and reloads model weights from DRAM each step, which can reduce latency but may not fully halve the file size. 15. Prefill ingests the whole prompt as a batched matrix multiply, which can increase the file size and processing time. 16. Decode emits one token at a time and reloads model weights from DRAM each step, which can reduce latency but may not fully halve the file size. 17. Prefill ingests the whole prompt as a batched matrix multiply, which can increase the file size and processing time. 18. Decode emits one token at a time and reloads model weights from DRAM each step, which can reduce latency but may not fully halve the file size.
+2026-08-23T18:09:15.114+05:30	sweep_short_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	2201	44	11	121	393	4048	27.99	32.83	480648	748561	2102	79	3088480	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing binary data with a limited number of bits, typically 4, to reduce the number of possible values and increase the efficiency of data storage and transmission. In this method, each bit of the data is represented by a fixed number of levels, such as 0, 1, 2, and 3, which are then combined to form a 4-bit value, effectively reducing the number of possible values from 2^8 (256) to 2^4 (16).
+2026-08-23T18:09:47.852+05:30	sweep_long_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	2201	7211	1802	131	27275	32524	66.07	24.77	565136	748561	1988	79	3088480	Here are 3 short bullets explaining why 4-bit quantization is often lower than 8-bit quantization in mobile devices:  * 4-bit quantization reduces the number of possible values, but the quantization step and dequantization process are more complex, which increases the latency. * Thermal throttling on sustained load drops clocks, which can be mitigated by using 4-bit quantization, as it reduces the number of clock cycles required to execute the quantization and dequantization steps. * Battery saver and memory pressure change scheduling are also affected by 4-bit quantization, which can lead to reduced battery life and improved power efficiency.
+2026-08-23T18:10:03.885+05:30	sweep_short_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	11306	44	11	95	176	4071	62.50	24.13	1616008	748561	1531	79	3088480	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing binary data as a series of discrete values, where each value represents a specific range of values (e.g. 0-15, 0-31, etc.). This technique is commonly used in digital signal processing, image processing, and computer graphics to reduce the number of bits required to represent data, while still maintaining a reasonable level of accuracy and detail.
+2026-08-23T18:10:17.987+05:30	sweep_long_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	11306	7211	1802	115	9629	13876	187.14	26.84	1704236	748561	1509	79	3084600	Here are the answers to your questions in 3 short bullets:  * Prefill ingests the prompt as a batched matrix multiply, which reduces latency due to dequant work and cache effects, but does not halve the latency. * Prefill ingests the prompt as a batched matrix multiply, which reduces latency due to dequant work and cache effects, but does not halve the latency. * Prefill ingests the prompt as a batched matrix multiply, which reduces latency due to dequant work and cache effects, but does not halve the latency.
+2026-08-23T18:15:33.546+05:30	sweep_short_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1602	44	11	41	162	645	67.90	82.82	396800	754567	1924	79	3080720	4-bit quantization is a method of converting a digital signal into a binary code that can represent a wide range of values, typically 0-255, which is more suitable for hardware implementation.
+2026-08-23T18:15:47.694+05:30	sweep_long_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1602	7211	1802	65	12941	14045	139.25	57.97	440328	754567	1866	79	3080720	Prefill ingests the whole prompt as a batched matrix multiply, which is more efficient for processing and reduces the number of operations, leading to lower latency. However, when the prompt size increases, the number of tokens emitted per step also increases, which can lead to higher latency due to dequant work and cache effects.
+2026-08-23T18:15:51.496+05:30	sweep_short_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	2990	44	11	53	43	619	255.81	90.28	745704	754567	1761	79	3080720	4-bit quantization is a technique used to represent and process binary data in a more manageable format, typically by reducing the number of possible values (bits) used to represent each data point, which can help in reducing the size of the data and improving computational efficiency.
+2026-08-23T18:15:56.324+05:30	sweep_long_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	2990	7211	1802	56	3930	4765	458.52	65.87	784624	754567	1720	79	3080720	Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of tokens per token, but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks, battery saver and memory pressure change scheduling.
+2026-08-23T18:16:01.598+05:30	sweep_short_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	2028	44	11	104	308	3018	35.71	38.01	446224	754567	2218	79	3080720	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing binary data as a series of discrete values, where each value represents a power of 2 (1, 2, 4, 8, 16, etc.). This technique is commonly used in digital signal processing and image processing applications, where the data is represented as a series of binary digits (bits) that need to be mapped to a finite number of values to represent the original data accurately.
+2026-08-23T18:16:31.822+05:30	sweep_long_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	2028	7211	1802	131	25006	30141	72.06	25.32	523828	754567	2226	79	3080720	Here are three short bullets explaining why 4-bit quantization is often lower than 8-bit quantization:  * **Reduced latency**: 4-bit quantization reduces the number of clock cycles required to perform a single operation, resulting in lower latency compared to 8-bit quantization. * **Improved performance**: 4-bit quantization can lead to better performance in certain applications, such as image processing, where the data is often represented as a series of small values. * **Better energy efficiency**: 4-bit quantization can be more energy-efficient, as it requires fewer bits to represent the same amount of data, resulting in lower power consumption.
+2026-08-23T18:16:43.535+05:30	sweep_short_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	8643	44	11	101	122	2698	90.16	38.82	1606788	754567	1814	79	3080720	Here is a two-sentence explanation of 4-bit quantization:  4-bit quantization is a method of representing digital data as a series of discrete values, where each value represents a specific range of intensity or magnitude, typically 0 to 2^3 (8) or 0 to 2^4 (16). This technique is used to reduce the precision of digital data, making it more suitable for certain applications, such as image and video compression, where the loss of precision is acceptable.
+2026-08-23T18:16:55.914+05:30	sweep_long_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	8643	7211	1802	134	7722	12270	233.36	29.24	1671460	754567	1657	79	3080720	Here are 3 short bullets explaining why prefilling as a batched matrix multiply is often lower than prefilling as a single token:  * Prefilling as a batched matrix multiply reduces latency because it allows the model to load weights in parallel, which can improve performance in applications with many small weights. * Prefilling as a batched matrix multiply reduces latency because it reduces the number of times the model needs to reload weights from DRAM, which can be a bottleneck in certain scenarios. * Prefilling as a batched matrix multiply reduces latency because it minimizes the number of cache misses, which can be a significant source of latency in certain applications.
+2026-08-23T19:33:00.021+05:30	chat	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1642	44	11	144	205	2009	53.66	79.27	376512	737227	2014	78	3057440	India's politics has faced several challenges, including:  1. Political polarization: There has been a growing divide between the left and right, with many people feeling alienated from the political system.  2. Corruption: The country has a long history of corruption, with many politicians and bureaucrats using their power for personal gain.  3. Lack of transparency: There is a lack of transparency in the political system, with many decisions made without proper scrutiny or accountability.  4. Lack of representation: Many people feel that their voices are not being heard in the political process, with many political parties and candidates not representing the interests of their constituents.  5. Political instability: There have been periods of political instability in India, with political parties and
+2026-08-23T19:34:06.447+05:30	sustained_1/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	806	7211	1802	263	12230	16888	147.34	56.25	441420	737227	2062	78	3045800	decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:  1. **Quantization (Q4 vs Q8)**: Q4 (Quantization Level 4) is a lower quantization level compared to Q8 (Quantization Level 8). Lower quantization levels reduce the file size but do not automatically halve latency because dequant work and cache effects intervene.  2. **Thermal Throttling**: The use of thermal throttling on sustained load drops clocks, which in turn reduces the latency of the model. This is because the model is not able to process the entire prompt in a timely manner, leading to increased latency.  3. **Battery Saver and Memory Pressure**: The battery saver and memory pressure change scheduling, which in turn reduces the overall processing time. The model is not able to process the entire prompt in a timely manner, leading to increased processing time.  4. **Scheduling**: The scheduling changes, which in turn reduces the overall processing time. The model is not able to process the entire prompt in a timely manner, leading to increased processing time.  Therefore, decode tok/s is often lower than prefill tok/s on a phone due to the use of lower quantization levels, thermal throttling, battery saver, and scheduling changes.
+2026-08-23T19:34:21.167+05:30	sustained_2/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	806	7211	1802	32	13070	13684	137.87	50.49	419964	737227	2087	78	3045800	decode tok/s is often lower than prefill tok/s because it consumes less memory and power, allowing the phone to run more tasks at once without slowing down.
+2026-08-23T19:34:40.547+05:30	sustained_3/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	806	7211	1802	98	15867	18048	113.57	44.48	436796	737227	2094	77	3041920	decode tok/s is often lower than prefill tok/s because dequant work and cache effects intervene, which can slow down the model's performance and reduce the file size. This is due to the need to process each token at a time, which can be time-consuming and resource-intensive. Additionally, the model's memory and processing power are constrained by the size of the file, and the use of decode tok/s can reduce the file size, making it easier to manage the model's resources.
+2026-08-23T19:35:01.434+05:30	sustained_4/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	806	7211	1802	78	17094	19277	105.42	35.27	381840	737227	1901	77	3010880	Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the file size, which in turn decreases latency. However, this approach does not automatically halve the latency because dequant work and cache effects intervene. The impact of these factors varies depending on the specific hardware and software configurations, and may require additional optimization techniques or hardware upgrades to fully mitigate these effects.
+2026-08-23T19:37:47.811+05:30	sustained_5/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	806	7211	1802	546	150907	164969	11.94	38.76	394204	737227	2096	77	3003120	1. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  2. Decode emits one token at a time and reloads model weights from DRAM each step, which allows for faster updates and reduces the need for reinitialization.  3. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. This means that even with the same model weights, the file size can be reduced by a factor of 2, making it easier to load and update the model.  4. Thermal throttling on sustained load drops clocks, which means that the model can be updated without being affected by the load, allowing for faster updates.  5. Battery saver and memory pressure change scheduling, which means that the model can be updated without being affected by the load, allowing for faster updates.  6. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  7. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  8. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  9. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  10. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  11. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  12. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  13. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  14. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  15. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  16. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  17. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.  18. Prefill ingests the whole prompt as a batched matrix multiply, which can significantly reduce the file size and improve efficiency.
+2026-08-23T19:43:02.221+05:30	sustained_6/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	806	7211	1802	86	311582	313350	5.78	48.08	438608	737227	2050	76	2983720	Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the file size but does not automatically halve the latency. This is because dequant work and cache effects affect the efficiency of decoding, while thermal throttling on sustained load reduces the clock frequency, impacting the overall performance. Battery saver and memory pressure changes scheduling, which can affect the overall performance, are not directly related to the decoding process.
+2026-08-23T19:43:17.352+05:30	sustained_7/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	806	7211	1802	95	12365	14051	145.73	55.75	438532	737227	2062	76	2983720	decode tok/s is often lower than prefill tok/s on a phone because decode is a faster and more efficient process compared to prefill. The faster decoding process allows the model to process the entire prompt in a single step, reducing the time required to load and process the model weights. Additionally, the faster decoding process minimizes the impact of dequant work and cache effects, which can slow down the model's performance. This results in a lower latency when decoding a prompt.
+2026-08-23T19:44:04.028+05:30	sweep_short_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	806	44	11	25	201	591	54.73	61.54	456312	737227	2044	76	2960440	4-bit quantization reduces the file size but does not automatically halve the latency because dequant work and cache effects intervene.
+2026-08-23T19:44:26.010+05:30	sweep_long_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	806	7211	1802	134	18830	21898	95.70	43.35	464700	737227	2070	76	2960440	The primary reason for the lower latency when decoding a token from a pre-filled prompt is due to the following factors:  1. **Quantization (Q4 vs Q8)**: This method reduces the file size but does not automatically halve the latency because dequant work and cache effects intervene. The dequant work and cache effects can cause significant delays in the decoding process, especially when dealing with large datasets or high latency scenarios.  2. **Thermal Throttling**: This feature on a phone reduces the clock frequency, which can impact the performance of the phone. The reduced clock frequency can lead to increased latency, especially in demanding applications like gaming or video editing.
+2026-08-23T19:44:30.689+05:30	sweep_short_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	3660	44	11	69	46	807	239.13	89.36	756344	737227	1986	75	2956560	4-bit quantization is a method of representing a signal or data as a binary code, where each bit corresponds to a specific range of values, typically between 0 and 255. This encoding allows for the efficient representation of a wide range of values, such as audio signals or grayscale images, by using a small number of bits.
+2026-08-23T19:44:36.258+05:30	sweep_long_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	3660	7211	1802	90	4147	5507	434.53	65.44	795624	737227	1946	75	2956560	Prefill ingests the whole prompt as a batched matrix multiply, which requires a large amount of data to be loaded into memory. This results in a larger file size, which can negatively impact latency. Additionally, the use of a large file size increases the likelihood of thermal throttling, which occurs when the phone's battery or memory pressure is increased. This can cause the phone to drop clock cycles, resulting in reduced battery life and decreased performance.
+2026-08-23T19:44:41.676+05:30	sweep_short_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	1870	44	11	101	369	3329	29.81	33.78	389044	737227	2610	75	2941040	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing digital data by representing it as a series of 4-bit binary numbers, where each bit represents a power of 2. This technique is commonly used in digital signal processing and image compression applications, where the data is typically represented as a series of 8-bit or 16-bit values, and the 4-bit representation is used to reduce the number of bits required to represent the data.
+2026-08-23T19:45:07.428+05:30	sweep_long_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	1870	7211	1802	123	21298	25606	84.61	28.32	532820	1335779	2474	75	2929400	Here are three short bullets explaining why decode tokens are often lower than prefill tokens in 4-bit quantization:  * **Reduced latency**: In 4-bit quantization, each token is smaller and takes less time to decode, resulting in lower latency. * **Reduced memory usage**: 4-bit quantization requires less memory to store and reload, which can lead to improved battery life and reduced memory pressure on the device. * **Simplified data processing**: With 4-bit quantization, the data is processed in smaller chunks, making it easier to handle and reduce the complexity of the decoding process.
+2026-08-23T19:45:22.215+05:30	sweep_short_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	10797	44	11	110	180	3479	61.11	33.04	1548848	1335779	1660	75	2913880	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing binary data as a fixed number of bits, typically 4, to reduce the number of possible values and improve data storage and processing efficiency. By representing a 4-bit value as a single binary digit (0 or 1), 4-bit quantization can be used to represent a wide range of values, from 0 to 15, which can be more compact and convenient to store and manipulate than a 16-bit representation.
+2026-08-23T19:46:10.617+05:30	sweep_long_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	10797	7211	1802	149	43348	48196	41.57	30.53	1578744	1335779	1249	74	2906120	Here are the answers to your questions in 3 short bullets:  * Prefill ingests the whole prompt as a batched matrix multiply, which allows for faster decoding because it reduces the number of tokens emitted and reloads model weights from DRAM, resulting in lower latency. * Prefill ingests the whole prompt as a batched matrix multiply also reduces thermal throttling on sustained load, as it reduces the number of times the processor needs to access DRAM, which can help conserve power and prolong battery life. * Prefill ingests the whole prompt as a batched matrix multiply also reduces battery saver and memory pressure change scheduling, as it allows the system to allocate more resources to the task at hand, resulting in better performance and efficiency.
+2026-08-23T19:47:13.251+05:30	sweep_short_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1639	44	11	79	158	1147	69.62	78.87	402328	1335779	2481	74	2898360	4-bit quantization is a method used in digital signal processing to convert a wide range of values into a smaller number of bits, typically 4, which is more manageable for hardware and less prone to noise. This process involves dividing the full range of a signal into 4 equal parts, which are then quantized to 4 bits each, allowing for easier processing and storage of the signal.
+2026-08-23T19:52:09.069+05:30	sweep_long_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1639	7211	1802	1659	60145	295720	29.96	7.04	215388	1335779	2249	73	2855680	4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quantization in 4-bit quant
+2026-08-23T19:53:20.727+05:30	sweep_short_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	5077	44	11	67	57263	62407	0.19	12.83	681188	1335779	1976	73	2855680	4-bit quantization is a method used in digital signal processing to represent and process data with a limited number of possible values, typically 16 or fewer. This technique involves converting a range of values into a smaller set of discrete values, often 0 to 16, which can be more easily represented and processed by hardware.
+2026-08-23T19:53:59.696+05:30	sweep_long_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	5077	7211	1802	95	36256	38898	49.70	35.58	715624	1335779	1435	73	2836280	Prefill ingests the whole prompt as a batched matrix multiply, which involves a large number of calculations and requires more time to complete. However, decode emits one token at a time and reloads model weights from DRAM each step, which reduces the number of calculations needed. This allows the model to process the data more quickly and efficiently, resulting in lower latency. Additionally, the use of quantization techniques helps to reduce the file size and improve the model's performance.
+2026-08-23T19:54:06.480+05:30	sweep_short_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	2173	44	11	111	465	4313	23.66	28.59	365904	1335779	1841	73	2836280	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing binary data as a series of discrete values, where each value represents a power of 2 (e.g. 0, 1, 2, 3, etc.). In this process, the digital signal is first converted into a 4-bit binary representation, where each bit represents a specific power of 2, and then the resulting 4-bit values are rounded to the nearest power of 2 to produce the final output.
+2026-08-23T19:54:51.073+05:30	sweep_long_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	2173	7211	1802	166	32228	44474	55.91	13.47	80076	1335779	1739	72	2836280	Here are the answers to your questions in 3 short bullets:  * Prefill ingests the whole prompt as a batched matrix multiply, which reduces latency by emitting one token at a time and reloading model weights from DRAM each step, but does not automatically halve latency due to dequant work and cache effects. * Prefill ingests the whole prompt as a batched matrix multiply, which reduces latency by emitting one token at a time and reloading model weights from DRAM each step, but does not automatically halve latency due to dequant work and cache effects. * Prefill ingests the whole prompt as a batched matrix multiply, which reduces latency by emitting one token at a time and reloading model weights from DRAM each step, but does not automatically halve latency due to dequant work and cache effects.
+2026-08-23T19:55:07.567+05:30	sweep_short_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	11933	44	11	92	182	3945	60.44	24.18	1484028	1335779	569	72	2813000	Here is a two-sentence explanation of 4-bit quantization:  4-bit quantization is a method of representing binary data as a series of discrete values, where each value represents a specific range of values (e.g. 0-15, 0-31, etc.). This technique is commonly used in digital signal processing and image compression to reduce the amount of data required to represent a signal or image, while still maintaining a reasonable level of accuracy.
+2026-08-23T19:56:36.955+05:30	sweep_long_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	11933	7211	1802	137	13213	89293	136.38	1.79	1128824	1335779	1395	71	2774200	Here are the answers to your questions in 3 short bullets:  * Prefill ingesting the prompt as a batched matrix multiply can result in lower latency due to reduced dequantization work and cache effects, which can save up to 50% of the time compared to prefilling the prompt as individual tokens. * The reduction in latency is due to the fact that the model weights are loaded from DRAM in batches, allowing for faster data transfer and reduced memory pressure. * The reduction in latency is not always linear, but rather depends on the specific implementation and the trade-offs between latency and other factors such as dequantization, thermal throttling, and battery saver scheduling.
+2026-08-23T19:59:31.304+05:30	sweep_short_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1643	44	11	81	188	1245	58.51	75.69	410820	782574	2618	70	2743160	4-bit quantization is a method used in digital signal processing to represent and manipulate data in a more manageable and computationally efficient manner. It involves dividing a continuous signal into a smaller number of discrete values, typically 4 bits, to represent the signal in a more compact and manageable format. This allows for faster processing and easier storage of data, making it suitable for applications such as audio and video compression.
+2026-08-23T19:59:57.692+05:30	sweep_long_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1643	7211	1802	548	13925	26293	129.41	44.23	482088	782574	2532	70	2743160	1. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 2. Decode emits one token at a time and reloads model weights from DRAM each step, which allows for faster processing and reduces the load on DRAM. 3. Thermal throttling on sustained load drops clocks, which reduces the amount of data that needs to be processed, lowering latency. 4. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 5. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 6. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 7. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 8. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 9. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 10. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 11. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 12. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 13. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 14. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 15. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 16. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 17. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency. 18. Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of operations and data transfers, thus lowering latency.
+2026-08-23T20:00:03.574+05:30	sweep_short_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	4713	44	11	57	54	927	203.70	64.15	758764	782574	2337	70	2743160	4-bit quantization is a method used to represent and compress audio and video data by converting it into a smaller, more manageable format. This process involves dividing the range of values into 4 bits, which allows for a more compact representation of the original data while preserving its essential characteristics.
+2026-08-23T20:00:21.573+05:30	sweep_long_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	4713	7211	1802	534	6167	17918	292.20	45.36	809336	782574	2276	70	2743160	1. Prefill ingests the whole prompt as a batched matrix multiply, which can lead to a larger file size. 2. Decode emits one token at a time and reloads model weights from DRAM each step, which can cause the model to retrain and update its weights. 3. Quantization (Q4 vs Q8) shrinks the file size but does not automatically halve latency because dequant work and cache effects intervene. 4. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 5. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 6. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 7. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 8. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 9. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 10. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 11. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 12. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 13. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 14. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 15. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 16. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 17. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights. 18. Prefill ingests the whole prompt as a batched matrix multiply, which can cause the model to retrain and update its weights.
+2026-08-23T20:00:29.325+05:30	sweep_short_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	2864	44	11	92	476	4304	23.11	23.77	445156	782574	2708	69	2723760	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing data as a series of discrete values, typically 0s and 1s, by assigning a specific value to each possible combination of 4 bits. This approach is commonly used in digital signal processing, image compression, and other applications where low-power consumption and compactness are important, as it allows for efficient representation of data without sacrificing accuracy.
+2026-08-23T20:01:05.697+05:30	sweep_long_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	2864	7211	1802	141	29602	36154	60.87	21.37	522344	782574	2693	69	2712120	Here are the answers to your questions in 3 bullets:  * Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of tokens emitted and reloads model weights from DRAM, resulting in lower latency compared to decoding one token at a time and reloading model weights from DRAM each step. * Prefill ingests the whole prompt as a batched matrix multiply reduces the number of dequant work and cache effects, which are responsible for the latency reduction, allowing for lower latency. * Prefill ingests the whole prompt as a batched matrix multiply also reduces thermal throttling on sustained load, as the reduced latency allows for more efficient use of the CPU and battery.
+2026-08-23T20:01:22.087+05:30	sweep_short_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	11513	44	11	101	153	3936	71.90	26.43	1644580	782574	1830	69	2712120	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing data as a series of discrete values, where each value represents a range of values (typically 0-3,000) and is divided into four equal parts. This process involves dividing the range of values into four equal parts, assigning a specific value to each part, and then mapping the original data to one of these values, resulting in a loss of precision and a loss of information.
+2026-08-23T20:01:38.849+05:30	sweep_long_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	11513	7211	1802	127	11012	16458	163.64	23.14	1674508	782574	1871	69	2704360	Here are 3 short bullets explaining why Prefill is often lower than Prefill-Only in 4-bit quantization:  * Prefill ingests the whole prompt as a batched matrix multiply, which allows for faster decoding and reduces the number of tokens emitted, resulting in lower latency. * Prefill-Only ingests the prompt as a batched matrix multiply, which requires more tokens to be emitted, resulting in higher latency. * Prefill-Only is more memory-intensive, as it requires loading the entire prompt into DRAM, whereas Prefill ingests the prompt as a batched matrix multiply, which reduces memory usage.
+2026-08-23T20:02:14.676+05:30	sweep_short_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	2161	44	11	60	195	1178	56.41	60.02	405748	782574	2959	69	2696600	4-bit quantization is a method used in digital signal processing to convert a continuous signal into a discrete one, typically using a 4-bit representation. This process reduces the number of bits required to represent the signal, making it easier to process and store, while maintaining the fidelity of the original signal.
+2026-08-23T20:04:00.791+05:30	sweep_long_qwen_q4	qwen2.5-0.5b-instruct (630M)  Q4_K_M	2161	7211	1802	78	104583	106005	17.23	54.15	434564	782574	2656	69	2681080	Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.
+2026-08-23T20:04:05.637+05:30	sweep_short_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	3566	44	11	75	43	933	255.81	83.15	742884	782574	2452	69	2681080	4-bit quantization is a technique used in digital signal processing to convert a wide range of analog signal levels into a smaller, more manageable range of values, typically between 0 and 255. This process reduces the complexity of the signal, making it easier to analyze and manipulate, while also ensuring that the quantized values are within the acceptable range for most applications.
+2026-08-23T20:04:11.409+05:30	sweep_long_qwen_q8	Qwen2.5 0.5B Instruct (0.5B)  Q8_0	3566	7211	1802	58	4680	5622	385.04	60.51	783844	782574	2413	69	2681080	Prefill ingests the whole prompt as a batched matrix multiply, which results in a larger file size. However, quantization techniques shrink the file size but do not automatically halve latency due to dequant work and cache effects. This leads to reduced processing speed and increased battery usage.
+2026-08-23T20:04:18.916+05:30	sweep_short_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	2321	44	11	105	457	4824	24.07	23.81	397128	782574	2478	68	2669440	Here is an explanation of 4-bit quantization in two sentences:  4-bit quantization is a method of representing binary data as a series of discrete values, where each value is represented by a fixed number of bits (in this case, 4 bits). This method is commonly used in digital signal processing and image processing applications, where the goal is to represent a continuous range of values (e.g. audio signals) with a limited number of discrete values (e.g. 16, 32, or 64).
+2026-08-23T20:05:02.474+05:30	sweep_long_llama_q4	Llama 3.2 1B Instruct (1B)  Q4_K_M	2321	7211	1802	152	34822	43436	51.75	17.53	152684	782574	2185	68	2669440	Here are the answers in 3 bullets:  * Prefill ingests the whole prompt as a batched matrix multiply, which reduces the number of tokens emitted and reloads model weights from DRAM each step, resulting in lower latency compared to prefill ingesting the prompt as a single token at a time. * Quantization (Q4 vs Q8) shrinks the file size, but does not automatically halve the latency due to dequant work and cache effects, which can lead to thermal throttling on sustained load drops clocks. * Prefill ingesting the prompt as a batched matrix multiply is the most efficient approach, as it reduces latency and memory usage, while also minimizing the impact of thermal throttling and battery saver and memory pressure changes.
+2026-08-23T20:05:23.728+05:30	sweep_short_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	16761	44	11	61	276	3919	39.86	16.47	1504848	782574	1419	68	2653920	Four-bit quantization is a method of representing binary data as a series of discrete values, typically 0 and 1, to reduce the number of bits required to represent the data. This technique is commonly used in digital signal processing, image processing, and computer graphics to improve efficiency and reduce memory requirements.
+2026-08-23T20:05:41.373+05:30	sweep_long_llama_q8	Llama 3.2 1B Instruct (1B)  Q8_0	16761	7211	1802	154	10253	17534	175.75	21.01	1581248	782574	1384	68	2653920	Here are three short bullets explaining why prefilling as a batched matrix multiply is often lower than prefilling as a whole prompt:  * Prefill ingests the whole prompt as a batched matrix multiply, which allows for more efficient use of DRAM and reduces latency due to dequant work and cache effects. * Prefilling as a batched matrix multiply also takes advantage of thermal throttling on sustained load, as the entire batch is preloaded and can be executed simultaneously, reducing the impact of throttling on the overall system. * Prefilling as a batched matrix multiply can also reduce battery saver and memory pressure scheduling, as the entire batch is preloaded and can be executed without the need for frequent model reloads, resulting in lower power consumption.
+2026-08-23T21:13:31.477+05:30	chat	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1581	44	11	43	182	690	60.44	82.68	406436	751472	1965	59	2308600	4-bit quantization is a method used in digital signal processing and machine learning to convert continuous data into discrete values, typically 0 to 255, which can be more easily represented and processed in hardware.
+2026-08-23T21:13:33.850+05:30	chat	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1581	30	7	9	128	233	54.69	76.19	406404	751472	1961	59	2308600	The capital of Zambia is Lusaka.
+2026-08-23T21:21:12.696+05:30	chat	Llama 3.2 1B Instruct (1B)  Q8_0	7371	19	4	126	125	3311	32.00	39.23	1558408	751472	1360	58	2293080	I couldn't find any information on a person named "Bal Sikandar". It's possible that you may have misspelled the name or that it's a fictional character.  However, I did find a reference to a character named "Bal Sikandar" in the Indian television series "Kuch Kuch Hota Hai" (1998-1999), which was a popular Indian soap opera. Bal Sikandar was a character played by actor Anil Kapoor.  Could you please provide more context or information about who Bal Sikandar is or where you heard about him? I'll do my best to help.
+2026-08-23T21:21:36.427+05:30	chat	Llama 3.2 1B Instruct (1B)  Q8_0	7371	25	6	122	145	3365	41.38	37.58	1567904	751472	1321	58	2285320	I couldn't find any information on a well-known software engineer by the name of Bal Sikandar. It's possible that he is a private individual or not a public figure, or he may not have a significant online presence.  However, I did find a few mentions of a Bal Sikandar who is a software engineer and a blogger. He is a well-known figure in the Indian tech community, particularly in the field of open-source software development.  If you could provide more context or information about who Bal Sikandar is or what he is known for, I may be able to help you better.
+2026-08-24T17:16:46.365+05:30	sustained_1/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	371	12421	18908	145.08	57.04	463296	163063	1525	53	2071920	Decoding tokens in a batched matrix multiply (TMM) process often results in lower latency compared to Prefilling because:  1. **Batched Matrix Multiply (BMM)**: BMM is a more efficient way of processing data in parallel, allowing for faster computation and lower latency. It involves processing data in batches, which can significantly reduce the number of operations required to complete the task.  2. **Quantization (Q4 vs Q8)**: Quantization is a technique used in BMM to reduce the number of operations required to compute a matrix. By quantizing, the model can compute a smaller matrix, which reduces the number of operations needed to multiply the matrix. This results in lower latency.  3. **Thermal Throttling**: Thermal throttling is a technique that reduces the clock frequency of the CPU to save power. In BMM, the CPU is not directly throttled, but the model is, which can result in lower latency.  4. **Battery Saver and Memory Pressure**: BMM can be more energy-efficient than Prefilling, as it doesn't require the model to constantly reload its weights from DRAM. This can result in lower battery usage and reduced memory pressure.  5. **Scheduling**: BMM can be scheduled more efficiently than Prefilling, as it doesn't require the model to constantly reload its weights from DRAM. This can result in lower latency.  6. **Other Techniques**: Other techniques like dynamic batching, which involves dynamically batching data in batches, can also result in lower latency compared to Prefilling. However, these techniques are less common in the context of BMM.  Therefore, the combination of BMM and quantization (Q4 vs Q8) results in lower latency compared to Prefilling, as they both contribute to the overall efficiency of the system.
+2026-08-24T17:17:03.577+05:30	sustained_2/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	132	13487	16156	133.61	49.08	470276	163063	1581	53	2071920	decode tok/s is often lower than prefill tok/s on a phone because the phone's CPU and GPU are designed to handle batched matrix multiplication efficiently, which is not possible with a single token at a time. The phone's hardware is optimized for handling multiple tasks simultaneously, making it more efficient to handle multiple tokens at once. Additionally, the phone's battery and memory pressure are managed to prevent the model from overheating or running out of memory, which can cause the model to stop processing tokens. The phone's thermal throttling mechanism is designed to reduce the clock frequency when the phone is under sustained load, which helps to reduce the model's processing time.
+2026-08-24T17:17:24.021+05:30	sustained_3/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	141	16104	18972	111.90	48.81	458404	163063	1702	52	2056400	Decoding a token at a time and reloading model weights from DRAM each step significantly reduces the latency of the model, as it avoids the need to recompute the entire token matrix multiple times. This approach is especially beneficial when dealing with large batches of data, such as in the case of a phone that is frequently running on battery power. The reduced latency is due to the fact that the model only needs to compute the token at the point of need, rather than having to compute the entire matrix multiple times. This is particularly important in applications where a large number of tokens need to be processed in a short period of time, such as in the case of a phone that is frequently running on battery power.
+2026-08-24T17:17:44.112+05:30	sustained_4/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	80	16842	18550	106.99	46.25	458068	163063	1704	52	2056400	1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.
+2026-08-24T17:18:24.359+05:30	sustained_5/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	960	17124	38663	105.23	44.52	460188	163063	1687	52	2033120	decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:  1. **Quantization (Q4 vs Q8)**: Quantization reduces the file size but does not automatically halve latency. This is because dequant work and cache effects intervene, which can slow down the model's performance.  2. **Thermal throttling on sustained load**: Battery saver and memory pressure change scheduling can cause the model to slow down as it tries to handle more data, leading to a higher latency.  3. **Battery saver and memory pressure change scheduling**: The model's performance is affected by the battery saver and memory pressure, which can cause it to slow down as it tries to handle more data.  4. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefilling the entire prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  5. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefilling the entire prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  6. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefilling the entire prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  7. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefilling the entire prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  8. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefilling the entire prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  9. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefilling the entire prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  10. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefill ingests the whole prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  11. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefill ingests the whole prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  12. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefill ingests the whole prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  13. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefill ingests the whole prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  14. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefill ingests the whole prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  15. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefill ingests the whole prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  16. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefill ingests the whole prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.  17. **Prefill ingests the whole prompt as a batched matrix multiply**: Prefill ingests the whole prompt as a batched matrix multiply can reduce the file size but does not automatically halve latency because dequant work and cache effects intervene. This can lead to higher latency.
+2026-08-24T17:19:18.718+05:30	sustained_6/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	1449	17099	52760	105.39	40.60	432672	163063	1616	51	2017600	1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  2. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  3. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  4. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  5. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  6. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  7. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  8. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  9. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  10. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  11. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  12. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  13. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  14. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  15. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  16. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  17. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.  18. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.
+2026-08-24T17:19:40.067+05:30	sustained_7/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	57	18288	19588	98.53	43.08	440864	163063	1613	51	2005960	Decoding often results in a lower latency because it reduces the file size, which is beneficial for mobile devices where memory pressure is high. Additionally, it helps in reducing the power consumption by reducing the number of tokens that need to be loaded from DRAM, thus lowering the overall latency.
+2026-08-24T17:20:05.473+05:30	sustained_8/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	226	18271	23626	98.63	42.02	441540	163063	1603	51	1990440	Decoding a token in a batched matrix multiply (BMX) process typically results in significantly lower latency compared to prefilling a single token. This is because:  1. **Batching**: BMX processes tokens in batches, which allows for parallel processing of multiple tokens at once. This reduces the time required to load and store each token, leading to faster overall execution.  2. **Quantization**: The process of quantizing the token involves reducing the file size, which in turn reduces the number of tokens that need to be loaded and stored. This further reduces the overall latency.  3. **Thermal Throttling**: Battery saver and memory pressure changes during sustained load can be mitigated by reducing the number of tokens that need to be loaded and stored. This reduces the overall latency.  4. **Scheduling**: The process of scheduling tokens can be optimized by reducing the number of tokens that need to be loaded and stored. This further reduces the overall latency.  By using BMX, the model can efficiently process multiple tokens at once, resulting in faster execution and lower latency compared to prefilling a single token.
+2026-08-24T17:20:30.178+05:30	sustained_9/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	202	18258	22924	98.70	43.08	441808	163063	1598	50	1982680	decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:  1. **Quantization (Q4 vs Q8)**: This reduces the file size but does not automatically halve latency because dequant work and cache effects intervene. This means that even though the file size is reduced, the latency remains higher due to the additional work and cache effects.  2. **Thermal throttling on sustained load**: This causes the clock to drop when the phone is under sustained load. This drop in clocking is due to the additional work and cache effects that occur when the phone is under load. This leads to a higher latency.  3. **Battery saver and memory pressure change scheduling**: This affects the scheduling of the phone's battery and memory resources. When the phone is under load, the battery and memory resources are prioritized, leading to higher latency.  These factors combined lead to a higher latency when decode tok/s is used compared to prefill tok/s on a phone.
+2026-08-24T17:20:54.452+05:30	sustained_10/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	176	18247	22406	98.76	42.08	441980	163063	1590	50	1974920	decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:  1. **Quantization (Q4 vs Q8)**: This technique shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. This means that the model can still be trained even if the file size is reduced.  2. **Thermal Throttling**: This feature on a phone reduces the clock frequency to drop the clocking load, which can be beneficial for battery saver and memory pressure changes.  3. **Battery Saver and Memory Pressure**: These features change the scheduling of the phone to reduce the battery saver and memory pressure, which can be achieved by lowering the clock frequency.  4. **All of the above**: The combination of these features can result in decode tok/s being lower than prefill tok/s on a phone.
+2026-08-24T17:21:21.660+05:30	sustained_11/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	290	18379	25337	98.05	41.53	434972	163063	1659	50	1974920	Decoding tokens from a batched matrix multiply (BMM) process, which is often lower than prefilling, is due to several factors:  1. **Batching**: BMM processes are typically batched, meaning the model is trained on a fixed batch of data. This reduces the number of operations and data transfer, which is often faster than processing the entire prompt at once.  2. **Quantization**: The quantization process reduces the file size, but it does not automatically halve the latency. The reduction in file size does not translate to a reduction in the number of operations or data transfer, which is why decoding tokens is often lower than prefilling.  3. **Thermal Throttling**: Thermal throttling on sustained load drops clocks, which means the model is not able to process the entire prompt at once, but it does not reduce the number of operations or data transfer, which is why decoding tokens is often lower than prefilling.  4. **Battery Saver and Memory Pressure**: Battery saver and memory pressure change scheduling, which means the model is not able to process the entire prompt at once, but it does not reduce the number of operations or data transfer, which is why decoding tokens is often lower than prefilling.  5. **Other Factors**: Other factors such as the model architecture, the size of the prompt, and the specific hardware and software used can also affect the performance of decoding tokens.
+2026-08-24T17:21:45.003+05:30	sustained_12/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	133	18253	21342	98.72	42.73	434636	780326	1746	50	1963280	The decoding process consumes more resources due to the need for multiple token outputs and the increased computational load. This is because the model needs to process each token independently, which increases the number of operations and memory usage. The prefilling process consumes less resources because it only loads the necessary tokens into memory, reducing the number of operations and memory usage. The thermal throttling on sustained load drops clocks and reduces the processing speed, which also affects the decoding process. The battery saver and memory pressure change scheduling can impact the decoding process by reducing the amount of data that can be processed in a given time, leading to a decrease in the number of tokens that can be decoded.
+2026-08-24T17:22:06.172+05:30	sustained_13/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	50	18260	19420	98.69	42.24	434720	780326	1728	50	1955520	Decoding tokens at a time reduces the file size and latency, but it doesn't automatically halve the latency because dequant work and cache effects intervene. This can cause issues with memory pressure and battery saver when the phone is running on sustained load.
+2026-08-24T17:22:28.084+05:30	sustained_14/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	80	18263	20122	98.67	42.50	434812	780326	1720	49	1947760	1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks the file but does not automatically halve latency because dequant work and cache effects intervene. Thermal throttling on sustained load drops clocks. Battery saver and memory pressure change scheduling.
+2026-08-24T17:22:53.129+05:30	sustained_15/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	207	18280	23167	98.58	42.15	431000	780326	1764	49	1936120	The main reasons for the lower latency when decoding compared to prefilling are:  1. **Quantization (Q4 vs Q8)**: This reduces the file size, but it does not automatically halve the latency. The dequant work and cache effects intervene, which can slow down the decoding process.  2. **Thermal Throttling on Sustained Load**: This feature drops the clock frequency, which can reduce the latency. However, it does not automatically halve the latency; it only reduces the clock frequency.  3. **Battery Saver and Memory Pressure Change Scheduling**: These features can change the scheduling of the phone's battery and memory, which can affect the performance of the phone. These changes can also affect the latency of the phone.  4. **All of the above**: The combination of these factors can affect the performance of the phone in various ways, including the latency of the phone. The specific impact depends on the phone's architecture and the specific hardware and software changes that occur during these events.
+2026-08-24T17:23:25.213+05:30	sustained_16/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	171	19719	30285	91.38	16.09	371080	780326	1620	49	1928360	Decoding tok/s is often lower than prefill tok/s because of the following reasons:  1. **Quantization (Q4 vs Q8)**: Quantization reduces the file size but does not automatically halve latency. This is because dequant work and cache effects intervene, which can slow down the decoding process.  2. **Thermal Throttling**: Sustained load on the phone can drop clock rates. This can cause the phone to slow down, which can affect the decoding process.  3. **Battery Saver and Memory Pressure**: Sustained load on the phone can also affect the battery saver and memory pressure. This can cause the phone to slow down, which can affect the decoding process.  4. **Scheduling**: The phone's scheduling can change the order in which tokens are emitted, which can affect the decoding process.
+2026-08-24T17:24:36.373+05:30	sustained_17/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	638	31075	69245	57.99	16.69	372112	780326	1644	49	1912840	1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 2. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 3. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 4. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 5. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 6. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 7. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 8. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 9. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 10. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 11. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 12. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 13. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 14. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 15. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 16. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 17. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. 18. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step.
+2026-08-24T17:25:17.426+05:30	sustained_18/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	253	29847	39285	60.37	26.70	410796	780326	1600	48	1901200	decode tok/s is often lower than prefill tok/s on a phone because of the following reasons:  1. **Quantization (Q4 vs Q8)**: These optimizations shrink the file but do not automatically halve latency because dequant work and cache effects intervene. This means that even with optimized quantization, the file size may still be larger than prefilling the same amount of data.  2. **Thermal Throttling**: This feature reduces the clock frequency, which in turn reduces the processing speed. However, it does not automatically halve latency because thermal throttling is triggered by sustained load, and it changes the scheduling of the phone's core components.  3. **Battery Saver and Memory Pressure**: These features reduce the power consumption and the memory pressure of the phone, which can cause it to change its scheduling to prioritize other tasks. This is because the phone's core components are constantly under stress, and it may need to prioritize other tasks to ensure its survival.  4. **Scheduling**: The phone's core components are constantly under stress, and it may need to prioritize other tasks to ensure its survival. This is because the phone's core components are constantly under stress, and it may need to prioritize other tasks to ensure its survival.
+2026-08-24T17:25:36.859+05:30	sustained_19/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	33	16815	17912	107.17	29.17	332640	780326	1378	48	1901200	decode tok/s is often lower than prefill tok/s on a phone because dequant work and cache effects intervene, which can significantly reduce the file size and latency.
+2026-08-24T17:26:01.972+05:30	sustained_20/20	qwen2.5-0.5b-instruct (630M)  Q4_K_M	1641	7211	1802	110	19494	22523	92.44	35.99	111200	780326	1405	48	1897320	The primary reason for the lower latency when decoding a token from a pre-filled prompt is due to the quantization process, which shrinks the file but does not automatically halve the latency because dequant work and cache effects intervene. This intervention causes the model to reload weights from DRAM each step, which can significantly reduce the latency of the decoding process. The other factors listed in the briefing (prefilling, thermal throttling, battery saver, memory pressure) also contribute to the lower latency, but the quantization process is the primary driver.

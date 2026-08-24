@@ -27,6 +27,17 @@
     <string name="run_all_kicker">Assignment A · all models</string>
     <string name="run_all_title">Run all tests</string>
     <string name="run_all_cta">Run on Qwen + Llama, Q4 and Q8</string>
+    <string name="lab_kicker">Assignment A · stress + battery</string>
+    <string name="lab_title">Lab scenarios</string>
+    <string name="lab_blurb">Run all tests (above) is the 12-step model sweep — not a 20-run thermal. These cards are the assignment stress/battery runs on Qwen 0.5B Q4. Unplug USB for drain. Each run is written to assignment-lab-log.txt — Share lab log after you finish.</string>
+    <string name="lab_drain">1 · Battery drain · 20-run (unplug first)</string>
+    <string name="lab_saver">2 · Battery saver ON · 3 gens</string>
+    <string name="lab_pressure">3 · Memory pressure · 3 gens</string>
+    <string name="lab_background">4 · Background mid-generation</string>
+    <string name="lab_cold">5 · Cold phone · 1 gen</string>
+    <string name="lab_hot">6 · Hot phone · 1 gen</string>
+    <string name="lab_share">Share lab log</string>
+    <string name="lab_running">Lab running…</string>
     <string name="default_prompt">Explain 4-bit quantization in two sentences.</string>
     <string name="pick_needed">Pick GGUF</string>
     <string name="sweep_live">Live output</string>

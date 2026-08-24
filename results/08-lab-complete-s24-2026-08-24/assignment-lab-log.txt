@@ -1,0 +1,156 @@
+Ordo assignment lab log
+started=2026-08-24T17:16:25.584+05:30
+
+2026-08-24T17:16:25.589+05:30  
+2026-08-24T17:16:25.589+05:30  ======== Battery drain · 20-run (unplug USB) ========
+2026-08-24T17:16:25.590+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:16:25.590+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:16:25.669+05:30  snapshot battery=53% charging=false uAh=2071920 powerSave=false PSS=163063KB availRAM=1596MB RSS=155568KB
+2026-08-24T17:16:27.356+05:30  model loaded loadMs=1641
+2026-08-24T17:16:27.394+05:30  snapshot battery=53% charging=false uAh=2071920 powerSave=false PSS=163063KB availRAM=1551MB RSS=411144KB
+2026-08-24T17:16:27.423+05:30  20-run START battery=53% charging=false uAh=2071920 battery=53% charging=false uAh=2071920 powerSave=false PSS=163063KB availRAM=1551MB RSS=410896KB
+2026-08-24T17:16:27.423+05:30  20-run 1/20 start
+2026-08-24T17:16:46.372+05:30  20-run 1/20 ttft=12421 decode=57.03715122552798 pss=163063 battery=53%
+2026-08-24T17:16:47.358+05:30  20-run 2/20 start
+2026-08-24T17:17:03.583+05:30  20-run 2/20 ttft=13487 decode=49.08205320344698 pss=163063 battery=53%
+2026-08-24T17:17:04.984+05:30  20-run 3/20 start
+2026-08-24T17:17:24.025+05:30  20-run 3/20 ttft=16104 decode=48.81450488145049 pss=163063 battery=52%
+2026-08-24T17:17:25.495+05:30  20-run 4/20 start
+2026-08-24T17:17:44.115+05:30  20-run 4/20 ttft=16842 decode=46.25292740046839 pss=163063 battery=52%
+2026-08-24T17:17:45.643+05:30  20-run 5/20 start
+2026-08-24T17:18:24.362+05:30  20-run 5/20 ttft=17124 decode=44.52388690282743 pss=163063 battery=52%
+2026-08-24T17:18:25.884+05:30  20-run 6/20 start
+2026-08-24T17:19:18.722+05:30  20-run 6/20 ttft=17099 decode=40.604582036398305 pss=163063 battery=51%
+2026-08-24T17:19:20.422+05:30  20-run 7/20 start
+2026-08-24T17:19:40.070+05:30  20-run 7/20 ttft=18288 decode=43.07692307692308 pss=163063 battery=51%
+2026-08-24T17:19:41.772+05:30  20-run 8/20 start
+2026-08-24T17:20:05.477+05:30  20-run 8/20 ttft=18271 decode=42.016806722689076 pss=163063 battery=51%
+2026-08-24T17:20:07.196+05:30  20-run 9/20 start
+2026-08-24T17:20:30.181+05:30  20-run 9/20 ttft=18258 decode=43.0775825117874 pss=163063 battery=50%
+2026-08-24T17:20:31.979+05:30  20-run 10/20 start
+2026-08-24T17:20:54.456+05:30  20-run 10/20 ttft=18247 decode=42.07742245732147 pss=163063 battery=50%
+2026-08-24T17:20:56.259+05:30  20-run 11/20 start
+2026-08-24T17:21:21.668+05:30  20-run 11/20 ttft=18379 decode=41.5349238286864 pss=163063 battery=50%
+2026-08-24T17:21:23.519+05:30  20-run 12/20 start
+2026-08-24T17:21:45.007+05:30  20-run 12/20 ttft=18253 decode=42.73227581741664 pss=780326 battery=50%
+2026-08-24T17:21:46.683+05:30  20-run 13/20 start
+2026-08-24T17:22:06.176+05:30  20-run 13/20 ttft=18260 decode=42.241379310344826 pss=780326 battery=50%
+2026-08-24T17:22:07.905+05:30  20-run 14/20 start
+2026-08-24T17:22:28.087+05:30  20-run 14/20 ttft=18263 decode=42.49596557288865 pss=780326 battery=49%
+2026-08-24T17:22:29.895+05:30  20-run 15/20 start
+2026-08-24T17:22:53.134+05:30  20-run 15/20 ttft=18280 decode=42.15264988745652 pss=780326 battery=49%
+2026-08-24T17:22:54.849+05:30  20-run 16/20 start
+2026-08-24T17:23:00.276+05:30  lifecycle ON_STOP (app backgrounded) generating=true Generating (sustained_16/20)…
+2026-08-24T17:23:00.398+05:30  snapshot battery=49% charging=false uAh=1936120 powerSave=false PSS=780326KB availRAM=1729MB RSS=427412KB
+2026-08-24T17:23:25.225+05:30  20-run 16/20 ttft=19719 decode=16.08934317622563 pss=780326 battery=49%
+2026-08-24T17:23:27.059+05:30  20-run 17/20 start
+2026-08-24T17:24:36.379+05:30  20-run 17/20 ttft=31075 decode=16.688498821063664 pss=780326 battery=49%
+2026-08-24T17:24:38.091+05:30  20-run 18/20 start
+2026-08-24T17:25:14.352+05:30  lifecycle ON_START (app foreground) generating=true Generating (sustained_18/20)…
+2026-08-24T17:25:14.421+05:30  snapshot battery=48% charging=false uAh=1901200 powerSave=false PSS=780326KB availRAM=1583MB RSS=363744KB
+2026-08-24T17:25:17.436+05:30  20-run 18/20 ttft=29847 decode=26.70057215511761 pss=780326 battery=48%
+2026-08-24T17:25:18.853+05:30  20-run 19/20 start
+2026-08-24T17:25:29.830+05:30  lifecycle ON_STOP (app backgrounded) generating=true Generating (sustained_19/20)…
+2026-08-24T17:25:29.924+05:30  snapshot battery=48% charging=false uAh=1901200 powerSave=false PSS=780326KB availRAM=1700MB RSS=374216KB
+2026-08-24T17:25:36.879+05:30  20-run 19/20 ttft=16815 decode=29.17046490428441 pss=780326 battery=48%
+2026-08-24T17:25:39.346+05:30  20-run 20/20 start
+2026-08-24T17:26:01.991+05:30  20-run 20/20 ttft=19494 decode=35.985473753714096 pss=780326 battery=48%
+2026-08-24T17:26:01.998+05:30  20-run DONE in 9.6 min. battery 53% → 48% (Δ -5) charging false → false uAh 2071920 → 1897320
+2026-08-24T17:26:02.066+05:30  Done Battery drain · 20-run (unplug USB). battery=48% charging=false uAh=1897320 powerSave=false PSS=780326KB availRAM=1400MB RSS=112652KB
+2026-08-24T17:39:04.258+05:30  
+2026-08-24T17:39:04.262+05:30  ======== Battery saver ON · 3 long gens ========
+2026-08-24T17:39:04.263+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:39:04.264+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:39:04.321+05:30  snapshot battery=54% charging=true uAh=2110720 powerSave=false PSS=137783KB availRAM=1613MB RSS=119708KB
+2026-08-24T17:39:04.321+05:30  WARN powerSave=false — turn on Battery saver in Settings, then re-run.
+2026-08-24T17:39:52.561+05:30  
+2026-08-24T17:39:52.567+05:30  ======== Battery saver ON · 3 long gens ========
+2026-08-24T17:39:52.568+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:39:52.568+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:39:52.616+05:30  snapshot battery=55% charging=true uAh=2134000 powerSave=true PSS=137783KB availRAM=1537MB RSS=96112KB
+2026-08-24T17:39:54.701+05:30  model loaded loadMs=2035
+2026-08-24T17:39:54.752+05:30  snapshot battery=55% charging=true uAh=2134000 powerSave=true PSS=137783KB availRAM=1582MB RSS=361708KB
+2026-08-24T17:39:54.786+05:30  gen 1/3 start battery=55% charging=true uAh=2134000 powerSave=true PSS=137783KB availRAM=1582MB RSS=361728KB
+2026-08-24T17:40:10.019+05:30  gen 1 result [2026-08-24T17:40:10.008+05:30] saver_1   model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=2035   promptChars=7211  promptTokEst=1802  outTokens=80   TTFT=13706 ms  total=15163 ms   prefill≈131.5 tok/s  decode≈54.2 tok/s   RSS=405604KB  PSS=137783KB  availRAM=1548MB  battery=55%   preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks th  
+2026-08-24T17:40:10.073+05:30  gen 2/3 start battery=55% charging=true uAh=2141760 powerSave=true PSS=137783KB availRAM=1548MB RSS=405776KB
+2026-08-24T17:40:35.896+05:30  gen 2 result [2026-08-24T17:40:35.893+05:30] saver_2   model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=2035   promptChars=7211  promptTokEst=1802  outTokens=80   TTFT=23615 ms  total=25768 ms   prefill≈76.3 tok/s  decode≈36.7 tok/s   RSS=408156KB  PSS=137783KB  availRAM=1601MB  battery=55%   preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks th  
+2026-08-24T17:40:35.965+05:30  gen 3/3 start battery=55% charging=true uAh=2141760 powerSave=true PSS=137783KB availRAM=1601MB RSS=408224KB
+2026-08-24T17:41:10.000+05:30  gen 3 result [2026-08-24T17:41:09.997+05:30] saver_3   model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=2035   promptChars=7211  promptTokEst=1802  outTokens=80   TTFT=31429 ms  total=33980 ms   prefill≈57.3 tok/s  decode≈31.0 tok/s   RSS=410008KB  PSS=137783KB  availRAM=1705MB  battery=55%   preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks th  
+2026-08-24T17:41:10.069+05:30  Done Battery saver ON · 3 long gens. battery=55% charging=true uAh=2141760 powerSave=true PSS=137783KB availRAM=1705MB RSS=410076KB
+2026-08-24T17:41:18.315+05:30  
+2026-08-24T17:41:18.316+05:30  ======== Memory pressure · 3 long gens ========
+2026-08-24T17:41:18.316+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:41:18.317+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:41:18.372+05:30  snapshot battery=55% charging=true uAh=2141760 powerSave=true PSS=137783KB availRAM=1664MB RSS=428408KB
+2026-08-24T17:41:18.372+05:30  model loaded loadMs=2035
+2026-08-24T17:41:18.423+05:30  snapshot battery=55% charging=true uAh=2141760 powerSave=true PSS=137783KB availRAM=1658MB RSS=428432KB
+2026-08-24T17:41:18.473+05:30  gen 1/3 start battery=55% charging=true uAh=2141760 powerSave=true PSS=137783KB availRAM=1653MB RSS=428444KB
+2026-08-24T17:41:19.778+05:30  lifecycle ON_STOP (app backgrounded) generating=true Generating (pressure_1)…
+2026-08-24T17:41:19.859+05:30  snapshot battery=55% charging=true uAh=2141760 powerSave=true PSS=137783KB availRAM=1721MB RSS=410124KB
+2026-08-24T17:41:35.017+05:30  lifecycle ON_START (app foreground) generating=true Generating (pressure_1)…
+2026-08-24T17:41:35.075+05:30  snapshot battery=55% charging=true uAh=2141760 powerSave=true PSS=137783KB availRAM=1490MB RSS=67436KB
+2026-08-24T17:42:08.266+05:30  gen 1 result [2026-08-24T17:42:08.255+05:30] pressure_1   model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=2035   promptChars=7211  promptTokEst=1802  outTokens=80   TTFT=46490 ms  total=49713 ms   prefill≈38.8 tok/s  decode≈24.5 tok/s   RSS=116092KB  PSS=137783KB  availRAM=1591MB  battery=55%   preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks th  
+2026-08-24T17:42:08.334+05:30  gen 2/3 start battery=55% charging=true uAh=2145640 powerSave=true PSS=137783KB availRAM=1591MB RSS=116260KB
+2026-08-24T17:43:00.221+05:30  gen 2 result [2026-08-24T17:43:00.218+05:30] pressure_2   model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=2035   promptChars=7211  promptTokEst=1802  outTokens=80   TTFT=48533 ms  total=51829 ms   prefill≈37.1 tok/s  decode≈24.0 tok/s   RSS=162736KB  PSS=137783KB  availRAM=1534MB  battery=55%   preview=1. Prefill ingests the whole prompt as a batched matrix multiply. Decode emits one token at a time and reloads model weights from DRAM each step. Quantization (Q4 vs Q8) shrinks th  
+2026-08-24T17:43:00.284+05:30  gen 3/3 start battery=55% charging=true uAh=2149520 powerSave=true PSS=137783KB availRAM=1534MB RSS=162804KB
+2026-08-24T17:43:00.372+05:30  gen 3 result [2026-08-24T17:43:00.370+05:30] pressure_3   model=qwen2.5-0.5b-instruct (630M)  Q4_K_M  loadMs=2035   promptChars=7211  promptTokEst=1802  outTokens=0   TTFT=- ms  total=21 ms   prefill≈- tok/s  decode≈- tok/s   RSS=163832KB  PSS=137783KB  availRAM=1534MB  battery=55%   preview=  
+2026-08-24T17:43:00.433+05:30  Done Memory pressure · 3 long gens. battery=55% charging=true uAh=2149520 powerSave=true PSS=137783KB availRAM=1533MB RSS=163880KB
+2026-08-24T17:43:05.216+05:30  
+2026-08-24T17:43:05.217+05:30  ======== Cold phone · 1 long gen ========
+2026-08-24T17:43:05.218+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:43:05.218+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:43:05.282+05:30  snapshot battery=55% charging=true uAh=2149520 powerSave=true PSS=137783KB availRAM=1533MB RSS=188244KB
+2026-08-24T17:43:05.283+05:30  model loaded loadMs=2035
+2026-08-24T17:43:05.334+05:30  snapshot battery=55% charging=true uAh=2149520 powerSave=true PSS=137783KB availRAM=1533MB RSS=188272KB
+2026-08-24T17:43:05.383+05:30  gen 1/1 start battery=55% charging=true uAh=2149520 powerSave=true PSS=137783KB availRAM=1533MB RSS=188288KB
+2026-08-24T17:43:05.417+05:30  gen 1 result NULL
+2026-08-24T17:43:05.475+05:30  Done Cold phone · 1 long gen. battery=55% charging=true uAh=2149520 powerSave=true PSS=137783KB availRAM=1534MB RSS=169444KB
+2026-08-24T17:43:59.036+05:30  
+2026-08-24T17:43:59.037+05:30  ======== Hot phone · 1 long gen after load ========
+2026-08-24T17:43:59.038+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:43:59.038+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:43:59.091+05:30  snapshot battery=55% charging=true uAh=2161160 powerSave=true PSS=137783KB availRAM=1565MB RSS=192668KB
+2026-08-24T17:43:59.092+05:30  model loaded loadMs=2035
+2026-08-24T17:43:59.130+05:30  snapshot battery=55% charging=true uAh=2161160 powerSave=true PSS=137783KB availRAM=1565MB RSS=192692KB
+2026-08-24T17:43:59.168+05:30  gen 1/1 start battery=55% charging=true uAh=2161160 powerSave=true PSS=137783KB availRAM=1564MB RSS=192708KB
+2026-08-24T17:43:59.184+05:30  gen 1 result NULL
+2026-08-24T17:43:59.225+05:30  Done Hot phone · 1 long gen after load. battery=55% charging=true uAh=2161160 powerSave=true PSS=137783KB availRAM=1564MB RSS=172488KB
+2026-08-24T17:44:06.047+05:30  
+2026-08-24T17:44:06.047+05:30  ======== Battery drain · 20-run (unplug USB) ========
+2026-08-24T17:44:06.048+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:44:06.048+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:44:06.132+05:30  snapshot battery=55% charging=true uAh=2165040 powerSave=true PSS=705609KB availRAM=1486MB RSS=197320KB
+2026-08-24T17:44:06.133+05:30  WARN still charging — drain % will be INVALID. Unplug USB, then re-run.
+2026-08-24T17:44:16.195+05:30  
+2026-08-24T17:44:16.199+05:30  ======== Battery drain · 20-run (unplug USB) ========
+2026-08-24T17:44:16.199+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:44:16.199+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:44:16.245+05:30  snapshot battery=56% charging=false uAh=2172800 powerSave=true PSS=705609KB availRAM=1459MB RSS=198632KB
+2026-08-24T17:44:16.246+05:30  model loaded loadMs=2035
+2026-08-24T17:44:16.284+05:30  snapshot battery=56% charging=false uAh=2172800 powerSave=true PSS=705609KB availRAM=1459MB RSS=198660KB
+2026-08-24T17:44:16.351+05:30  20-run START battery=56% charging=false uAh=2172800 battery=56% charging=false uAh=2172800 powerSave=true PSS=705609KB availRAM=1459MB RSS=198704KB
+2026-08-24T17:44:16.352+05:30  20-run 1/20 start
+2026-08-24T17:44:16.372+05:30  20-run 1/20 ttft=null decode=null pss=null battery=null%
+2026-08-24T17:44:16.373+05:30  FAIL IllegalStateException: Cannot unload model in ProcessingUserPrompt
+2026-08-24T17:44:23.284+05:30  
+2026-08-24T17:44:23.285+05:30  ======== Battery drain · 20-run (unplug USB) ========
+2026-08-24T17:44:23.285+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:44:23.286+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:44:23.336+05:30  snapshot battery=56% charging=false uAh=2172800 powerSave=true PSS=705609KB availRAM=1489MB RSS=198932KB
+2026-08-24T17:44:23.337+05:30  model loaded loadMs=2035
+2026-08-24T17:44:23.376+05:30  snapshot battery=56% charging=false uAh=2172800 powerSave=true PSS=705609KB availRAM=1489MB RSS=198964KB
+2026-08-24T17:44:23.417+05:30  20-run START battery=56% charging=false uAh=2172800 battery=56% charging=false uAh=2172800 powerSave=true PSS=705609KB availRAM=1489MB RSS=198988KB
+2026-08-24T17:44:23.417+05:30  20-run 1/20 start
+2026-08-24T17:44:23.437+05:30  20-run 1/20 ttft=null decode=null pss=null battery=null%
+2026-08-24T17:44:23.438+05:30  FAIL IllegalStateException: Cannot unload model in ProcessingUserPrompt
+2026-08-24T17:44:26.680+05:30  
+2026-08-24T17:44:26.682+05:30  ======== Battery drain · 20-run (unplug USB) ========
+2026-08-24T17:44:26.683+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:44:26.684+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:44:26.734+05:30  snapshot battery=56% charging=false uAh=2172800 powerSave=true PSS=705609KB availRAM=1490MB RSS=200236KB
+2026-08-24T17:44:26.735+05:30  model loaded loadMs=2035
+2026-08-24T17:44:26.773+05:30  snapshot battery=56% charging=false uAh=2172800 powerSave=true PSS=705609KB availRAM=1490MB RSS=200256KB
+2026-08-24T17:44:26.810+05:30  20-run START battery=56% charging=false uAh=2172800 battery=56% charging=false uAh=2172800 powerSave=true PSS=705609KB availRAM=1490MB RSS=200272KB
+2026-08-24T17:44:26.811+05:30  20-run 1/20 start
+2026-08-24T17:44:26.831+05:30  20-run 1/20 ttft=null decode=null pss=null battery=null%
+2026-08-24T17:44:26.832+05:30  FAIL IllegalStateException: Cannot unload model in ProcessingUserPrompt

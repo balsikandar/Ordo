@@ -82,6 +82,7 @@ class LlmController(private val context: Context) {
     val ui: StateFlow<LlmUiState> = _ui
 
     val runLog = RunLog(context)
+    val labLog = LabLog(context)
     private val inferMutex = Mutex()
     private lateinit var engine: InferenceEngine
     private var loadedModelName = ""
@@ -90,6 +91,10 @@ class LlmController(private val context: Context) {
     private var identity: ModelIdentity? = null
     private var nextMessageId = 1L
     private var loadedModelId: String? = null
+    private val _lab = MutableStateFlow(LabUi())
+    val lab: StateFlow<LabUi> = _lab
+    @Volatile private var labSessionActive = false
+    @Volatile private var generatingForLab = false
     private val chatByModel = mutableMapOf<String, List<ChatMessage>>()
 
     fun chatFor(modelId: String): List<ChatMessage> {
@@ -542,12 +547,32 @@ class LlmController(private val context: Context) {
     }
 
     suspend fun runSustained20() {
-        if (!_ui.value.modelReady) return
-        if (inferMutex.isLocked) return
+        runSustained20Internal(logAsLab = false)
+    }
+
+    private suspend fun runSustained20Internal(logAsLab: Boolean) {
+        if (!_ui.value.modelReady) {
+            if (logAsLab) labLog.line("FAIL 20-run: model not ready")
+            return
+        }
+        val wallStart = SystemClock.elapsedRealtime()
         val batteryStart = ProcessMetrics.batteryPct(context)
         val chargeStart = ProcessMetrics.chargeCounterUah(context)
+        val chargingStart = ProcessMetrics.isCharging(context)
+        labLog.line(
+            "20-run START battery=$batteryStart% charging=$chargingStart uAh=$chargeStart " +
+                ProcessMetrics.snapshotLine(context),
+        )
+        if (chargingStart) {
+            labLog.line("WARN charging=true — % drain is not a valid unplugged number")
+        }
         repeat(20) { i ->
-            runOnce(BenchPrompts.long500, "sustained_${i + 1}/20", addToChat = false)
+            labLog.line("20-run ${i + 1}/20 start")
+            val rec = runOnce(BenchPrompts.long500, "sustained_${i + 1}/20", addToChat = false)
+            labLog.line(
+                "20-run ${i + 1}/20 ttft=${rec?.ttftMs} decode=${rec?.decodeTps} pss=${rec?.pssKb} " +
+                    "battery=${rec?.batteryPct}%",
+            )
             val file = loadedModelFile
             if (file != null && i < 19) {
                 engine.cleanUp()
@@ -556,10 +581,135 @@ class LlmController(private val context: Context) {
         }
         val batteryEnd = ProcessMetrics.batteryPct(context)
         val chargeEnd = ProcessMetrics.chargeCounterUah(context)
-        _ui.update {
-            it.copy(
-                status = "20-run bench done. battery $batteryStart% → $batteryEnd%  uAh $chargeStart → $chargeEnd",
-            )
+        val chargingEnd = ProcessMetrics.isCharging(context)
+        val elapsedMin = (SystemClock.elapsedRealtime() - wallStart) / 60000.0
+        val deltaPct = if (batteryStart != null && batteryEnd != null) batteryEnd - batteryStart else null
+        val summary =
+            "20-run DONE in ${"%.1f".format(elapsedMin)} min. " +
+                "battery $batteryStart% → $batteryEnd% (Δ ${deltaPct ?: "—"}) " +
+                "charging $chargingStart → $chargingEnd uAh $chargeStart → $chargeEnd"
+        labLog.line(summary)
+        if (chargingStart || chargingEnd) {
+            labLog.line("INVALID drain for assignment table because USB/wireless charging was on.")
+        }
+        _ui.update { it.copy(status = summary) }
+        _lab.update { it.copy(status = summary) }
+    }
+
+    suspend fun runLab(scenario: LabScenario) {
+        if (_lab.value.running || inferMutex.isLocked) {
+            labLog.line("SKIP ${scenario.id}: already running or engine busy")
+            _lab.update { it.copy(status = "Busy — wait for the current run to finish.") }
+            return
+        }
+        _lab.update { it.copy(running = true, scenarioId = scenario.id, status = "Starting ${scenario.title}…") }
+        labSessionActive = true
+        labLog.section(scenario.title)
+        labLog.line("device=${deviceLine()}")
+        labLog.line("model=${BenchModels.qwenQ4.title} file=${BenchModels.qwenQ4.filename}")
+        labLog.line("snapshot ${ProcessMetrics.snapshotLine(context)}")
+        if (scenario == LabScenario.DRAIN20 && ProcessMetrics.isCharging(context)) {
+            labLog.line("WARN still charging — drain % will be INVALID. Unplug USB, then re-run.")
+            _lab.update {
+                it.copy(
+                    running = false,
+                    status = "Unplug USB (and wireless charging) first. Drain % is invalid while plugged.",
+                )
+            }
+            labSessionActive = false
+            return
+        }
+        if (scenario == LabScenario.SAVER && !ProcessMetrics.powerSave(context)) {
+            labLog.line("WARN powerSave=false — turn on Battery saver in Settings, then re-run.")
+            _lab.update {
+                it.copy(
+                    running = false,
+                    status = "Turn on Battery saver (Power saving), then tap this card again.",
+                )
+            }
+            labSessionActive = false
+            return
+        }
+        try {
+            when (val outcome = ensureModel(BenchModels.qwenQ4)) {
+                LoadOutcome.Ready -> Unit
+                LoadOutcome.NeedsDownloadAccess -> {
+                    labLog.line("FAIL needs Download access")
+                    _lab.update { it.copy(running = false, status = "Allow Download access, then retry.") }
+                    return
+                }
+                is LoadOutcome.MissingFromDownload -> {
+                    labLog.line("FAIL missing ${outcome.filename}")
+                    _lab.update { it.copy(running = false, status = "Put ${outcome.filename} in Download, then retry.") }
+                    return
+                }
+            }
+            labLog.line("model loaded loadMs=$lastLoadMs")
+            labLog.line("snapshot ${ProcessMetrics.snapshotLine(context)}")
+            when (scenario) {
+                LabScenario.DRAIN20 -> runSustained20Internal(logAsLab = true)
+                LabScenario.SAVER, LabScenario.PRESSURE, LabScenario.COLD, LabScenario.HOT -> {
+                    repeat(scenario.generations) { i ->
+                        labLog.line("gen ${i + 1}/${scenario.generations} start ${ProcessMetrics.snapshotLine(context)}")
+                        val rec = runOnce(BenchPrompts.long500, "${scenario.id}_${i + 1}", addToChat = false)
+                        labLog.line("gen ${i + 1} result ${rec?.toReadable()?.replace('\n', ' ') ?: "NULL"}")
+                    }
+                }
+                LabScenario.BACKGROUND -> {
+                    labLog.line("BACKGROUND: generation starting — press Home within 1s")
+                    _lab.update { it.copy(status = "Generating — press Home now, then return.") }
+                    val rec = runOnce(BenchPrompts.long500, "background_mid_gen", addToChat = false)
+                    labLog.line("BACKGROUND result ${rec?.toReadable()?.replace('\n', ' ') ?: "NULL"}")
+                }
+            }
+            val summary = "Done ${scenario.title}. ${ProcessMetrics.snapshotLine(context)}"
+            labLog.line(summary)
+            _lab.update { it.copy(running = false, status = summary) }
+            _ui.update { it.copy(status = summary) }
+        } catch (t: Throwable) {
+            labLog.line("FAIL ${t.javaClass.simpleName}: ${t.message}")
+            _lab.update { it.copy(running = false, status = "Failed: ${t.message ?: t.javaClass.simpleName}") }
+        } finally {
+            generatingForLab = false
+            labSessionActive = false
+        }
+    }
+
+    fun onAppMovedToBackground() {
+        if (!labSessionActive && !generatingForLab) return
+        labLog.line("lifecycle ON_STOP (app backgrounded) generating=$generatingForLab ${_ui.value.status}")
+        labLog.line("snapshot ${ProcessMetrics.snapshotLine(context)}")
+    }
+
+    fun onAppMovedToForeground() {
+        if (!labSessionActive && !generatingForLab) return
+        labLog.line("lifecycle ON_START (app foreground) generating=$generatingForLab ${_ui.value.status}")
+        labLog.line("snapshot ${ProcessMetrics.snapshotLine(context)}")
+    }
+
+    fun shareLabIntent(): Intent {
+        val bundle = File(labLog.file.parentFile, "ordo-lab-share.txt")
+        bundle.writeText(
+            buildString {
+                appendLine("=== assignment lab log ===")
+                append(labLog.readAll())
+                appendLine()
+                appendLine("=== bench readable ===")
+                append(runLog.shareText())
+            },
+        )
+        val uri = FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.fileprovider",
+            bundle,
+        )
+        return Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            clipData = android.content.ClipData.newRawUri("lab log", uri)
+            putExtra(Intent.EXTRA_SUBJECT, "Ordo assignment lab log")
+            putExtra(Intent.EXTRA_TEXT, "Ordo assignment lab log attached (assignment-lab-log + bench).")
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
     }
 
@@ -690,6 +840,7 @@ class LlmController(private val context: Context) {
                     status = "Generating ($condition)…",
                 )
             }
+            generatingForLab = labSessionActive
             try {
                 val promptTokEst = (prompt.length / 4).coerceAtLeast(1)
                 val record = collectGeneration(prompt, condition, promptTokEst, assistantId.takeIf { addToChat })
@@ -739,6 +890,7 @@ class LlmController(private val context: Context) {
                 saveCurrentChat()
                 null
             } finally {
+                generatingForLab = false
                 _ui.update { it.copy(busy = false) }
             }
         }

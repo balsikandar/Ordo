@@ -1,0 +1,59 @@
+Ordo assignment lab log
+started=2026-08-24T17:16:25.584+05:30
+
+2026-08-24T17:16:25.589+05:30  
+2026-08-24T17:16:25.589+05:30  ======== Battery drain · 20-run (unplug USB) ========
+2026-08-24T17:16:25.590+05:30  device=SM-S921E  Android 16  SM8650
+2026-08-24T17:16:25.590+05:30  model=Qwen 0.5B  ·  Q4 file=qwen2.5-0.5b-instruct-q4_k_m.gguf
+2026-08-24T17:16:25.669+05:30  snapshot battery=53% charging=false uAh=2071920 powerSave=false PSS=163063KB availRAM=1596MB RSS=155568KB
+2026-08-24T17:16:27.356+05:30  model loaded loadMs=1641
+2026-08-24T17:16:27.394+05:30  snapshot battery=53% charging=false uAh=2071920 powerSave=false PSS=163063KB availRAM=1551MB RSS=411144KB
+2026-08-24T17:16:27.423+05:30  20-run START battery=53% charging=false uAh=2071920 battery=53% charging=false uAh=2071920 powerSave=false PSS=163063KB availRAM=1551MB RSS=410896KB
+2026-08-24T17:16:27.423+05:30  20-run 1/20 start
+2026-08-24T17:16:46.372+05:30  20-run 1/20 ttft=12421 decode=57.03715122552798 pss=163063 battery=53%
+2026-08-24T17:16:47.358+05:30  20-run 2/20 start
+2026-08-24T17:17:03.583+05:30  20-run 2/20 ttft=13487 decode=49.08205320344698 pss=163063 battery=53%
+2026-08-24T17:17:04.984+05:30  20-run 3/20 start
+2026-08-24T17:17:24.025+05:30  20-run 3/20 ttft=16104 decode=48.81450488145049 pss=163063 battery=52%
+2026-08-24T17:17:25.495+05:30  20-run 4/20 start
+2026-08-24T17:17:44.115+05:30  20-run 4/20 ttft=16842 decode=46.25292740046839 pss=163063 battery=52%
+2026-08-24T17:17:45.643+05:30  20-run 5/20 start
+2026-08-24T17:18:24.362+05:30  20-run 5/20 ttft=17124 decode=44.52388690282743 pss=163063 battery=52%
+2026-08-24T17:18:25.884+05:30  20-run 6/20 start
+2026-08-24T17:19:18.722+05:30  20-run 6/20 ttft=17099 decode=40.604582036398305 pss=163063 battery=51%
+2026-08-24T17:19:20.422+05:30  20-run 7/20 start
+2026-08-24T17:19:40.070+05:30  20-run 7/20 ttft=18288 decode=43.07692307692308 pss=163063 battery=51%
+2026-08-24T17:19:41.772+05:30  20-run 8/20 start
+2026-08-24T17:20:05.477+05:30  20-run 8/20 ttft=18271 decode=42.016806722689076 pss=163063 battery=51%
+2026-08-24T17:20:07.196+05:30  20-run 9/20 start
+2026-08-24T17:20:30.181+05:30  20-run 9/20 ttft=18258 decode=43.0775825117874 pss=163063 battery=50%
+2026-08-24T17:20:31.979+05:30  20-run 10/20 start
+2026-08-24T17:20:54.456+05:30  20-run 10/20 ttft=18247 decode=42.07742245732147 pss=163063 battery=50%
+2026-08-24T17:20:56.259+05:30  20-run 11/20 start
+2026-08-24T17:21:21.668+05:30  20-run 11/20 ttft=18379 decode=41.5349238286864 pss=163063 battery=50%
+2026-08-24T17:21:23.519+05:30  20-run 12/20 start
+2026-08-24T17:21:45.007+05:30  20-run 12/20 ttft=18253 decode=42.73227581741664 pss=780326 battery=50%
+2026-08-24T17:21:46.683+05:30  20-run 13/20 start
+2026-08-24T17:22:06.176+05:30  20-run 13/20 ttft=18260 decode=42.241379310344826 pss=780326 battery=50%
+2026-08-24T17:22:07.905+05:30  20-run 14/20 start
+2026-08-24T17:22:28.087+05:30  20-run 14/20 ttft=18263 decode=42.49596557288865 pss=780326 battery=49%
+2026-08-24T17:22:29.895+05:30  20-run 15/20 start
+2026-08-24T17:22:53.134+05:30  20-run 15/20 ttft=18280 decode=42.15264988745652 pss=780326 battery=49%
+2026-08-24T17:22:54.849+05:30  20-run 16/20 start
+2026-08-24T17:23:00.276+05:30  lifecycle ON_STOP (app backgrounded) generating=true Generating (sustained_16/20)…
+2026-08-24T17:23:00.398+05:30  snapshot battery=49% charging=false uAh=1936120 powerSave=false PSS=780326KB availRAM=1729MB RSS=427412KB
+2026-08-24T17:23:25.225+05:30  20-run 16/20 ttft=19719 decode=16.08934317622563 pss=780326 battery=49%
+2026-08-24T17:23:27.059+05:30  20-run 17/20 start
+2026-08-24T17:24:36.379+05:30  20-run 17/20 ttft=31075 decode=16.688498821063664 pss=780326 battery=49%
+2026-08-24T17:24:38.091+05:30  20-run 18/20 start
+2026-08-24T17:25:14.352+05:30  lifecycle ON_START (app foreground) generating=true Generating (sustained_18/20)…
+2026-08-24T17:25:14.421+05:30  snapshot battery=48% charging=false uAh=1901200 powerSave=false PSS=780326KB availRAM=1583MB RSS=363744KB
+2026-08-24T17:25:17.436+05:30  20-run 18/20 ttft=29847 decode=26.70057215511761 pss=780326 battery=48%
+2026-08-24T17:25:18.853+05:30  20-run 19/20 start
+2026-08-24T17:25:29.830+05:30  lifecycle ON_STOP (app backgrounded) generating=true Generating (sustained_19/20)…
+2026-08-24T17:25:29.924+05:30  snapshot battery=48% charging=false uAh=1901200 powerSave=false PSS=780326KB availRAM=1700MB RSS=374216KB
+2026-08-24T17:25:36.879+05:30  20-run 19/20 ttft=16815 decode=29.17046490428441 pss=780326 battery=48%
+2026-08-24T17:25:39.346+05:30  20-run 20/20 start
+2026-08-24T17:26:01.991+05:30  20-run 20/20 ttft=19494 decode=35.985473753714096 pss=780326 battery=48%
+2026-08-24T17:26:01.998+05:30  20-run DONE in 9.6 min. battery 53% → 48% (Δ -5) charging false → false uAh 2071920 → 1897320
+2026-08-24T17:26:02.066+05:30  Done Battery drain · 20-run (unplug USB). battery=48% charging=false uAh=1897320 powerSave=false PSS=780326KB availRAM=1400MB RSS=112652KB

@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -42,10 +43,52 @@ class HomeFragment : Fragment() {
             })
         }
         binding.storageBannerButton.setOnClickListener { ordo().requestDownloadAccess() }
+        binding.labDrainButton.setOnClickListener {
+            confirmLab(
+                "Unplug USB (and wireless charging). Keep the screen on. This runs the long prompt 20 times on Qwen 0.5B Q4 (~11 min) and logs battery % before and after.",
+                LabScenario.DRAIN20,
+            )
+        }
+        binding.labSaverButton.setOnClickListener {
+            confirmLab(
+                "Turn on Battery saver / Power saving first, then Start. Three long generations on Qwen 0.5B Q4.",
+                LabScenario.SAVER,
+            )
+        }
+        binding.labPressureButton.setOnClickListener {
+            confirmLab(
+                "Open Chrome, YouTube, and Camera (or other heavy apps) so RAM is busy, then Start. Three long generations.",
+                LabScenario.PRESSURE,
+            )
+        }
+        binding.labBackgroundButton.setOnClickListener {
+            confirmLab(
+                "After Start, press Home within about one second so generation continues in the background. Return to Ordo when you want.",
+                LabScenario.BACKGROUND,
+            )
+        }
+        binding.labColdButton.setOnClickListener {
+            confirmLab(
+                "Let the phone sit idle 10–15 minutes first (cool), then Start one long generation.",
+                LabScenario.COLD,
+            )
+        }
+        binding.labHotButton.setOnClickListener {
+            confirmLab(
+                "Run this right after a 20-run or other heavy load while the phone is still warm.",
+                LabScenario.HOT,
+            )
+        }
+        binding.labShareButton.setOnClickListener { ordo().shareLabLog() }
         syncStorageBanner()
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 ordo().llm.sweep.collect { bindSweepProgress(it) }
+            }
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                ordo().llm.lab.collect { bindLab(it) }
             }
         }
     }
@@ -54,6 +97,31 @@ class HomeFragment : Fragment() {
         super.onResume()
         syncStorageBanner()
         bindSweepProgress(ordo().llm.sweep.value)
+        bindLab(ordo().llm.lab.value)
+    }
+
+    private fun confirmLab(message: String, scenario: LabScenario) {
+        AlertDialog.Builder(requireContext())
+            .setTitle(scenario.title)
+            .setMessage(message)
+            .setPositiveButton("Start") { _, _ ->
+                viewLifecycleOwner.lifecycleScope.launch { ordo().llm.runLab(scenario) }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun bindLab(state: LabUi) {
+        binding.labStatus.text = state.status.ifBlank {
+            if (state.running) getString(R.string.lab_running) else "No lab run yet this session."
+        }
+        val idle = !state.running
+        binding.labDrainButton.isEnabled = idle
+        binding.labSaverButton.isEnabled = idle
+        binding.labPressureButton.isEnabled = idle
+        binding.labBackgroundButton.isEnabled = idle
+        binding.labColdButton.isEnabled = idle
+        binding.labHotButton.isEnabled = idle
     }
 
     private fun bindSweepProgress(state: SweepUi) {

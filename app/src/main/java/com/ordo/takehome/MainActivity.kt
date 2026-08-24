@@ -84,8 +84,14 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onPause() {
+        super.onPause()
+        if (::llm.isInitialized) llm.onAppMovedToBackground()
+    }
+
     override fun onResume() {
         super.onResume()
+        if (::llm.isInitialized) llm.onAppMovedToForeground()
         if (awaitingStorageGrant && AppPermissions.hasDownloadAccess()) {
             awaitingStorageGrant = false
             Toast.makeText(this, R.string.storage_permission_granted, Toast.LENGTH_SHORT).show()
@@ -158,6 +164,14 @@ class MainActivity : AppCompatActivity() {
 
     fun shareLog() {
         startActivity(Intent.createChooser(llm.shareIntent(), getString(R.string.share_log)))
+    }
+
+    fun shareLabLog() {
+        try {
+            startActivity(Intent.createChooser(llm.shareLabIntent(), getString(R.string.lab_share)))
+        } catch (t: Throwable) {
+            Toast.makeText(this, "Share failed: ${t.message}", Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun push(fragment: Fragment, title: String) {
